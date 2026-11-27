@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Insta Editorial · SMPL</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;600;700&display=swap">
+<style>
+/* Layout: barra com 3 abas (Redes, Planejamento, Status); celular à esquerda e cartões à direita; uma coluna no telefone */
+:root{
+  --bg:#EDEEF1; --card:#FFFFFF; --ink:#141A2A; --mut:#586074; --line:#D6D9E2;
+  --on:#141A2A; --onink:#FFC53D; --sel:#FFC53D; --selink:#141A2A;
+  --t1:#E3E6EE; --t2:#FFEBB5; --t3:#D5E8E2; --tink:#141A2A;
+  --display:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;
+  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E121D; --card:#171D2C; --ink:#EEF0F6; --mut:#A3AABD; --line:#2A3247;
+  --on:#FFC53D; --onink:#141A2A; --sel:#FFC53D; --selink:#141A2A;
+  --t1:#262E44; --t2:#4A3C14; --t3:#1C3A34; --tink:#EEF0F6; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E121D; --card:#171D2C; --ink:#EEF0F6; --mut:#A3AABD; --line:#2A3247;
+  --on:#FFC53D; --onink:#141A2A; --sel:#FFC53D; --selink:#141A2A;
+  --t1:#262E44; --t2:#4A3C14; --t3:#1C3A34; --tink:#EEF0F6; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--body)}
+[hidden]{display:none!important}
+.in{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{border-bottom:1px solid var(--line)}
+header .in{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding-block:12px}
+h1{font:800 19px/1.2 var(--display);margin:0;text-wrap:balance}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{font:600 14px var(--body);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--on);color:var(--onink);border-color:var(--on)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #4C8DFF;outline-offset:2px}
+main .in{padding-block:18px 40px}
+.two{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.col{display:grid;gap:12px;min-width:0}
+.phone{width:100%;max-width:370px;margin:0 auto;border:8px solid #111522;border-radius:34px;overflow:hidden;background:var(--card)}
+.ph-top{padding:12px 14px;font-weight:700;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.ph-head{display:flex;gap:14px;align-items:center;padding:12px 14px 6px}
+.av{flex:none;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--sel);color:var(--selink);font:800 28px var(--display)}
+.st{flex:1;display:flex;justify-content:space-around;text-align:center;font-size:12px;gap:6px}
+.st b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.bio{padding:4px 14px 12px;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+.ig-btn{display:block;margin:0 14px 12px;text-align:center;border-radius:8px;background:#0A74DA;color:#fff;font-weight:700;font-size:13px;padding:7px;text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;max-height:520px;overflow-y:auto;border-top:1px solid var(--line)}
+.tile{aspect-ratio:4/5;display:flex;flex-direction:column;justify-content:space-between;gap:4px;padding:7px;background:var(--t1);color:var(--tink);overflow:hidden;min-width:0}
+.tile.v{background:var(--t3)}
+.tile.new{background:var(--t2);outline:2px dashed var(--ink);outline-offset:-4px;padding:10px}
+.tile .d{font-size:10.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.tile .t{font:700 12px/1.15 var(--display);overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical}
+.tile .m{font-size:10.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+h2{font:800 20px/1.2 var(--display);margin:26px 0 10px;text-wrap:balance}
+h3{font:700 16px/1.25 var(--display);margin:0 0 8px;text-wrap:balance}
+ul{margin:0;padding-left:18px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.kp div{border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+.kp b{display:block;font:800 23px/1.15 var(--display);font-variant-numeric:tabular-nums}
+.kp span{font-size:12px;color:var(--mut);display:block}
+.sm{font-size:12.5px;color:var(--mut);margin:8px 0 0}
+.day{display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.day.bf{border:2px solid var(--sel)}
+.day .dt{font-weight:700;font-variant-numeric:tabular-nums}
+.day .dt span{display:block;color:var(--mut);font-weight:400;font-size:13px}
+.tag{display:inline-block;border-radius:99px;padding:1px 9px;font-size:11.5px;font-weight:700;background:var(--sel);color:var(--selink);margin-bottom:4px}
+.leg{margin-top:8px;border:1px dashed var(--line);border-radius:10px;padding:9px 10px;font-size:13.5px;overflow-wrap:anywhere}
+.copy{margin-top:6px;font:700 12.5px var(--body);border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:5px 12px;cursor:pointer}
+.hero{background:#141A2A;color:#F3F4F8;border-radius:16px;padding:26px 22px}
+.hero small{color:#FFC53D;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:11.5px}
+.hero p.q{font:800 25px/1.2 var(--display);margin:8px 0 14px;text-wrap:balance;max-width:34ch}
+.hero .a{border-top:1px solid #FFC53D;padding-top:12px;margin:0 0 14px}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.hero .three div{border:1px solid #39435F;border-radius:10px;padding:10px 12px;font-size:13.5px}
+.hero .three b{display:block;color:#FFC53D}
+.adj dt{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-top:10px}
+.adj dd{margin:2px 0 0;overflow-wrap:anywhere}
+.adj dl{margin:0}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);font-size:13.5px}
+td input{width:100%;max-width:90px;font:14px var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+.link{font-weight:700;overflow-wrap:anywhere;user-select:all}
+footer .in{padding-block:0 30px;font-size:12.5px;color:var(--mut)}
+</style>
+
+<header><div class="in">
+  <h1 id="h1"></h1>
+  <div class="tabs" role="tablist" aria-label="Seções">
+    <button role="tab" id="t-redes" aria-controls="redes" aria-selected="true">Redes Sociais</button>
+    <button role="tab" id="t-plano" aria-controls="plano" aria-selected="false">Planejamento</button>
+    <button role="tab" id="t-analise" aria-controls="analise" aria-selected="false">Status e análise</button>
+  </div>
+</div></header>
+<main><div class="in">
+  <section id="redes" role="tabpanel" aria-labelledby="t-redes"></section>
+  <section id="plano" role="tabpanel" aria-labelledby="t-plano" hidden></section>
+  <section id="analise" role="tabpanel" aria-labelledby="t-analise" hidden></section>
+</div></main>
+<footer><div class="in" id="foot"></div></footer>
+
+<script type="application/json" id="dados">{
+  "arroba": "smpl.office",
+  "nome": "SMPL · Office for Creators",
+  "posts_total": "—",
+  "seguidores": "—",
+  "seguindo": "—",
+  "m14": "—",
+  "mediana": "—",
+  "bio": [
+    "Office for Creators · descrição no LinkedIn"
+  ],
+  "posts": [],
+  "funciona": [
+    "A SMPL conecta desenvolvimento editorial e estrutura comercial para canais digitais.",
+    "O portfólio público cobre humor, entrevistas e futebol ao vivo."
+  ],
+  "confirmar": [
+    "Confirmar quais perfis a SMPL opera diretamente e quais recebem apoio comercial.",
+    "Validar calendário, métricas privadas e formatos antes de aprovar as peças."
+  ],
+  "paraque": "mostrar como um formato editorial vira um projeto comercial mensurável.",
+  "ritmo": "Uma peça principal por semana, com reaproveitamento conforme a pauta.",
+  "plano": [
+    {
+      "d": "01/12",
+      "dow": "ter",
+      "t": "Como funciona um canal como empresa de mídia",
+      "f": "Carrossel",
+      "mostrar": "papéis de programação, distribuição e comercialização",
+      "leg": "O que muda quando um canal vira uma empresa de mídia? Programação, distribuição e formatos comerciais precisam conversar."
+    },
+    {
+      "d": "08/12",
+      "dow": "ter",
+      "t": "Do episódio ao corte",
+      "f": "Reel",
+      "mostrar": "três usos editoriais de um mesmo episódio",
+      "leg": "Episódio, corte e chamada cumprem papéis diferentes. Qual formato faz você voltar ao canal?"
+    },
+    {
+      "d": "15/12",
+      "dow": "ter",
+      "t": "Como programar um dia de jogo",
+      "f": "Carrossel",
+      "mostrar": "pré-jogo, ao vivo e pós-jogo",
+      "leg": "A programação começa antes do apito. Pré-jogo, ao vivo e melhores momentos dão ao torcedor três formas de acompanhar."
+    },
+    {
+      "d": "22/12",
+      "dow": "ter",
+      "t": "O que medir depois de publicar",
+      "f": "Post",
+      "mostrar": "exemplo de relatório sem dados de clientes",
+      "leg": "Visualização, retenção e retorno respondem a perguntas diferentes. Qual delas importa para o próximo episódio?"
+    }
+  ],
+  "pergunta": "Como mostrar o valor editorial de cada canal?",
+  "resposta": "Usar exemplos por formato, registrar os aprendizados e criar oportunidades comerciais ligadas à programação.",
+  "ajustes": [
+    {
+      "titulo": "Inventário de formatos",
+      "curto": "Mapa por canal",
+      "viu": "O portfólio inclui esquetes, entrevistas, humor e transmissões.",
+      "fazer": "Registrar formato, janela e disponibilidade por canal.",
+      "medir": "Formatos com ficha pronta."
+    },
+    {
+      "titulo": "Distribuição",
+      "curto": "Trilhas de conteúdo",
+      "viu": "A Kings League usa canais oficiais e parceiros de transmissão.",
+      "fazer": "Definir o papel de cada perfil antes de cada evento.",
+      "medir": "Cliques do corte para o conteúdo completo."
+    },
+    {
+      "titulo": "Mensuração",
+      "curto": "Comparáveis por formato",
+      "viu": "A leitura pública não mostra retenção ou receita.",
+      "fazer": "Criar uma linha de base com os últimos conteúdos comparáveis de cada formato.",
+      "medir": "Mediana de alcance e retenção, por formato."
+    }
+  ],
+  "indicador": "Conversas comerciais qualificadas",
+  "como_contar": "Registrar contatos ligados a um canal e a um formato com objetivo definido.",
+  "zap": "",
+  "limites": [
+    "Fontes públicas consultadas em 27/11/2026.",
+    "A leitura pública do Instagram foi limitada. Bio do Instagram, grade recente, contagens e insights ficam a confirmar.",
+    "O escopo contratual e a lista completa de perfis sob gestão permanecem [não verificado]."
+  ],
+  "channels": [
+    [
+      "Aqueles Caras",
+      "https://www.youtube.com/@canalaquelescaras",
+      "Humor de grupo e projetos especiais. Testar cortes que apresentem a dinâmica do episódio e apontem para o vídeo completo.",
+      "https://br.linkedin.com/company/aquelescaras"
+    ],
+    [
+      "Porta dos Fundos",
+      "https://www.youtube.com/@portadosfundos",
+      "Esquetes com catálogo de longa duração. Testar playlists por tema e cortes que levem a uma série reconhecível.",
+      "https://www.youtube.com/@portadosfundos"
+    ],
+    [
+      "Canal Canalha",
+      "https://www.youtube.com/channel/UCPHXtOVmjvbP9OJihsd7gCg",
+      "Humor e colaborações. Medir o retorno de espectadores depois de participações cruzadas.",
+      "https://www.youtube.com/channel/UCPHXtOVmjvbP9OJihsd7gCg"
+    ],
+    [
+      "@cocielo",
+      "https://www.youtube.com/channel/UCU7uY3wCPh9j39KXzOpqNaw",
+      "Canal ligado ao mesmo creator. Testar chamadas cruzadas só quando houver afinidade de pauta e confirmar o escopo deste canal com a SMPL.",
+      "https://www.youtube.com/watch?v=j9WZbIuHgMI"
+    ],
+    [
+      "Kings League Brasil",
+      "https://www.youtube.com/@kingsleaguebrazil",
+      "Futebol ao vivo com distribuição em várias redes. Planejar pré-jogo, melhores momentos e recapitulação como uma sequência.",
+      "https://www.kingsleague.pro/pt/brazil/noticias/votacao-grupos-kings-cup-brazil-instagram"
+    ],
+    [
+      "PodDelas",
+      "https://www.youtube.com/@PODDELASoficial",
+      "Entrevistas e conversas. Testar cortes por assunto e comparar quantos levam ao episódio.",
+      "https://pt.linkedin.com/posts/assisvictor_muito-feliz-com-a-repercuss%C3%A3o-da-reportagem-activity-7507824499376156673-TWm3"
+    ],
+    [
+      "Balela",
+      "https://www.youtube.com/channel/UCLkrkEydJ_FxQBiesSmMvMw",
+      "Conversas e humor. Testar séries de cortes por quadro e acompanhar a retenção de cada formato.",
+      "https://pt.linkedin.com/posts/assisvictor_muito-feliz-com-a-repercuss%C3%A3o-da-reportagem-activity-7507824499376156673-TWm3"
+    ]
+  ]
+}</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("dados").textContent);
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const li = a => "<ul>" + a.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>";
+const eng = p => p.l == null ? "curtidas ocultas" : p.l + " curt." + (p.c ? " · " + p.c + " com." : "");
+const tilePost = p => `<div class="tile${p.f === "reel" ? " v" : ""}"><span class="d">${esc(p.d)}${p.fix ? " · fixado" : ""}</span><span class="t">${esc(p.t)}</span><span class="m">${p.f === "reel" ? "Reel" : "Post"} · ${esc(p.collab ? "em parceria" : eng(p))}</span></div>`;
+const tileNew = p => `<div class="tile new"><span class="d">${esc(p.d)}</span><span class="t">${esc(p.t)}</span><span class="m">${esc(p.f)} · proposta</span></div>`;
+const phone = tiles => `<div class="phone"><div class="ph-top">${esc(D.arroba)}</div>
+  <div class="ph-head"><div class="av" aria-hidden="true">${esc(D.nome.replace(/^Ô /,"").charAt(0))}</div><div class="st"><div><b>${esc(D.posts_total)}</b>posts</div><div><b>${esc(D.seguidores)}</b>seguidores</div><div><b>${esc(D.seguindo)}</b>seguindo</div></div></div>
+  <div class="bio"><b>${esc(D.nome)}</b><br>${D.bio.map(esc).join("<br>")}</div>
+  <a class="ig-btn" href="https://www.instagram.com/${esc(D.arroba)}/" target="_blank" rel="noopener">Abrir no Instagram</a>
+  <div class="grid">${tiles}</div></div>`;
+
+$("h1").textContent = "Insta Editorial · " + D.nome;
+
+$("redes").innerHTML = `<div class="two">${phone(D.posts.map(tilePost).join(""))}
+ <div class="col">
+  <div class="card"><h3>Instagram · leitura pública</h3><div class="kp">
+    <div><b>${esc(D.seguidores)}</b><span>seguidores${D.variacao ? " · " + esc(D.variacao) : ""}</span></div>
+    <div><b>${esc(D.posts_total)}</b><span>posts no perfil</span></div>
+    <div><b>${esc(D.m14)}</b><span>posts nos últimos 14 dias</span></div>
+    <div><b>${esc(D.mediana)}</b><span>curtidas por post (o do meio)</span></div>
+  </div><p class="sm">A leitura pública não forneceu os dados recentes do Instagram.</p></div>
+  <div class="card"><h3>O que já funciona</h3>${li(D.funciona)}</div>
+  <div class="card"><h3>A confirmar com você</h3>${li(D.confirmar)}</div>
+ </div></div>
+ <h2>Perfis do portfólio público</h2>
+ <div class="three">${D.channels.map(([name, href, diagnosis, source]) => `<article class="card"><h3><a href="${esc(href)}">${esc(name)}</a></h3><p>${esc(diagnosis)}</p><a href="${esc(source)}">Fonte</a></article>`).join("")}</div>
+ <p class="sm">Vínculos de portfólio citados em <a href="https://pt.linkedin.com/posts/assisvictor_muito-feliz-com-a-repercuss%C3%A3o-da-reportagem-activity-7507824499376156673-TWm3">publicação do cofundador</a>. Uma menção ao creator não especifica a gestão de todos os perfis associados.</p>
+ <p><a href="https://www.linkedin.com/company/smpl-office-for-creators">LinkedIn da SMPL</a></p>`;
+
+$("plano").innerHTML = `<div class="two">${phone(D.plano.slice().reverse().map(tileNew).join("") + D.posts.filter(p => !p.fix).map(tilePost).join(""))}
+ <div class="col">
+  <div class="card"><h3>Plano editorial · dezembro de 2026</h3><ul>
+    <li><b>Para quê:</b> ${esc(D.paraque)}</li>
+    <li><b>Ritmo:</b> ${esc(D.ritmo)}</li>
+    <li><b>Quem:</b> a equipe editorial prepara as peças e valida o calendário.</li></ul></div>
+  ${D.plano.map((p, i) => `<article class="day${p.bf ? " bf" : ""}"><div class="dt">${esc(p.d)}<span>${esc(p.dow)}</span></div><div>
+    ${p.bf ? '<span class="tag">Black Friday</span>' : ""}<h3>${esc(p.t)}</h3><div>${esc(p.f)} · ${esc(p.mostrar)}</div>
+    <div class="leg" id="leg${i}">${esc(p.leg)}</div><button class="copy" data-alvo="leg${i}">Copiar legenda</button></div></article>`).join("")}
+  <p class="sm">O que está entre [colchetes] só entra depois que você confirmar.</p>
+ </div></div>`;
+
+const dias = D.plano.map(p => p.d);
+const url = D.zap ? "https://wa.me/" + D.zap + "?text=BLACK" : "";
+$("analise").innerHTML = `
+ <div class="hero"><small>${esc(D.nome)} · Plano editorial</small><p class="q">${esc(D.pergunta)}</p>
+  <p class="a"><b>Resposta:</b> ${esc(D.resposta)}</p>
+  <div class="three">${D.ajustes.map(a => `<div><b>${esc(a.titulo)}</b>${esc(a.curto)}</div>`).join("")}</div></div>
+ <h2>3 ajustes</h2>
+ <div class="three">${D.ajustes.map(a => `<article class="card adj"><h3>${esc(a.titulo)}</h3><dl>
+   <dt>O que vimos</dt><dd>${esc(a.viu)}</dd><dt>O que fazer</dt><dd>${esc(a.fazer)}</dd><dt>Como medir</dt><dd>${esc(a.medir)}</dd></dl></article>`).join("")}</div>
+ <h2>Um número para acompanhar</h2>
+ <div class="card"><h3>${esc(D.indicador)}</h3>
+  <p>${esc(D.como_contar)}</p>
+  ${url ? `<p>Link para a bio e os stories:<br><span class="link" id="zap">${esc(url)}</span><br><button class="copy" data-alvo="zap">Copiar link</button></p><p class="sm">Teste o link em outro celular antes de publicar.</p>` : ""}
+  <div class="tw"><table><thead><tr><th>Dia</th><th>Contatos</th><th>Fechados</th></tr></thead><tbody>
+  ${dias.map((d, i) => `<tr><td>${d}</td><td><input id="c${i}" inputmode="numeric" aria-label="Contatos em ${d}"></td><td><input id="f${i}" inputmode="numeric" aria-label="Fechados em ${d}"></td></tr>`).join("")}
+  </tbody></table></div><p class="sm">O que você digitar fica salvo só neste aparelho.</p></div>
+ <h2>Como lemos</h2>
+ <div class="card">${li(D.limites)}</div>`;
+
+$("foot").innerHTML = "Proposta editorial baseada em fontes públicas consultadas em 27/11/2026.";
+
+const CH = "owen-" + D.arroba + "-";
+document.querySelectorAll("td input").forEach(el => {
+  try { el.value = localStorage.getItem(CH + el.id) || ""; } catch (e) {}
+  el.addEventListener("input", () => { try { localStorage.setItem(CH + el.id, el.value); } catch (e) {} });
+});
+document.addEventListener("click", e => {
+  const b = e.target.closest(".copy"); if (!b) return;
+  const alvo = $(b.dataset.alvo), nome = b.textContent;
+  const selecionar = () => { const r = document.createRange(); r.selectNodeContents(alvo); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Texto selecionado: copie"; };
+  const ok = () => { b.textContent = "Copiado"; setTimeout(() => b.textContent = nome, 1600); };
+  if (navigator.clipboard) navigator.clipboard.writeText(alvo.textContent).then(ok, selecionar); else selecionar();
+});
+
+const nomes = ["redes","plano","analise"];
+function abrir(n) {
+  if (!nomes.includes(n)) n = "redes";
+  nomes.forEach(k => { $(k).hidden = k !== n; $("t-" + k).setAttribute("aria-selected", k === n); });
+}
+nomes.forEach(k => $("t-" + k).onclick = () => { abrir(k); try { history.replaceState(null, "", "#" + k); } catch (e) {} });
+addEventListener("hashchange", () => abrir(location.hash.slice(1)));
+abrir(location.hash.slice(1));
+</script>
+</body></html>
