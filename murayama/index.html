@@ -1,0 +1,556 @@
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Insta Editorial Murayama Motors</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap">
+<style>
+/* Murayama Motors, Sakai-machi, Ibaraki (lead 26/11). Layout: o próprio app do Instagram num celular. Abas com ícones: Feed (grade), Agenda (nov a jan), Antes de postar, Ideias. Dados no bloco JSON #dados. */
+:root{
+  --ground:#e8eaec; --phone:#ffffff; --ink:#14171a; --muted:#6b737b; --line:#d9dde1; --soft:#eef0f2;
+  --blue:#1f3a5f; --ring1:#f2c230; --ring2:#d8412f; --ring3:#1f3a5f;
+  --arte:#ffffff; --arte-bg:#1f3a5f;
+  --reiza:#14171a; --reiza-bg:#f2c230;
+  --agenda:#f2c230; --agenda-bg:#1b1e22;
+  --processo:#14171a; --processo-bg:#cdd2d6;
+  --warn:#b8322a; --ok:#2f6f5e;
+  --ui:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#0c0e10; --phone:#000000; --ink:#f2f3f4; --muted:#a6adb4; --line:#25292d; --soft:#202428;
+    --blue:#5b8fd6; --arte:#ffffff; --arte-bg:#1f3a5f; --reiza:#14171a; --reiza-bg:#f2c230;
+    --agenda:#f2c230; --agenda-bg:#23272b; --processo:#f1f2f3; --processo-bg:#3a4046;
+    --warn:#f28b84; --ok:#8fd0bb; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0c0e10; --phone:#000000; --ink:#f2f3f4; --muted:#a6adb4; --line:#25292d; --soft:#202428;
+  --blue:#5b8fd6; --arte:#ffffff; --arte-bg:#1f3a5f; --reiza:#14171a; --reiza-bg:#f2c230;
+  --agenda:#f2c230; --agenda-bg:#23272b; --processo:#f1f2f3; --processo-bg:#3a4046;
+  --warn:#f28b84; --ok:#8fd0bb; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{background:var(--ground);color:var(--ink)}
+body{font-family:var(--ui);padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{display:flex;flex-direction:column;align-items:center;gap:12px}
+.phone{width:100%;max-width:400px;background:var(--phone);border:1px solid var(--line);border-radius:34px;overflow:hidden;box-shadow:0 24px 60px rgba(15,20,25,.16)}
+.status{display:flex;justify-content:space-between;padding:12px 26px 2px;font-size:14px;font-weight:600}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:8px 16px}
+.topbar b{font-size:20px;font-weight:700;display:flex;align-items:center;gap:4px}
+.topbar svg{width:24px;height:24px}
+.icons{display:flex;gap:18px}
+.head{display:flex;align-items:center;gap:20px;padding:6px 16px 4px}
+.avatar{flex:none;width:86px;height:86px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,var(--ring1),var(--ring2),var(--ring3),var(--ring1))}
+.avatar div{width:100%;height:100%;border-radius:50%;background:#111;border:3px solid var(--phone);display:grid;place-items:center;font:800 28px var(--display);color:#f2c230}
+.stats{display:flex;flex:1;justify-content:space-around;text-align:center;font-size:13px}
+.stats b{display:block;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.bio{padding:6px 16px 10px;font-size:14px;line-height:1.4}
+.bio .cat{color:var(--muted)}
+.bio a{color:var(--ink);font-weight:600;text-decoration:none}
+.btns{display:grid;grid-template-columns:1fr 1fr 36px;gap:6px;padding:0 16px 12px}
+.btns span,.btns a{background:var(--soft);border-radius:8px;text-align:center;padding:8px 0;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none}
+.btns a.fol{background:var(--blue);color:#fff}
+.step{display:grid;grid-template-columns:54px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.step b.when{font-size:12.5px;font-variant-numeric:tabular-nums}
+.lead{margin:0;color:var(--muted)}
+.line3{padding:10px 12px;border-radius:12px;display:flex;flex-direction:column;gap:3px;color:var(--c);background:var(--b)}
+.line3 b{font-family:var(--display)}
+.mode{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
+.mode button{border:0;background:none;color:var(--muted);font:600 14px var(--ui);padding:8px 18px;border-radius:999px;cursor:pointer}
+.mode button[aria-selected="true"]{background:var(--ink);color:var(--phone)}
+.mode button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.plan{width:100%;max-width:560px;background:var(--phone);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.plan .pane{border-bottom:1px solid var(--line)}
+.plan .pane:last-child{border-bottom:0}
+.hl{display:flex;gap:14px;padding:2px 16px 12px;overflow-x:auto}
+.hl div{flex:none;text-align:center;font-size:12px;width:64px}
+.hl i{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;border:1px solid var(--line);padding:3px;margin-bottom:4px;font-style:normal}
+.hl i span{width:100%;height:100%;border-radius:50%;background:var(--soft);display:grid;place-items:center;font:700 11px var(--display)}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line)}
+.tabs button{background:none;border:0;border-bottom:1px solid transparent;color:var(--muted);padding:10px 0;cursor:pointer;display:grid;place-items:center}
+.tabs button svg{width:24px;height:24px}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.tabs button:focus-visible,.tile:focus-visible,.close:focus-visible,.row:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.tile{position:relative;aspect-ratio:4/5;max-width:100%;border:0;padding:9px;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;cursor:pointer;color:var(--c);background:var(--b);font-family:var(--ui)}
+.tile .t{font:700 15px/1.1 var(--display);text-wrap:balance;overflow-wrap:anywhere;hyphens:auto}
+.tile .k{position:absolute;top:7px;right:7px;width:18px;height:18px}
+.tile .d{position:absolute;top:8px;left:9px;font-size:10.5px;font-weight:700;opacity:.8}
+.pane{padding:14px 16px 18px;display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:1.45}
+.pane h3{margin:4px 0 0;font-size:15px;font-weight:700}
+.pane ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.month{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.row{display:grid;grid-template-columns:46px 1fr;gap:10px;align-items:center;background:none;border:0;padding:6px 0;text-align:left;color:var(--ink);font:inherit;cursor:pointer;border-bottom:1px solid var(--line)}
+.row .dt{font-weight:700;font-variant-numeric:tabular-nums;font-size:13px;line-height:1.15}
+.row .dt small{display:block;color:var(--muted);font-weight:500}
+.row .tx{min-width:0;display:flex;flex-direction:column;gap:3px}
+.pill{display:inline-block;align-self:flex-start;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;color:var(--c);background:var(--b)}
+.rule{display:grid;grid-template-columns:20px 1fr;gap:8px}
+.rule i{font-style:normal;font-weight:800;color:var(--warn)}
+.rule.ok i{color:var(--ok)}
+.idea{padding:10px 12px;border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;gap:3px}
+.idea b{font-family:var(--display)}
+.nav{display:flex;justify-content:space-around;padding:10px 0 14px;border-top:1px solid var(--line)}
+.nav svg{width:24px;height:24px}
+.foot{max-width:400px;width:100%;display:flex;flex-direction:column;gap:8px;font-size:12.5px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--phone);color:var(--ink)}
+.chip i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle;background:var(--b);border:1px solid var(--line)}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px;z-index:20}
+[hidden]{display:none!important}
+.post{width:100%;max-width:380px;max-height:90vh;overflow:auto;background:var(--phone);color:var(--ink);border-radius:14px;display:flex;flex-direction:column}
+.post header{display:flex;align-items:center;gap:10px;padding:10px 12px;font-weight:600;font-size:14px}
+.post header .mini{width:30px;height:30px;border-radius:50%;background:#1c1c1c;color:#f2c230;display:grid;place-items:center;font:800 12px var(--display)}
+.post header span.w{flex:1;display:flex;flex-direction:column}
+.post header small{color:var(--muted);font-weight:400;font-size:12px}
+.close{border:0;background:none;color:var(--ink);font-size:26px;cursor:pointer;line-height:1}
+.post .media{aspect-ratio:4/5;max-width:100%;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;color:var(--c);background:var(--b)}
+.post .media b{font:800 27px/1.1 var(--display);text-wrap:balance}
+.post .acts{display:flex;gap:14px;padding:10px 12px 0}
+.post .acts svg{width:24px;height:24px}
+.post .body{padding:8px 12px 14px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.45}
+.post .body h4{margin:4px 0 0;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.post .body ol{margin:0;padding-left:18px}
+.go{align-self:flex-start;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:8px 14px;border-radius:8px}
+@media (prefers-reduced-motion:no-preference){.tile{transition:filter .15s}.tile:hover{filter:brightness(.95)}}
+</style>
+
+<div class="wrap">
+  <div class="mode" role="tablist" aria-label="Seção">
+    <button role="tab" id="m-ig" aria-selected="true" aria-controls="ig">Instagram</button>
+    <button role="tab" id="m-plan" aria-selected="false" aria-controls="v-plan">Planejamento</button>
+  </div>
+  <div class="phone" id="ig" role="region" aria-label="Prévia do perfil no Instagram">
+    <div class="status"><span>20:00</span><span>5G ▮▮▮</span></div>
+    <div class="topbar">
+      <b id="handle">murayama_motors1</b>
+      <span class="icons" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </span>
+    </div>
+    <div class="head">
+      <div class="avatar"><div>MM</div></div>
+      <div class="stats">
+        <div><b id="s-posts">–</b>posts</div>
+        <div><b id="s-seg">–</b>seguidores</div>
+        <div><b id="s-sgn">–</b>seguindo</div>
+      </div>
+    </div>
+    <div class="bio"><b>Murayama Motors · 村山モータース</b><br>🔧 板金塗装 · Funilaria e pintura<br>📍 Sakai, Ibaraki, Japão 🇯🇵 · Fala português 🇧🇷<br>Orçamento pelo link 👇<br><a href="#" onclick="return false">link de contato (telefone, LINE e WhatsApp)</a><br><span class="cat">Bio sugerida. O Hiro confirma o telefone e o LINE antes de entrar.</span></div>
+    <div class="btns"><a class="fol" href="https://www.instagram.com/murayama_motors1/" target="_blank" rel="noopener">Seguir</a><a href="https://ig.me/m/murayama_motors1" target="_blank" rel="noopener">Mensagem</a><span aria-hidden="true">+</span></div>
+    <div class="hl" aria-hidden="true">
+      <div><i><span>🔧</span></i>Serviços</div>
+      <div><i><span>🎨</span></i>Antes e depois</div>
+      <div><i><span>🚗</span></i>Na oficina</div>
+      <div><i><span>⭐</span></i>Avaliações</div>
+      <div><i><span>📍</span></i>Como chegar</div>
+    </div>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="t-grid" aria-selected="true" aria-controls="p-grid" aria-label="Feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></button>
+      <button role="tab" id="t-cal" aria-selected="false" aria-controls="p-cal" aria-label="Agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button>
+    </div>
+    <div class="grid" id="p-grid" role="tabpanel" aria-labelledby="t-grid"></div>
+    <div class="pane" id="p-cal" role="tabpanel" aria-labelledby="t-cal" hidden></div>
+    <nav class="nav" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3Z"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m10 8 6 4-6 4Z"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>
+    </nav>
+  </div>
+
+  <section class="plan" id="v-plan" aria-label="Planejamento da Murayama Motors" hidden>
+    <div class="pane" id="p-prop" role="tabpanel" aria-labelledby="t-prop">
+      <h3>Proposta da Owen para a Murayama Motors</h3>
+      <p class="lead">Hiro, esse é o plano pra encher a agenda da oficina no Japão e, no caminho, juntar um público brasileiro que acompanha o seu trabalho. Você faz tudo sozinho, então a ideia é a IA rodar o marketing e você só filma o que já faz no dia a dia. A aba Instagram mostra o feed e o calendário de posts até janeiro.</p>
+
+      <h3>O que a gente viu</h3>
+      <ul>
+        <li>Oficina de funilaria e pintura em Sakai, Ibaraki, com nota 5,0 no Google e 10 avaliações. Nota máxima é o melhor argumento pra quem ainda não te conhece.</li>
+        <li>O Instagram tem 14 posts e 108 seguidores. Quase nada de serviço feito, antes e depois ou bastidor.</li>
+        <li>As fotos do pátio mostram carros esportivos japoneses, que brasileiro adora ver. Esse é o gancho pro público de fora.</li>
+        <li>Quem procura reparo perto de casa digita em japonês, tipo "板金塗装 境町". A ficha do Google e os anúncios precisam falar assim.</li>
+        <li>Você mora no Japão, fala português e conhece gente no Brasil. Poucas oficinas têm essa ponte.</li>
+      </ul>
+
+      <h3>Uma oficina, três frentes</h3>
+      <div class="line3" style="--c:var(--arte);--b:var(--arte-bg)"><b>Japão · clientes da região</b><span>Google Ads de pesquisa, que era o que você queria, mais a ficha do Google bem preenchida. Quem digita "reparo de para-choque" perto de Sakai cai no seu telefone, no LINE ou na rota do Maps.</span></div>
+      <div class="line3" style="--c:var(--reiza);--b:var(--reiza-bg)"><b>Brasil · público que acompanha</b><span>Reels de bastidor, antes e depois e carros de garagem japonesa, com legenda em português. O público cresce e vira porta de entrada pra tudo que vem depois.</span></div>
+      <div class="line3" style="--c:var(--agenda);--b:var(--agenda-bg)"><b>Ponte · carros pro Brasil</b><span>Só depois de confirmar as regras. Hoje o Brasil só deixa entrar carro usado com 30 anos ou mais, e cada modelo tem a sua conta. A gente começa estudando, sem prometer nada ao público.</span></div>
+
+      <h3>Anúncios no Google (Japão)</h3>
+      <ul>
+        <li><b>Campanha de pesquisa em japonês</b>, só pra quem está perto da oficina: Sakai, Koga, Bando, Goka e cidades vizinhas. O raio exato a gente fecha olhando o mapa com você.</li>
+        <li><b>Palavras de busca:</b> 板金塗装, キズ・ヘコミ修理, バンパー修理, 事故車 修理, mais o nome de cada cidade.</li>
+        <li><b>Como o cliente fala com você:</b> ligação, LINE e rota no Maps. A gente mede cada um.</li>
+        <li><b>Quanto investir:</b> você define o teto por dia e começa pequeno. O pagamento vai direto pro Google, no seu cartão.</li>
+        <li>A Owen monta, acompanha toda semana e te manda um resumo curto. O texto em japonês passa por você antes de ir ao ar.</li>
+      </ul>
+
+      <h3>Instagram em dois idiomas</h3>
+      <ul>
+        <li>Dois reels por semana de 10 a 20 segundos, feitos com o celular no meio do serviço. A IA cuida de roteiro, legenda e calendário.</li>
+        <li>Legenda com uma linha em japonês e o resto em português.</li>
+        <li>Horário que pega os dois lados: postar às 20h de Brasília, que é 8h da manhã no Japão.</li>
+        <li>Pra ter material, você manda fotos e vídeos de trabalhos recentes pelo grupo. Dez arquivos já abastecem o primeiro mês.</li>
+      </ul>
+
+      <h3>A parceria</h3>
+      <ul>
+        <li><b>Você:</b> faz o serviço, filma o que já faz e responde os clientes.</li>
+        <li><b>A Owen:</b> cuida de anúncio, Instagram, ficha do Google e relatório. Também usa a IA pra testar ideias de conteúdo, inclusive as dos outros clientes.</li>
+        <li><b>Brasil:</b> a Owen conhece gente pra atrair e conversar com esse público. O que você disse sobre mandar carro vira um teste pequeno, depois de checar a regra com um despachante.</li>
+        <li><b>Formato:</b> a gente conversa no grupo e fecha um acordo simples, no mesmo molde dos outros parceiros.</li>
+      </ul>
+
+      <h3>Calendário</h3>
+      <div class="step"><b class="when">até 30/11</b><span>Conversa no grupo e ok do Hiro. Ele manda 10 fotos ou vídeos de serviços recentes e o telefone e LINE da oficina.</span></div>
+      <div class="step"><b class="when">até 02/12</b><span>A Owen ajusta a ficha do Google e prepara a campanha de pesquisa em japonês, pra revisão do Hiro.</span></div>
+      <div class="step"><b class="when">01/12</b><span>Primeiro reel no ar.</span></div>
+      <div class="step"><b class="when">a partir de 03/12</b><span>Anúncios no ar, depois que o Hiro liberar a conta e o pagamento no Google Ads.</span></div>
+      <div class="step"><b class="when">meados de janeiro</b><span>Primeira revisão: ligações, rotas, mensagens e o que o público do Brasil respondeu. Aí a gente decide o teste dos carros.</span></div>
+
+      <h3>Próximo passo</h3>
+      <p class="lead" style="color:var(--ink)">Responde aqui no grupo com o telefone, o LINE e os 10 arquivos, que a gente começa. Datas e detalhes ainda dá pra ajustar junto.</p>
+    </div>
+    <div class="pane" id="p-rules" role="tabpanel" aria-labelledby="t-rules" hidden>
+      <h3>Antes de postar</h3>
+      <div class="rule"><i>✕</i><span>Nada de preço no feed nem nos anúncios. Valor só na conversa direta com o cliente.</span></div>
+      <div class="rule"><i>✕</i><span>Placa e rosto de cliente borrados, e só publicar carro de cliente com o ok dele.</span></div>
+      <div class="rule"><i>✕</i><span>Não prometer prazo de entrega nem resultado de reparo que ainda não foi feito.</span></div>
+      <div class="rule"><i>✕</i><span>Não prometer que consegue mandar um carro específico pro Brasil. Só falar disso depois de checar a regra, e sem valor.</span></div>
+      <div class="rule"><i>✕</i><span>Não usar logo de montadora como se fosse parceria com ela.</span></div>
+      <div class="rule ok"><i>✓</i><span>Filmar o serviço do jeito que ele é: o barulho da lixa e a cabine de pintura funcionam melhor que cena montada.</span></div>
+      <div class="rule ok"><i>✓</i><span>Primeiro segundo do reel mostra o amassado ou o carro pronto, nunca a oficina vazia.</span></div>
+      <div class="rule ok"><i>✓</i><span>Cores da marca: grafite, amarelo de fita crepe e azul-índigo.</span></div>
+      <div class="rule ok"><i>✓</i><span>Toda legenda fecha com o contato: telefone ou LINE pra quem está no Japão, WhatsApp pra quem está no Brasil.</span></div>
+    </div>
+    <div class="pane" id="p-ideas" role="tabpanel" aria-labelledby="t-ideas" hidden></div>
+  </section>
+
+  <footer class="foot">
+    <div class="legend" id="legend"></div>
+    <p id="upd"></p>
+  </footer>
+</div>
+
+<div class="sheet" id="sheet" hidden>
+  <article class="post" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <header><span class="mini">MM</span><span class="w">murayama_motors1<small id="m-when"></small></span><button class="close" id="close" aria-label="Fechar">×</button></header>
+    <div class="media" id="m-media"><span class="pill" id="m-pill"></span><b id="m-title"></b></div>
+    <div class="acts" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11Z"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 3 11 14M22 3l-7 18-4-7-7-4Z"/></svg>
+    </div>
+    <div class="body" id="m-body"></div>
+  </article>
+</div>
+
+<!-- DADOS: p = pilar (arte, reiza, processo, agenda); f = formato.-->
+<script type="application/json" id="dados">{
+ "atualizado": "2026-11-26",
+ "perfil": {
+  "handle": "murayama_motors1",
+  "posts": 14,
+  "seg": 108,
+  "sgn": 151
+ },
+ "pilares": {
+  "arte": "Antes e depois",
+  "reiza": "Quem faz",
+  "processo": "Bastidor",
+  "agenda": "Contato e agenda"
+ },
+ "leitura": [
+  "Perfil lido em 26/11: @murayama_motors1 (MURAYAMA MOTORS), 14 posts, 108 seguidores, 151 seguindo.",
+  "Google Maps: 村山モータース, funilaria e pintura (auto bodywork mechanic), 313-2 Modo, Sakai, Sashima, Ibaraki 306-0423. Nota 5,0 com 10 avaliações. Fotos do pátio com carros esportivos japoneses.",
+  "O Hiro (村山博幸) morou em São Carlos antes de voltar pro Japão, fala português e toca a oficina sozinho. Já pensava em fazer Google Ads pra oficina.",
+  "Ele consegue mandar carro pro Brasil e tem contatos aqui. Combinado na conversa: começar vendendo no Japão e atrair público brasileiro em paralelo.",
+  "Brasil: carro usado só entra com 30 anos ou mais (veículo de coleção), segundo matérias de imprensa. Falta confirmar com despachante ou Receita Federal antes de falar com cliente.",
+  "O Maps tem poucas informações sobre os serviços. Descrição, categorias e fotos novas ajudam a oficina a aparecer na busca local.",
+  "Fim de ano no Japão costuma ter pausa nas oficinas. O Hiro confirma as datas de fechamento pra gente avisar no feed."
+ ],
+ "posts": [
+  {
+   "d": "2026-12-01",
+   "f": "Reels",
+   "p": "reiza",
+   "t": "De São Carlos pra uma oficina no Japão",
+   "gancho": "Hiro falando pra câmera nos 2 primeiros segundos: \"Morei em São Carlos e hoje pinto carro no Japão\".",
+   "roteiro": [
+    "Ele se apresentando, 20 s, na oficina",
+    "Cortes: lixando, cabine de pintura, carro pronto",
+    "Fecha: \"Quer ver como é uma funilaria japonesa? Segue aqui\""
+   ],
+   "legenda": "村山モータースの村山です。茨城県境町で板金塗装をしています。 Prazer, sou o Hiro! Morei em São Carlos e hoje toco uma funilaria no Japão. Aqui vou mostrar como funciona.",
+   "story": "Caixinha: \"O que você quer ver da oficina?\""
+  },
+  {
+   "d": "2026-12-04",
+   "f": "Carrossel",
+   "p": "arte",
+   "t": "Do amassado ao carro novo",
+   "gancho": "Capa com o antes e o depois do mesmo ângulo.",
+   "roteiro": [
+    "Capa: antes e depois",
+    "Foto do dano",
+    "Lixa e massa",
+    "Pintura",
+    "Resultado [ele manda as fotos]"
+   ],
+   "legenda": "キズ・ヘコミも元通りに。Antes e depois de um reparo de verdade. Arrasta pra ver.",
+   "story": "Enquete: \"Qual dano você acha que deu mais trabalho?\""
+  },
+  {
+   "d": "2026-12-08",
+   "f": "Reels",
+   "p": "processo",
+   "t": "A cabine de pintura em 30 segundos",
+   "gancho": "Primeiro segundo: a pistola soltando a tinta.",
+   "roteiro": [
+    "Fita crepe e proteção",
+    "Primeira demão",
+    "Verniz",
+    "Carro saindo da cabine"
+   ],
+   "legenda": "塗装ブースの30秒 🎨 A cabine de pintura em 30 segundos.",
+   "story": "Bastidor: \"hoje na oficina\""
+  },
+  {
+   "d": "2026-12-11",
+   "f": "Post",
+   "p": "agenda",
+   "t": "Orçamento de funilaria e pintura em Sakai",
+   "gancho": "Post em japonês pra quem mora perto. Arte grafite e amarelo.",
+   "roteiro": [
+    "Título: 板金塗装のご相談はお気軽に",
+    "Serviços: キズ・ヘコミ・バンパー修理",
+    "Como falar: telefone e LINE [ele confirma]",
+    "Endereço e como chegar"
+   ],
+   "legenda": "キズ・ヘコミ・バンパー修理のご相談はお気軽にどうぞ。茨城県境町。 Orçamento de funilaria e pintura em Sakai, Ibaraki. Fale pelo link da bio.",
+   "story": "Repostar com o link do contato"
+  },
+  {
+   "d": "2026-12-15",
+   "f": "Reels",
+   "p": "arte",
+   "t": "O carro mais legal que passou por aqui",
+   "gancho": "Primeiro segundo: o carro entrando ou o motor ligando. Texto: \"Isso na garagem de uma oficina no Japão\".",
+   "roteiro": [
+    "Carro esportivo no pátio [só com ok do dono]",
+    "Detalhe do serviço",
+    "Saída do carro"
+   ],
+   "legenda": "今月いちばんの一台 🚗 O carro mais legal do mês na oficina. Qual é o seu favorito?",
+   "story": "Caixinha: \"Que carro japonês você queria ver aqui?\""
+  },
+  {
+   "d": "2026-12-18",
+   "f": "Carrossel",
+   "p": "processo",
+   "t": "5 passos pra consertar um para-choque",
+   "gancho": "Capa: um para-choque rachado e a pergunta \"Dá pra salvar?\".",
+   "roteiro": [
+    "Capa",
+    "Avaliar o dano",
+    "Reparar",
+    "Preparar e pintar",
+    "Montar e polir"
+   ],
+   "legenda": "バンパー修理の流れ。Os 5 passos de um reparo de para-choque. Salva pra quando precisar.",
+   "story": "Enquete: \"Trocar ou consertar?\""
+  },
+  {
+   "d": "2026-12-22",
+   "f": "Reels",
+   "p": "reiza",
+   "t": "Dá pra mandar carro japonês pro Brasil?",
+   "gancho": "Hiro respondendo a pergunta que todo brasileiro faz, com calma e sem prometer.",
+   "roteiro": [
+    "Pergunta na tela",
+    "Ele explica o que sabe e o que ainda precisa checar",
+    "Fecha: \"Se você quer saber mais, comenta\""
+   ],
+   "legenda": "Pergunta que eu mais recebo. Resposta honesta: depende do carro e da regra do Brasil. [Só publicar depois de conferir a regra com um despachante.]",
+   "story": "Caixinha: \"Qual carro você sonha em ter?\""
+  },
+  {
+   "d": "2026-12-25",
+   "f": "Post",
+   "p": "arte",
+   "t": "Obrigado, 2026",
+   "gancho": "Foto do pátio ou da equipe de 1 pessoa, com a nota 5,0 do Google.",
+   "roteiro": [
+    "Foto da oficina",
+    "Texto de agradecimento",
+    "Aviso de fechamento de fim de ano [ele confirma as datas]"
+   ],
+   "legenda": "今年もありがとうございました。Obrigado a cada cliente e a cada seguidor do Brasil. Avisamos aqui a data da pausa de fim de ano.",
+   "story": "Repostar avaliações do Google"
+  },
+  {
+   "d": "2027-01-05",
+   "f": "Reels",
+   "p": "processo",
+   "t": "Primeiro carro do ano",
+   "gancho": "Primeiro segundo: portão abrindo e o primeiro carro entrando.",
+   "roteiro": [
+    "Volta do ano",
+    "Primeiro serviço",
+    "Meta do ano em uma frase"
+   ],
+   "legenda": "新年のスタート。Primeiro carro do ano na oficina. 2027 começou.",
+   "story": "Bastidor: \"volta ao trabalho\""
+  },
+  {
+   "d": "2027-01-08",
+   "f": "Carrossel",
+   "p": "agenda",
+   "t": "Agenda aberta em janeiro",
+   "gancho": "Arte grafite e amarelo com os dias livres.",
+   "roteiro": [
+    "Capa: 1月の空き状況",
+    "Como marcar",
+    "Contato [ele confirma]",
+    "Endereço"
+   ],
+   "legenda": "1月のご予約受付中。Agenda de janeiro aberta, fale pelo link da bio.",
+   "story": "Contador de vagas [ele confirma]"
+  }
+ ],
+ "stories": [
+  "Bastidor do dia na oficina",
+  "Caixinha: que carro você quer ver?",
+  "Carro entregue e cliente feliz",
+  "Resumo do mês"
+ ],
+ "ideias": [
+  {
+   "t": "Bio nova",
+   "d": "Murayama Motors · 村山モータース / 板金塗装 · Funilaria e pintura / Sakai, Ibaraki, Japão · Fala português / Orçamento pelo link."
+  },
+  {
+   "t": "Ficha do Google",
+   "d": "Preencher categorias (板金塗装, mecânico), descrição em japonês e português, horário, fotos novas e responder as 10 avaliações. É de graça e pesa muito na busca local."
+  },
+  {
+   "t": "Campanha de pesquisa",
+   "d": "Títulos de exemplo: 境町の板金塗装｜村山モータース / キズ・ヘコミ修理のご相談はこちら / 電話・LINEでお気軽にお問い合わせ. O Hiro revisa o japonês antes de ir ao ar."
+  },
+  {
+   "t": "Link de contato",
+   "d": "Uma página só com telefone, LINE e WhatsApp, pra quem está no Japão e pra quem está no Brasil."
+  },
+  {
+   "t": "Brasileiros em Ibaraki",
+   "d": "A região tem moradores brasileiros que precisam de funilaria e falam português com o Hiro. Vale conferir quantos são e onde se reúnem."
+  },
+  {
+   "t": "TikTok e Shorts",
+   "d": "Os mesmos reels no TikTok e no YouTube Shorts. Custa zero e alcança mais gente no Brasil."
+  },
+  {
+   "t": "Teste dos carros",
+   "d": "Só depois de a regra ser confirmada: escolher 1 modelo elegível, levantar custos e prazos com despachante e só então abrir pro público."
+  }
+ ]
+}</script>
+<script>
+const D = JSON.parse(document.getElementById("dados").textContent);
+const COL = {arte:["--arte","--arte-bg"],reiza:["--reiza","--reiza-bg"],agenda:["--agenda","--agenda-bg"],processo:["--processo","--processo-bg"]};
+const MES = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const MESL = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+const SEM = ["dom","seg","ter","qua","qui","sex","sáb"];
+const fmt = n => n==null ? "–" : n.toLocaleString("pt-BR");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const dt = iso => { const [y,m,d]=iso.split("-").map(Number); return new Date(Date.UTC(y,m-1,d)); };
+const dm = iso => { const x=dt(iso); return String(x.getUTCDate()).padStart(2,"0")+"/"+String(x.getUTCMonth()+1).padStart(2,"0"); };
+const wd = iso => SEM[dt(iso).getUTCDay()];
+const style = p => `--c:var(${COL[p][0]});--b:var(${COL[p][1]})`;
+const ICON = {
+  Reels:'<svg class="k" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m10 8 6 4-6 4Z"/></svg>',
+  Carrossel:'<svg class="k" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="3" width="14" height="14" rx="2"/><path d="M3 7v12a2 2 0 0 0 2 2h12"/></svg>',
+  Post:'<svg class="k" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="3" width="14" height="14" rx="2"/><path d="M3 7v12a2 2 0 0 0 2 2h12"/></svg>'
+};
+
+document.getElementById("handle").textContent = D.perfil.handle;
+document.getElementById("s-posts").textContent = fmt(D.perfil.posts);
+document.getElementById("s-seg").textContent = fmt(D.perfil.seg);
+document.getElementById("s-sgn").textContent = fmt(D.perfil.sgn);
+document.getElementById("upd").textContent = D.perfil.posts==null ? `Plano de 26/11. Números do perfil entram depois da leitura. Toque num post para ver roteiro e legenda.` : `Números lidos em 26/11. Toque num post para ver roteiro e legenda.`;
+
+const leg = document.getElementById("legend");
+for (const [k,v] of Object.entries(D.pilares)) leg.insertAdjacentHTML("beforeend", `<span class="chip" style="${style(k)}"><i></i>${esc(v)}</span>`);
+
+// Stories de domingo, nov a jan: ciclo bastidor, caixinha, frase; último domingo do mês = resumo
+const stories = [];
+for (let x=dt("2026-11-29"); x<=dt("2027-01-10"); x=new Date(x.getTime()+86400000)) {
+  if (x.getUTCDay()!==0) continue;
+  const iso=x.toISOString().slice(0,10);
+  const last = new Date(x.getTime()+7*86400000).getUTCMonth()!==x.getUTCMonth();
+  const i = stories.length % 3;
+  stories.push({d:iso,f:"Story",p:["processo","arte","reiza"][i],t:last?D.stories[3]:D.stories[i],
+    gancho:last?"Os posts do mês num story só, com enquete do que mais ajudou.":"Story rápido de domingo para lembrar quem segue.",
+    roteiro:last?["Print de cada post do mês","Enquete: qual mais ajudou?"]:[D.stories[i]],legenda:"(só stories)",story:D.stories[last?3:i]});
+}
+
+// Feed: reels e posts, mais novo primeiro
+const grid=document.getElementById("p-grid");
+[...D.posts].sort((a,b)=>b.d.localeCompare(a.d)).forEach(p=>{
+  const b=document.createElement("button"); b.className="tile"; b.setAttribute("style",style(p.p));
+  b.setAttribute("aria-label",`${p.t}, ${dm(p.d)}`);
+  b.innerHTML=`<span class="d">${dm(p.d)}</span>${ICON[p.f]||""}<span class="t">${esc(p.t)}</span>`;
+  b.onclick=()=>openPost(p); grid.append(b);
+});
+
+// Agenda por mês
+const all=[...D.posts,...stories].sort((a,b)=>a.d.localeCompare(b.d));
+const cal=document.getElementById("p-cal");
+let html=`<h3>Dezembro e janeiro</h3><p style="margin:0;color:var(--muted)">Reels às terças e post ou carrossel às sextas, de 01/12 a 08/01. Stories aos domingos. Postar às 20h de Brasília, que é de manhã no Japão. Tudo ajustável com você.</p>`, cur="";
+all.forEach((p,i)=>{
+  const m=p.d.slice(0,7);
+  if(m!==cur){cur=m; const x=dt(p.d); html+=`<div class="month">${MESL[x.getUTCMonth()]} ${x.getUTCFullYear()}</div>`;}
+  html+=`<button class="row" data-i="${i}"><span class="dt">${dm(p.d)}<small>${wd(p.d)}</small></span><span class="tx"><b>${esc(p.t)}</b><span class="pill" style="${style(p.p)}">${esc(p.f)}${p.canva?" · arte pronta":""} · ${esc(D.pilares[p.p])}</span></span></button>`;
+});
+cal.innerHTML=html;
+cal.querySelectorAll(".row").forEach(r=>r.onclick=()=>openPost(all[+r.dataset.i]));
+
+document.getElementById("p-ideas").innerHTML=`<h3>Leitura do perfil</h3><ul>${D.leitura.map(l=>`<li>${esc(l)}</li>`).join("")}</ul><h3>Banco de ideias</h3>`+D.ideias.map(i=>`<div class="idea"><b>${esc(i.t)}</b><span>${esc(i.d)}</span></div>`).join("");
+
+// Abas
+const tabs=[...document.querySelectorAll(".tabs button")];
+tabs.forEach(t=>t.onclick=()=>tabs.forEach(x=>{const on=x===t; x.setAttribute("aria-selected",on); document.getElementById(x.getAttribute("aria-controls")).hidden=!on;}));
+
+
+// Instagram / Planejamento
+const MODE={ig:["m-ig","ig"],plan:["m-plan","v-plan"]};
+function setMode(k){ for(const [n,[b,s]] of Object.entries(MODE)){ const on=n===k; document.getElementById(b).setAttribute("aria-selected",on); document.getElementById(s).hidden=!on; } try{ history.replaceState(null,"",k==="plan"?"#planejamento":"#instagram"); }catch(e){} }
+document.getElementById("m-ig").onclick=()=>setMode("ig");
+document.getElementById("m-plan").onclick=()=>setMode("plan");
+if(location.hash==="#planejamento") setMode("plan");
+
+// Post aberto
+const sheet=document.getElementById("sheet");
+function openPost(p){
+  document.getElementById("m-media").setAttribute("style",style(p.p));
+  document.getElementById("m-pill").textContent=D.pilares[p.p];
+  document.getElementById("m-title").textContent=p.t;
+  document.getElementById("m-when").textContent=`${wd(p.d)} ${dm(p.d)} · ${p.f}`;
+  document.getElementById("m-body").innerHTML=
+    (p.canva?`<a class="go" href="${esc(p.canva)}" target="_blank" rel="noopener">Abrir arte no Canva</a>`:"")+
+    `<h4>Gancho</h4><span>${esc(p.gancho)}</span>`+
+    `<h4>Conteúdo</h4><ol>${p.roteiro.map(r=>`<li>${esc(r)}</li>`).join("")}</ol>`+
+    `<h4>Legenda</h4><span>${esc(p.legenda)}</span>`+
+    `<h4>Stories</h4><span>${esc(p.story)}</span>`;
+  sheet.hidden=false; document.getElementById("close").focus();
+}
+document.getElementById("close").onclick=()=>sheet.hidden=true;
+sheet.onclick=e=>{ if(e.target===sheet) sheet.hidden=true; };
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") sheet.hidden=true; });
+</script>
