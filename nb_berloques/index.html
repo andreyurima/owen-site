@@ -1,188 +1,184 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"></head><body>
-<title>Editorial · NB Berloques</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;600;700&display=swap">
-<style>
-/* Layout: barra com 3 abas (Redes, Planejamento, Status); celular à esquerda e cartões à direita; uma coluna no telefone */
-:root{
-  --bg:#EDEEF1; --card:#FFFFFF; --ink:#141A2A; --mut:#586074; --line:#D6D9E2;
-  --on:#141A2A; --onink:#FFC53D; --sel:#FFC53D; --selink:#141A2A;
-  --t1:#E3E6EE; --t2:#FFEBB5; --t3:#D5E8E2; --tink:#141A2A;
-  --display:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;
-  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0E121D; --card:#171D2C; --ink:#EEF0F6; --mut:#A3AABD; --line:#2A3247;
-  --on:#FFC53D; --onink:#141A2A; --sel:#FFC53D; --selink:#141A2A;
-  --t1:#262E44; --t2:#4A3C14; --t3:#1C3A34; --tink:#EEF0F6; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0E121D; --card:#171D2C; --ink:#EEF0F6; --mut:#A3AABD; --line:#2A3247;
-  --on:#FFC53D; --onink:#141A2A; --sel:#FFC53D; --selink:#141A2A;
-  --t1:#262E44; --t2:#4A3C14; --t3:#1C3A34; --tink:#EEF0F6; color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--body)}
-[hidden]{display:none!important}
-.in{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-header{border-bottom:1px solid var(--line)}
-header .in{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding-block:12px}
-h1{font:800 19px/1.2 var(--display);margin:0;text-wrap:balance}
-.tabs{display:flex;flex-wrap:wrap;gap:6px}
-.tabs button{font:600 14px var(--body);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
-.tabs button[aria-selected="true"]{background:var(--on);color:var(--onink);border-color:var(--on)}
-button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #4C8DFF;outline-offset:2px}
-main .in{padding-block:18px 40px}
-.two{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:20px;align-items:start}
-@media (max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
-.col{display:grid;gap:12px;min-width:0}
-.phone{width:100%;max-width:370px;margin:0 auto;border:8px solid #111522;border-radius:34px;overflow:hidden;background:var(--card)}
-.ph-top{padding:12px 14px;font-weight:700;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
-.ph-head{display:flex;gap:14px;align-items:center;padding:12px 14px 6px}
-.av{flex:none;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--sel);color:var(--selink);font:800 28px var(--display)}
-.st{flex:1;display:flex;justify-content:space-around;text-align:center;font-size:12px;gap:6px}
-.st b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
-.bio{padding:4px 14px 12px;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
-.ig-btn{display:block;margin:0 14px 12px;text-align:center;border-radius:8px;background:#0A74DA;color:#fff;font-weight:700;font-size:13px;padding:7px;text-decoration:none}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;max-height:520px;overflow-y:auto;border-top:1px solid var(--line)}
-.tile{aspect-ratio:4/5;display:flex;flex-direction:column;justify-content:space-between;gap:4px;padding:7px;background:var(--t1);color:var(--tink);overflow:hidden;min-width:0}
-.tile.v{background:var(--t3)}
-.tile.new{background:var(--t2);outline:2px dashed var(--ink);outline-offset:-4px;padding:10px}
-.tile .d{font-size:10.5px;font-weight:700;font-variant-numeric:tabular-nums}
-.tile .t{font:700 12px/1.15 var(--display);overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical}
-.tile .m{font-size:10.5px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
-h2{font:800 20px/1.2 var(--display);margin:26px 0 10px;text-wrap:balance}
-h3{font:700 16px/1.25 var(--display);margin:0 0 8px;text-wrap:balance}
-ul{margin:0;padding-left:18px}
-.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
-.kp div{border:1px solid var(--line);border-radius:10px;padding:9px 11px}
-.kp b{display:block;font:800 23px/1.15 var(--display);font-variant-numeric:tabular-nums}
-.kp span{font-size:12px;color:var(--mut);display:block}
-.sm{font-size:12.5px;color:var(--mut);margin:8px 0 0}
-.day{display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
-.day.bf{border:2px solid var(--sel)}
-.day .dt{font-weight:700;font-variant-numeric:tabular-nums}
-.day .dt span{display:block;color:var(--mut);font-weight:400;font-size:13px}
-.tag{display:inline-block;border-radius:99px;padding:1px 9px;font-size:11.5px;font-weight:700;background:var(--sel);color:var(--selink);margin-bottom:4px}
-.leg{margin-top:8px;border:1px dashed var(--line);border-radius:10px;padding:9px 10px;font-size:13.5px;overflow-wrap:anywhere}
-.copy{margin-top:6px;font:700 12.5px var(--body);border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:5px 12px;cursor:pointer}
-.hero{background:#141A2A;color:#F3F4F8;border-radius:16px;padding:26px 22px}
-.hero small{color:#FFC53D;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:11.5px}
-.hero p.q{font:800 25px/1.2 var(--display);margin:8px 0 14px;text-wrap:balance;max-width:34ch}
-.hero .a{border-top:1px solid #FFC53D;padding-top:12px;margin:0 0 14px}
-.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
-.hero .three div{border:1px solid #39435F;border-radius:10px;padding:10px 12px;font-size:13.5px}
-.hero .three b{display:block;color:#FFC53D}
-.adj dt{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-top:10px}
-.adj dd{margin:2px 0 0;overflow-wrap:anywhere}
-.adj dl{margin:0}
-.tw{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);font-size:13.5px}
-td input{width:100%;max-width:90px;font:14px var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
-.link{font-weight:700;overflow-wrap:anywhere;user-select:all}
-footer .in{padding-block:0 30px;font-size:12.5px;color:var(--mut)}
-</style>
-
-<header><div class="in">
-  <h1 id="h1"></h1>
-  <div class="tabs" role="tablist" aria-label="Seções">
-    <button role="tab" id="t-redes" aria-controls="redes" aria-selected="true">Redes Sociais</button>
-    <button role="tab" id="t-plano" aria-controls="plano" aria-selected="false">Planejamento</button>
-    <button role="tab" id="t-analise" aria-controls="analise" aria-selected="false">Status e análise</button>
-  </div>
-</div></header>
-<main><div class="in">
-  <section id="redes" role="tabpanel" aria-labelledby="t-redes"></section>
-  <section id="plano" role="tabpanel" aria-labelledby="t-plano" hidden></section>
-  <section id="analise" role="tabpanel" aria-labelledby="t-analise" hidden></section>
-</div></main>
-<footer><div class="in" id="foot"></div></footer>
-
-<script type="application/json" id="dados">{"arroba": "nb_berloques", "nome": "NB Berloques", "posts_total": "1.854", "seguidores": "17,7 mil", "seguindo": "4.518", "variacao": "", "bio": ["Somos referência em PRATAS 925 e acessórios diversos!", "🚚 Entrega grátis · 📍 Loja física", "🕘 Seg-Sex: 9h-19h | Sáb: 9h-14h", "nb-berloques.bagypro.com e mais 3 links"], "posts": [{"d": "25/04/24", "f": "reel", "l": "114 mil", "c": "34 mil", "t": "Sorteio: 1 ano de pratas", "fix": true}, {"d": "25/11", "f": "post", "l": 4, "c": 0, "t": "Compre pelo WhatsApp, 10x"}, {"d": "25/11", "f": "post", "l": 4, "c": 0, "t": "Compre pelo WhatsApp, 10x"}, {"d": "23/11", "f": "post", "l": 6, "c": 0, "t": "Pedido em até 10x sem juros"}, {"d": "23/11", "f": "post", "l": 12, "c": 0, "t": "Piercing para cartilagem"}, {"d": "23/11", "f": "post", "l": 15, "c": 0, "t": "Piercing para cartilagem"}, {"d": "23/11", "f": "post", "l": 5, "c": 0, "t": "Piercing para cartilagem"}, {"d": "23/11", "f": "post", "l": 5, "c": 0, "t": "Piercing para cartilagem"}, {"d": "19/11", "f": "reel", "l": 119, "c": 6, "t": "Aviso do feriado com humor"}, {"d": "19/11", "f": "post", "l": 16, "c": 0, "t": "Anel trevo da sorte"}, {"d": "17/11", "f": "reel", "l": 26, "c": 3, "t": "Voltamos: caixas do fim de ano"}, {"d": "09/11", "f": "reel", "l": 16, "c": 0, "t": "Entrega também de manhã"}], "funciona": ["Entrega grátis e 10x sem juros são argumentos fortes.", "Foto no pulso com o preço escrito.", "Vídeo com gente rende mais: o aviso do feriado teve 119 curtidas."], "confirmar": ["A condição de Black Friday.", "As 5 peças que entram, com estoque.", "O número do WhatsApp de Vendas."], "paraque": "vender pelo site e pelo WhatsApp de Vendas na sexta e no sábado.", "ritmo": "1 vídeo por dia, fotos juntas em carrossel.", "plano": [{"d": "26/11", "dow": "qui", "t": "3 peças que entram amanhã", "f": "Reel", "mostrar": "a atendente mostra as peças", "leg": "Amanhã tem Black Friday na NB. Spoiler de 3 peças. Entrega grátis. Mande BLACK no WhatsApp.", "bf": false}, {"d": "27/11", "dow": "sex", "t": "Abriu a Black Friday", "f": "Reel", "mostrar": "peça na mão e preço na tela", "leg": "[condição] hoje, em até 10x sem juros e com entrega grátis. Mande BLACK.", "bf": true}, {"d": "27/11", "dow": "sex", "t": "Vitrine com preços", "f": "Carrossel", "mostrar": "até 10 peças num post só", "leg": "Arraste e escolha. Mande o número da peça e a palavra BLACK.", "bf": true}, {"d": "28/11", "dow": "sáb", "t": "Loja até 14h", "f": "Stories", "mostrar": "movimento da loja e o que ainda tem", "leg": "Sábado até 14h na loja. Depois, pelo site.", "bf": false}, {"d": "30/11", "dow": "seg", "t": "Rota da manhã", "f": "Reel", "mostrar": "os pedidos saindo para entrega", "leg": "Seu pedido da Black Friday saindo. Entrega grátis na cidade.", "bf": false}], "pergunta": "Como a NB faz a Black Friday render mais por post?", "resposta": "menos fotos repetidas, mais vídeo com gente e a condição fixada no topo.", "ajustes": [{"titulo": "Juntar fotos repetidas", "curto": "Um carrossel no lugar de vários", "viu": "Em 23/11, 4 posts saíram com a mesma legenda do piercing. Em 25/11, 2 iguais.", "fazer": "Reunir as fotos parecidas em um carrossel.", "medir": "Curtidas e mensagens por post."}, {"titulo": "Vídeo com gente", "curto": "Black Friday na mão", "viu": "Reel de 19/11: 119 curtidas. Fotos de 23 e 25/11: de 4 a 15.", "fazer": "Anunciar a Black Friday em vídeo, com 3 peças e preço.", "medir": "Curtidas do vídeo e mensagens no dia."}, {"titulo": "Fixar o que vale agora", "curto": "Condição, entrega e 10x", "viu": "O post fixado é um sorteio de abril de 2024.", "fazer": "Fixar a condição da Black Friday e a entrega grátis.", "medir": "Toques no link da bio."}], "indicador": "Pedidos com a palavra BLACK", "como_contar": "Peça BLACK em toda peça. Anote quantos chamaram e quantos compraram.", "zap": "", "m14": "10", "mediana": "12", "limites": ["Lemos o perfil e os 12 posts que aparecem sem login, em 25/11/2026.", "Não vimos alcance, visualizações, stories nem mensagens: isso só quem tem acesso à conta vê.", "Curtidas e comentários são os que o Instagram mostra no dia da leitura. Eles mudam com o tempo."]}</script>
-<script>
-"use strict";
-const D = JSON.parse(document.getElementById("dados").textContent);
-const $ = id => document.getElementById(id);
-const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const li = a => "<ul>" + a.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>";
-const eng = p => p.l == null ? "curtidas ocultas" : p.l + " curt." + (p.c ? " · " + p.c + " com." : "");
-const tilePost = p => `<div class="tile${p.f === "reel" ? " v" : ""}"><span class="d">${esc(p.d)}${p.fix ? " · fixado" : ""}</span><span class="t">${esc(p.t)}</span><span class="m">${p.f === "reel" ? "Reel" : "Post"} · ${esc(p.collab ? "em parceria" : eng(p))}</span></div>`;
-const tileNew = p => `<div class="tile new"><span class="d">${esc(p.d)}</span><span class="t">${esc(p.t)}</span><span class="m">${esc(p.f)} · proposta</span></div>`;
-const phone = tiles => `<div class="phone"><div class="ph-top">${esc(D.arroba)}</div>
-  <div class="ph-head"><div class="av" aria-hidden="true">${esc(D.nome.replace(/^Ô /,"").charAt(0))}</div><div class="st"><div><b>${esc(D.posts_total)}</b>posts</div><div><b>${esc(D.seguidores)}</b>seguidores</div><div><b>${esc(D.seguindo)}</b>seguindo</div></div></div>
-  <div class="bio"><b>${esc(D.nome)}</b><br>${D.bio.map(esc).join("<br>")}</div>
-  <a class="ig-btn" href="https://www.instagram.com/${esc(D.arroba)}/" target="_blank" rel="noopener">Abrir no Instagram</a>
-  <div class="grid">${tiles}</div></div>`;
-
-$("h1").textContent = "Marketing · " + D.nome;
-
-$("redes").innerHTML = `<div class="two">${phone(D.posts.map(tilePost).join(""))}
- <div class="col">
-  <div class="card"><h3>Instagram · lido em 25/11</h3><div class="kp">
-    <div><b>${esc(D.seguidores)}</b><span>seguidores${D.variacao ? " · " + esc(D.variacao) : ""}</span></div>
-    <div><b>${esc(D.posts_total)}</b><span>posts no perfil</span></div>
-    <div><b>${esc(D.m14)}</b><span>posts de 11 a 25/11</span></div>
-    <div><b>${esc(D.mediana)}</b><span>curtidas por post (o do meio)</span></div>
-  </div><p class="sm">Os quadros do celular resumem os posts mais recentes. As fotos não foram copiadas.</p></div>
-  <div class="card"><h3>O que já funciona</h3>${li(D.funciona)}</div>
-  <div class="card"><h3>A confirmar com você</h3>${li(D.confirmar)}</div>
- </div></div>`;
-
-$("plano").innerHTML = `<div class="two">${phone(D.plano.slice().reverse().map(tileNew).join("") + D.posts.filter(p => !p.fix).map(tilePost).join(""))}
- <div class="col">
-  <div class="card"><h3>Black Friday · sexta, 27/11</h3><ul>
-    <li><b>Para quê:</b> ${esc(D.paraque)}</li>
-    <li><b>Ritmo:</b> ${esc(D.ritmo)}</li>
-    <li><b>Quem:</b> a Owen monta as peças, você aprova e confirma oferta e preço.</li></ul></div>
-  ${D.plano.map((p, i) => `<article class="day${p.bf ? " bf" : ""}"><div class="dt">${esc(p.d)}<span>${esc(p.dow)}</span></div><div>
-    ${p.bf ? '<span class="tag">Black Friday</span>' : ""}<h3>${esc(p.t)}</h3><div>${esc(p.f)} · ${esc(p.mostrar)}</div>
-    <div class="leg" id="leg${i}">${esc(p.leg)}</div><button class="copy" data-alvo="leg${i}">Copiar legenda</button></div></article>`).join("")}
-  <p class="sm">O que está entre [colchetes] só entra depois que você confirmar.</p>
- </div></div>`;
-
-const dias = ["26/11 qui","27/11 sex","28/11 sáb","29/11 dom","30/11 seg"];
-const url = D.zap ? "https://wa.me/" + D.zap + "?text=BLACK" : "";
-$("analise").innerHTML = `
- <div class="hero"><small>${esc(D.nome)} · Black Friday 2026</small><p class="q">${esc(D.pergunta)}</p>
-  <p class="a"><b>Resposta:</b> ${esc(D.resposta)}</p>
-  <div class="three">${D.ajustes.map(a => `<div><b>${esc(a.titulo)}</b>${esc(a.curto)}</div>`).join("")}</div></div>
- <h2>3 ajustes</h2>
- <div class="three">${D.ajustes.map(a => `<article class="card adj"><h3>${esc(a.titulo)}</h3><dl>
-   <dt>O que vimos</dt><dd>${esc(a.viu)}</dd><dt>O que fazer</dt><dd>${esc(a.fazer)}</dd><dt>Como medir</dt><dd>${esc(a.medir)}</dd></dl></article>`).join("")}</div>
- <h2>Um número para acompanhar</h2>
- <div class="card"><h3>${esc(D.indicador)}</h3>
-  <p>${esc(D.como_contar)}</p>
-  ${url ? `<p>Link para a bio e os stories:<br><span class="link" id="zap">${esc(url)}</span><br><button class="copy" data-alvo="zap">Copiar link</button></p><p class="sm">Teste o link em outro celular antes de publicar.</p>` : ""}
-  <div class="tw"><table><thead><tr><th>Dia</th><th>Contatos</th><th>Fechados</th></tr></thead><tbody>
-  ${dias.map((d, i) => `<tr><td>${d}</td><td><input id="c${i}" inputmode="numeric" aria-label="Contatos em ${d}"></td><td><input id="f${i}" inputmode="numeric" aria-label="Fechados em ${d}"></td></tr>`).join("")}
-  </tbody></table></div><p class="sm">O que você digitar fica salvo só neste aparelho.</p></div>
- <h2>Como lemos</h2>
- <div class="card">${li(D.limites)}</div>`;
-
-$("foot").innerHTML = "Painel feito pela Owen. Proposta montada com o que é público no Instagram, lido em 25/11/2026, sem acesso à sua conta. Nada foi publicado no seu perfil. Quer as peças prontas? WhatsApp da Owen: (11) 92751-5032.";
-
-const CH = "owen-" + D.arroba + "-";
-document.querySelectorAll("td input").forEach(el => {
-  try { el.value = localStorage.getItem(CH + el.id) || ""; } catch (e) {}
-  el.addEventListener("input", () => { try { localStorage.setItem(CH + el.id, el.value); } catch (e) {} });
-});
-document.addEventListener("click", e => {
-  const b = e.target.closest(".copy"); if (!b) return;
-  const alvo = $(b.dataset.alvo), nome = b.textContent;
-  const selecionar = () => { const r = document.createRange(); r.selectNodeContents(alvo); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Texto selecionado: copie"; };
-  const ok = () => { b.textContent = "Copiado"; setTimeout(() => b.textContent = nome, 1600); };
-  if (navigator.clipboard) navigator.clipboard.writeText(alvo.textContent).then(ok, selecionar); else selecionar();
-});
-
-const nomes = ["redes","plano","analise"];
-function abrir(n) {
-  if (!nomes.includes(n)) n = "redes";
-  nomes.forEach(k => { $(k).hidden = k !== n; $("t-" + k).setAttribute("aria-selected", k === n); });
-}
-nomes.forEach(k => $("t-" + k).onclick = () => { abrir(k); try { history.replaceState(null, "", "#" + k); } catch (e) {} });
-addEventListener("hashchange", () => abrir(location.hash.slice(1)));
-abrir(location.hash.slice(1));
-</script>
-
-<footer style="padding:24px;text-align:center"><a href="https://wa.me/5511927515032" style="color:inherit">Fale com a Owen pelo WhatsApp</a></footer></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Abra as pautas, escolha as datas e acompanhe o que está pronto para publicar.">
+  <title>Editorial NB Berloques · Owen</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../editorial/editorial.css">
+  <script src="../editorial/editorial.js" defer></script>
+</head>
+<body>
+  <header class="mast"><div class="wrap"><p class="owner">Owen · Editorial</p>
+    <h1>NB Berloques</h1><p class="lede">Abra as pautas, escolha as datas e acompanhe o que está pronto para publicar.</p></div></header>
+  <nav class="nav" aria-label="Seções do editorial"><div class="wrap" id="nav"></div></nav>
+  <main class="wrap"><div id="notice" class="announce" role="status" aria-live="polite"></div><div id="app"></div>
+    <noscript>Ative o JavaScript para abrir as pautas e copiar as legendas.</noscript></main>
+  <footer class="foot"><div class="wrap"><span>Editorial da Owen · NB Berloques</span><a href="https://wa.me/5511927515032">Falar com a Owen</a></div></footer>
+  <script type="application/json" id="editorial-data">{
+  "slug": "nb_berloques",
+  "revisadoEm": "2026-11-28",
+  "artes": [],
+  "contatos": [],
+  "evidencias": [
+    {
+      "titulo": "Perfil no Instagram",
+      "url": "https://www.instagram.com/nb_berloques/"
+    },
+    {
+      "titulo": "Catálogo NB Berloques",
+      "url": "https://catalogoapp.mobi/nbberloques"
+    }
+  ],
+  "redes": {
+    "leitura": "2026-11-25",
+    "instagram": "https://www.instagram.com/nb_berloques/",
+    "funciona": [
+      "Entrega grátis e 10x sem juros são argumentos fortes.",
+      "Foto no pulso com o preço escrito.",
+      "Vídeo com gente rende mais: o aviso do feriado teve 119 curtidas."
+    ],
+    "posts": [
+      {
+        "d": "25/04/24",
+        "t": "Sorteio: 1 ano de pratas",
+        "l": "114 mil"
+      },
+      {
+        "d": "25/11",
+        "t": "Compre pelo WhatsApp, 10x",
+        "l": 4
+      },
+      {
+        "d": "25/11",
+        "t": "Compre pelo WhatsApp, 10x",
+        "l": 4
+      },
+      {
+        "d": "23/11",
+        "t": "Pedido em até 10x sem juros",
+        "l": 6
+      },
+      {
+        "d": "23/11",
+        "t": "Piercing para cartilagem",
+        "l": 12
+      },
+      {
+        "d": "23/11",
+        "t": "Piercing para cartilagem",
+        "l": 15
+      },
+      {
+        "d": "23/11",
+        "t": "Piercing para cartilagem",
+        "l": 5
+      },
+      {
+        "d": "23/11",
+        "t": "Piercing para cartilagem",
+        "l": 5
+      },
+      {
+        "d": "19/11",
+        "t": "Aviso do feriado com humor",
+        "l": 119
+      },
+      {
+        "d": "19/11",
+        "t": "Anel trevo da sorte",
+        "l": 16
+      },
+      {
+        "d": "17/11",
+        "t": "Voltamos: caixas do fim de ano",
+        "l": 26
+      },
+      {
+        "d": "09/11",
+        "t": "Entrega também de manhã",
+        "l": 16
+      }
+    ]
+  },
+  "pautas": [
+    {
+      "titulo": "A peça em movimento",
+      "formato": "Reel",
+      "orientacao": "Mostre uma peça no corpo, em luz natural e em um close. Identifique o produto e leve ao destino de compra aprovado.",
+      "legenda": "No close dá pra ver o detalhe. No corpo dá pra ver como fica. Quer consultar essa peça?",
+      "metrica": "Visitas à ficha e compras atribuídas ao Reel",
+      "validar": "Coleção vigente, referência da peça, estoque e canal de venda.",
+      "id": "p1"
+    },
+    {
+      "titulo": "Três combinações da mesma coleção",
+      "formato": "Carrossel",
+      "orientacao": "Reúna fotos semelhantes em uma única publicação e mostre combinações com peças realmente disponíveis.",
+      "legenda": "Três jeitos de combinar. Salve a sua montagem preferida e consulte as peças da coleção.",
+      "metrica": "Salvamentos e cliques no catálogo",
+      "validar": "Coleção, códigos de produto e preços somente se vigentes.",
+      "id": "p2"
+    },
+    {
+      "titulo": "Como encontrar a peça e consultar na loja",
+      "formato": "Stories",
+      "orientacao": "Mostre como identificar a peça no catálogo e encaminhe para um único canal confirmado de atendimento.",
+      "legenda": "Achou a peça que procurava? Anote a referência e fale com a gente para consultar.",
+      "metrica": "Contatos que chegam com referência de produto",
+      "validar": "Canal vigente e horário oficial, pois perfil e catálogo divergem.",
+      "id": "p3"
+    }
+  ],
+  "arquivo": {
+    "rotulo": "Arquivo · Black Friday 2026",
+    "aviso": "Campanha de novembro de 2026 para consulta. Para as próximas ações, use o planejamento acima.",
+    "pautas": [
+      {
+        "d": "26/11",
+        "f": "Reel",
+        "t": "3 peças que entram amanhã",
+        "mostrar": "a atendente mostra as peças",
+        "leg": "Amanhã tem Black Friday na NB. Spoiler de 3 peças. Entrega grátis. Mande BLACK no WhatsApp."
+      },
+      {
+        "d": "27/11",
+        "f": "Reel",
+        "t": "Abriu a Black Friday",
+        "mostrar": "peça na mão e preço na tela",
+        "leg": "[condição] hoje, em até 10x sem juros e com entrega grátis. Mande BLACK."
+      },
+      {
+        "d": "27/11",
+        "f": "Carrossel",
+        "t": "Vitrine com preços",
+        "mostrar": "até 10 peças num post só",
+        "leg": "Arraste e escolha. Mande o número da peça e a palavra BLACK."
+      },
+      {
+        "d": "28/11",
+        "f": "Stories",
+        "t": "Loja até 14h",
+        "mostrar": "movimento da loja e o que ainda tem",
+        "leg": "Sábado até 14h na loja. Depois, pelo site."
+      },
+      {
+        "d": "30/11",
+        "f": "Reel",
+        "t": "Rota da manhã",
+        "mostrar": "os pedidos saindo para entrega",
+        "leg": "Seu pedido da Black Friday saindo. Entrega grátis na cidade."
+      }
+    ],
+    "dias": [
+      "26/11",
+      "27/11",
+      "28/11",
+      "29/11",
+      "30/11"
+    ]
+  }
+}</script>
+</body>
+</html>
