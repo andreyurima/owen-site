@@ -159,7 +159,7 @@ const SERV = {
   H: { t: 'Automações sem programar', line: 'O que é repetitivo passa a rodar sozinho, e você ganha tempo.' },
   I: { t: 'Site para comércio', line: 'Uma página no seu nome, feita para o celular e para o Google.' },
   J: { t: 'Tráfego pago medido', line: 'Anúncio com cada contato medido, do clique até o WhatsApp.' },
-  K: { t: 'Diagnóstico', line: 'Primeiro eu olho tudo e te digo onde está travando.' }
+  K: { t: 'Diagnóstico', line: 'A Owen analisa como sua empresa aparece no Google e nas redes e sugere o primeiro ajuste.' }
 };
 const DORES = [
   ['Ninguém me acha no Google','A'], ['Tenho poucas avaliações','A'], ['Meu Instagram está parado','B'],
@@ -180,7 +180,7 @@ function askName(){
 
 async function run(){
   chat.innerHTML = '';
-  await owlSays('Me responde 2 coisas e eu te digo por onde começar. Qual é o nome da sua empresa?');
+  await owlSays('Responda duas perguntas para receber uma recomendação. Se quiser avançar, fale com a Owen pelo WhatsApp. Qual é o nome da sua empresa?');
   const empresa = await askName();
   owl.react('nod');
   await owlSays(`Prazer, ${empresa}! O que mais te incomoda hoje?`);
