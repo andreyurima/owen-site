@@ -1,297 +1,411 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Editorial · Fued</title>
 <style>
-/* Layout: barra com 3 abas (Redes, Planejamento, Status); celular à esquerda e cartões à direita; uma coluna no telefone */
+/* Instagram mobile (2025) fiel: perfil, abas grade/reels/marcados, feed de publicações, troca de conta. Fora do celular: Treinos, Calendário, Antes de postar. Dados no JSON #dados. */
 :root{
-  --bg:#EDEEF1; --card:#FFFFFF; --ink:#141A2A; --mut:#586074; --line:#D6D9E2;
-  --on:#141A2A; --onink:#FFC53D; --sel:#FFC53D; --selink:#141A2A;
-  --t1:#E3E6EE; --t2:#FFEBB5; --t3:#D5E8E2; --tink:#141A2A;
-  --display:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;
-  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --page:#f3f4f6; --bg:#ffffff; --ink:#000000; --sec:#737373; --line:#dbdbdb; --btn:#efefef; --btnh:#dbdbdb;
+  --blue:#0095f6; --link:#00376b; --red:#ff3040; --sheet:#ffffff; --hl:#c7c7c7;
+  --ui:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --card:#ffffff; --cline:#e3e5e8; --mut:#5f6670; --acc:#0b3d91;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0E121D; --card:#171D2C; --ink:#EEF0F6; --mut:#A3AABD; --line:#2A3247;
-  --on:#FFC53D; --onink:#141A2A; --sel:#FFC53D; --selink:#141A2A;
-  --t1:#262E44; --t2:#4A3C14; --t3:#1C3A34; --tink:#EEF0F6; color-scheme:dark}}
+  --page:#0b0b0c; --bg:#000000; --ink:#f5f5f5; --sec:#a8a8a8; --line:#262626; --btn:#363636; --btnh:#262626;
+  --link:#e0f1ff; --sheet:#262626; --hl:#363636; --card:#161616; --cline:#2a2a2a; --mut:#a8a8a8; --acc:#8fb4ff; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0E121D; --card:#171D2C; --ink:#EEF0F6; --mut:#A3AABD; --line:#2A3247;
-  --on:#FFC53D; --onink:#141A2A; --sel:#FFC53D; --selink:#141A2A;
-  --t1:#262E44; --t2:#4A3C14; --t3:#1C3A34; --tink:#EEF0F6; color-scheme:dark}
+  --page:#0b0b0c; --bg:#000000; --ink:#f5f5f5; --sec:#a8a8a8; --line:#262626; --btn:#363636; --btnh:#262626;
+  --link:#e0f1ff; --sheet:#262626; --hl:#363636; --card:#161616; --cline:#2a2a2a; --mut:#a8a8a8; --acc:#8fb4ff; color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--body)}
+html,body{margin:0;background:var(--page);color:var(--ink);font:14px/1.35 var(--ui);-webkit-text-size-adjust:100%}
 [hidden]{display:none!important}
-.in{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-header{border-bottom:1px solid var(--line)}
-header .in{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding-block:12px}
-h1{font:800 19px/1.2 var(--display);margin:0;text-wrap:balance}
-.tabs{display:flex;flex-wrap:wrap;gap:6px}
-.tabs button{font:600 14px var(--body);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
-.tabs button[aria-selected="true"]{background:var(--on);color:var(--onink);border-color:var(--on)}
-button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #4C8DFF;outline-offset:2px}
-main .in{padding-block:18px 40px}
-.two{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:20px;align-items:start}
-@media (max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
-.col{display:grid;gap:12px;min-width:0}
-.phone{width:100%;max-width:370px;margin:0 auto;border:8px solid #111522;border-radius:34px;overflow:hidden;background:var(--card)}
-.ph-top{padding:12px 14px;font-weight:700;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
-.ph-head{display:flex;gap:14px;align-items:center;padding:12px 14px 6px}
-.av{flex:none;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--sel);color:var(--selink);font:800 28px var(--display)}
-.st{flex:1;display:flex;justify-content:space-around;text-align:center;font-size:12px;gap:6px}
-.st b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
-.bio{padding:4px 14px 12px;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
-.ig-btn{display:block;margin:0 14px 12px;text-align:center;border-radius:8px;background:#0A74DA;color:#fff;font-weight:700;font-size:13px;padding:7px;text-decoration:none}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;max-height:520px;overflow-y:auto;border-top:1px solid var(--line)}
-.tile{aspect-ratio:4/5;display:flex;flex-direction:column;justify-content:space-between;gap:4px;padding:7px;background:var(--t1);color:var(--tink);overflow:hidden;min-width:0}
-.tile.v{background:var(--t3)}
-.tile.new{background:var(--t2);outline:2px dashed var(--ink);outline-offset:-4px;padding:10px}
-.tile .d{font-size:10.5px;font-weight:700;font-variant-numeric:tabular-nums}
-.tile .t{font:700 12px/1.15 var(--display);overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical}
-.tile .m{font-size:10.5px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
-h2{font:800 20px/1.2 var(--display);margin:26px 0 10px;text-wrap:balance}
-h3{font:700 16px/1.25 var(--display);margin:0 0 8px;text-wrap:balance}
-ul{margin:0;padding-left:18px}
-.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
-.kp div{border:1px solid var(--line);border-radius:10px;padding:9px 11px}
-.kp b{display:block;font:800 23px/1.15 var(--display);font-variant-numeric:tabular-nums}
-.kp span{font-size:12px;color:var(--mut);display:block}
-.sm{font-size:12.5px;color:var(--mut);margin:8px 0 0}
-.day{display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
-.day.bf{border:2px solid var(--sel)}
-.day .dt{font-weight:700;font-variant-numeric:tabular-nums}
-.day .dt span{display:block;color:var(--mut);font-weight:400;font-size:13px}
-.tag{display:inline-block;border-radius:99px;padding:1px 9px;font-size:11.5px;font-weight:700;background:var(--sel);color:var(--selink);margin-bottom:4px}
-.leg{margin-top:8px;border:1px dashed var(--line);border-radius:10px;padding:9px 10px;font-size:13.5px;overflow-wrap:anywhere}
-.copy{margin-top:6px;font:700 12.5px var(--body);border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:5px 12px;cursor:pointer}
-.hero{background:#141A2A;color:#F3F4F8;border-radius:16px;padding:26px 22px}
-.hero small{color:#FFC53D;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:11.5px}
-.hero p.q{font:800 25px/1.2 var(--display);margin:8px 0 14px;text-wrap:balance;max-width:34ch}
-.hero .a{border-top:1px solid #FFC53D;padding-top:12px;margin:0 0 14px}
-.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
-.hero .three div{border:1px solid #39435F;border-radius:10px;padding:10px 12px;font-size:13.5px}
-.hero .three b{display:block;color:#FFC53D}
-.adj dt{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-top:10px}
-.adj dd{margin:2px 0 0;overflow-wrap:anywhere}
-.adj dl{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+svg{display:block}
+.top{max-width:1100px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px)) 6px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between}
+.top h1{margin:0;font:700 17px var(--ui)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid var(--cline);background:var(--card);border-radius:999px;padding:6px 13px;font-weight:600;font-size:13px}
+.seg button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stage{max-width:1100px;margin:0 auto;padding:6px max(16px,env(safe-area-inset-left,0px)) 40px}
+.when{display:flex;align-items:center;justify-content:center;gap:8px;margin:4px 0 12px;font-size:13px;color:var(--mut)}
+.when select{font:600 13px var(--ui);color:var(--ink);background:var(--card);border:1px solid var(--cline);border-radius:8px;padding:5px 8px}
+
+/* ---------- o celular ---------- */
+.phone{position:relative;width:100%;max-width:390px;margin:0 auto;height:min(844px,calc(100dvh - 120px));min-height:620px;background:var(--bg);border-radius:44px;border:10px solid #111;box-shadow:0 30px 70px rgba(0,0,0,.25);overflow:hidden;display:flex;flex-direction:column}
+.sb{flex:none;display:flex;justify-content:space-between;align-items:center;padding:12px 26px 4px;font-weight:600;font-size:15px}
+.sb i{font-style:normal;display:flex;gap:5px;align-items:center}
+.scr{position:relative;flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.scr::-webkit-scrollbar{display:none}
+.bar{position:sticky;top:0;z-index:3;background:var(--bg);display:flex;align-items:center;justify-content:space-between;padding:6px 14px 8px;min-height:44px}
+.bar .h{display:flex;align-items:center;gap:4px;font:700 21px var(--ui);letter-spacing:-.2px}
+.bar .h svg{width:14px;height:14px}
+.bar .r{display:flex;gap:22px}
+.bar .r svg,.nav svg{width:25px;height:25px}
+.bar.sub{justify-content:flex-start;gap:20px;border-bottom:1px solid var(--line)}
+.bar.sub b{font-size:16px}
+.bar.sub small{display:block;color:var(--sec);font-size:12px;font-weight:600;text-transform:uppercase}
+.ph{display:flex;align-items:center;gap:22px;padding:4px 16px 0}
+.av{position:relative;flex:none;width:86px;height:86px;border-radius:50%;display:grid;place-items:center;font:600 32px var(--ui);color:#fff}
+.av.f{background:linear-gradient(135deg,#5a6270,#2b3038)}
+.av.u{background:#0b3d91}
+.av .plus{position:absolute;right:-2px;bottom:-2px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);border:3px solid var(--bg);display:grid;place-items:center;font:700 18px/1 var(--ui)}
+.who{flex:1;min-width:0}
+.who .nm{font-weight:600;font-size:15px;margin:0 0 6px}
+.cnt{display:flex;gap:18px}
+.cnt div{font-size:14px;line-height:1.2}
+.cnt b{display:block;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+.bio{padding:10px 16px 0;font-size:14px;line-height:1.4;white-space:pre-line;overflow-wrap:anywhere}
+.bio .cat{color:var(--sec)}
+.bio .m{color:var(--link)}
+.btns{display:flex;gap:6px;padding:12px 16px 0}
+.btns span{flex:1;text-align:center;background:var(--btn);border-radius:8px;padding:7px 0;font-weight:600;font-size:14px}
+.btns span.i{flex:none;width:34px;display:grid;place-items:center}
+.btns span.i svg{width:16px;height:16px}
+.hls{display:flex;gap:14px;overflow-x:auto;padding:16px 16px 4px;scrollbar-width:none}
+.hls::-webkit-scrollbar{display:none}
+.hls div{flex:none;width:66px;text-align:center;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hls i{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 5px;border-radius:50%;border:1px solid var(--hl);font-style:normal;font-size:24px;position:relative}
+.hls i::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--btn);z-index:0}
+.hls i span{position:relative;z-index:1}
+.hls i.nv::after{background:transparent}
+.ptabs{position:sticky;top:44px;z-index:2;background:var(--bg);display:flex;margin-top:10px;border-bottom:1px solid var(--line)}
+.ptabs button{flex:1;display:grid;place-items:center;height:44px;color:var(--sec);border-bottom:1px solid transparent;margin-bottom:-1px}
+.ptabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.ptabs svg{width:24px;height:24px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.tile{position:relative;aspect-ratio:3/4;overflow:hidden;display:block;width:100%;text-align:left;min-width:0}
+.tile.r{aspect-ratio:9/16}
+.tile.r .art{padding-bottom:30px}
+.art{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:9px;color:#fff;background:var(--c,#333)}
+.art::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 100% 0%,rgba(255,255,255,.18),transparent 60%),repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 2px,transparent 2px 14px)}
+.art .k{position:relative;font:800 10px var(--ui);letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.art .t{position:relative;font:800 13px/1.12 var(--ui);overflow:hidden;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;text-wrap:balance}
+.art .e{position:absolute;top:8px;left:9px;font-size:16px}
+.art.old{background:linear-gradient(160deg,#9aa1a9,#5e656e)}
+.ic{position:absolute;top:7px;right:7px;width:18px;height:18px;color:#fff;filter:drop-shadow(0 0 2px rgba(0,0,0,.5))}
+.vw{position:absolute;left:8px;bottom:7px;display:flex;gap:4px;align-items:center;color:#fff;font-weight:600;font-size:13px;text-shadow:0 0 3px rgba(0,0,0,.6)}
+.vw svg{width:14px;height:14px}
+.empty{padding:50px 30px;text-align:center;color:var(--sec)}
+.empty b{display:block;color:var(--ink);font-size:20px;margin-bottom:6px}
+.nav{flex:none;display:flex;justify-content:space-around;align-items:center;padding:10px 6px 22px;border-top:1px solid var(--line);background:var(--bg)}
+.nav .me{width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font:700 11px var(--ui);background:#4a515b;color:#fff}
+
+/* feed de publicações */
+.post{border-bottom:1px solid var(--line);padding-bottom:12px}
+.pt{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.pt .mini{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font:600 13px var(--ui);background:linear-gradient(135deg,#5a6270,#2b3038);box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px #d62976}
+.pt .mini.u{background:#0b3d91}
+.pt .w{flex:1;min-width:0;font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pt .w small{display:block;font-weight:400;font-size:12px;color:var(--ink)}
+.pt svg{width:20px;height:20px}
+.media{position:relative;aspect-ratio:4/5}
+.media.r{aspect-ratio:4/5}
+.media .art{padding:22px}
+.media .art .t{font-size:28px;-webkit-line-clamp:6}
+.media .art .k{font-size:12px}
+.media .art .e{font-size:30px;top:18px;left:20px}
+.media .cnt1{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.6);color:#fff;border-radius:12px;padding:3px 9px;font-size:12px;font-weight:600;z-index:1}
+.media .snd{position:absolute;right:12px;bottom:12px;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.6);display:grid;place-items:center;z-index:1}
+.media .snd svg{width:14px;height:14px;color:#fff}
+.dots{display:flex;justify-content:center;gap:4px;height:0;position:relative;top:16px}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--line)}
+.dots i:first-child{background:var(--blue)}
+.own{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.own button{font-weight:600;font-size:14px;color:var(--ink)}
+.own .boost{background:var(--blue);color:#fff;border-radius:8px;padding:6px 14px}
+.acts{display:flex;align-items:center;gap:16px;padding:10px 12px 6px}
+.acts span{display:flex;align-items:center;gap:5px;font-weight:600;font-size:14px}
+.acts svg{width:24px;height:24px}
+.acts .sv{margin-left:auto}
+.cap{padding:0 12px;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+.cap b{font-weight:600}
+.cap .more{color:var(--sec)}
+.meta{padding:5px 12px 0;color:var(--sec);font-size:12px}
+.meta.c{font-size:14px}
+.rot{margin:8px 12px 0;padding:10px 12px;border-radius:10px;background:var(--btn);font-size:13.5px}
+.rot ol{margin:4px 0 0;padding-left:18px}
+.rot .cp{margin-top:8px;font-weight:600;color:var(--blue)}
+
+/* troca de conta */
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:9;display:flex;align-items:flex-end}
+.sheet{width:100%;background:var(--sheet);border-radius:14px 14px 0 0;padding:8px 0 26px}
+.sheet .grab{width:36px;height:4px;border-radius:2px;background:var(--sec);opacity:.5;margin:0 auto 12px}
+.acc{display:flex;align-items:center;gap:12px;width:100%;padding:8px 16px;text-align:left}
+.acc .mini{width:56px;height:56px;font-size:22px;flex:none;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#5a6270,#2b3038)}
+.acc .mini.u{background:#0b3d91}
+.acc b{flex:1;font-weight:600;font-size:15px}
+.acc .rd{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--sec)}
+.acc .rd.on{border:6px solid var(--blue)}
+.addacc{display:flex;align-items:center;gap:12px;padding:8px 16px;color:var(--blue);font-weight:600;font-size:15px}
+.addacc i{width:56px;height:56px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:26px;color:var(--ink)}
+
+/* ---------- seções fora do celular ---------- */
+.sec{max-width:900px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--cline);border-radius:14px;padding:14px 16px;margin-bottom:12px;min-width:0}
+.sec h2{font:800 20px/1.2 var(--ui);margin:20px 0 10px;text-wrap:balance}
+.sec h3{font:700 15px/1.3 var(--ui);margin:0 0 6px}
+.sec p{margin:0 0 8px}
+.sec ul{margin:0;padding-left:18px}
+.sec li{margin:3px 0}
+.sm{font-size:12.5px;color:var(--mut)}
+.pill{display:inline-block;border-radius:99px;padding:1px 9px;font-size:11.5px;font-weight:700;color:#fff;background:var(--c,#555);margin:0 4px 4px 0;vertical-align:middle}
+.tg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.tg button{border:1px solid var(--cline);background:var(--card);border-radius:999px;padding:6px 13px;font-weight:600;font-size:13px}
+.tg button[aria-pressed="true"]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.fz{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.fz div{border-radius:10px;padding:10px 12px;color:#fff;background:var(--c)}
+.fz b{display:block;font-size:14px}
+.fz span{font-size:12.5px;opacity:.9}
 .tw{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);font-size:13.5px}
-td input{width:100%;max-width:90px;font:14px var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
-.link{font-weight:700;overflow-wrap:anywhere;user-select:all}
-footer .in{padding-block:0 30px;font-size:12.5px;color:var(--mut)}
-</style>
-<style>
-.tr{display:inline-block;border-radius:99px;padding:1px 9px;font-size:11.5px;font-weight:700;background:var(--t3);color:var(--tink);margin:0 4px 4px 0}
-.acc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
-.acc button{font:600 13px var(--body);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
-.acc button[aria-pressed="true"]{background:var(--sel);color:var(--selink);border-color:var(--sel)}
-.wk{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
-.wk div{border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:13.5px}
-.wk b{display:block;font:700 14px var(--display)}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--cline);font-size:13.5px;vertical-align:top}
+th{font-size:12px;color:var(--mut);font-weight:700}
+.wk{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px}
+.wk .dt{font-weight:700;font-variant-numeric:tabular-nums}
+.wk .dt span{display:block;font-weight:400;color:var(--mut);font-size:12.5px}
+.wk dl{margin:6px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;font-size:13.5px}
+.wk dt{color:var(--mut);font-weight:700;font-size:12px;padding-top:1px}
+.wk dd{margin:0}
+.lk{color:var(--blue);font-weight:600;text-align:left}
+.cal{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--cline)}
+.cal:last-child{border-bottom:0}
+.cal .dt{font-weight:700;font-variant-numeric:tabular-nums}
+.cal .dt span{display:block;font-weight:400;color:var(--mut);font-size:12px}
+.cal .f{font-size:12px;color:var(--mut)}
+.rule{display:flex;gap:10px;padding:6px 0}
+.rule i{flex:none;font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:12px;color:#fff;background:#c62f2c}
+.rule.ok i{background:#1f6f50}
+.foot{max-width:900px;margin:18px auto 0;font-size:12.5px;color:var(--mut);text-align:center}
+.foot a{color:inherit}
 </style>
 </head><body>
-<header><div class="in">
-  <h1 id="h1"></h1>
-  <div class="tabs" role="tablist" aria-label="Seções">
-    <button role="tab" id="t-redes" aria-controls="redes" aria-selected="true">Redes Sociais</button>
-    <button role="tab" id="t-plano" aria-controls="plano" aria-selected="false">Planejamento</button>
-    <button role="tab" id="t-analise" aria-controls="analise" aria-selected="false">Status e análise</button>
+<div class="top">
+  <h1>Editorial · Fued</h1>
+  <div class="seg" role="tablist" aria-label="Seção">
+    <button role="tab" id="s-ig" aria-selected="true" aria-controls="v-ig">Instagram</button>
+    <button role="tab" id="s-tr" aria-selected="false" aria-controls="v-tr">Treinos</button>
+    <button role="tab" id="s-ca" aria-selected="false" aria-controls="v-ca">Calendário</button>
+    <button role="tab" id="s-re" aria-selected="false" aria-controls="v-re">Antes de postar</button>
   </div>
-</div></header>
-<main><div class="in">
-  <section id="redes" role="tabpanel" aria-labelledby="t-redes"></section>
-  <section id="plano" role="tabpanel" aria-labelledby="t-plano" hidden></section>
-  <section id="analise" role="tabpanel" aria-labelledby="t-analise" hidden></section>
-</div></main>
-<footer><div class="in" id="foot"></div></footer>
+</div>
+<div class="stage">
+  <section id="v-ig" role="tabpanel" aria-labelledby="s-ig">
+    <label class="when">Ver o perfil como estará em <select id="mes"></select></label>
+    <div class="phone" id="phone" aria-label="Prévia do Instagram">
+      <div class="sb"><span>18:37</span><i><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5" width="3" height="7" rx="1" fill="currentColor"/><rect x="10" y="2" width="3" height="10" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="16" height="8" rx="2" fill="currentColor"/><rect x="24" y="4" width="2" height="4" rx="1" fill="currentColor" opacity=".5"/></svg></i></div>
+      <div class="scr" id="scr"></div>
+      <nav class="nav" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3Z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8h18M8 3l3 5M14 3l3 5"/><path d="m10 11.5 5 3-5 3Z" fill="currentColor" stroke="none"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 3 11 14M22 3l-7 18-4-7-7-4Z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <span class="me" id="me">F</span>
+      </nav>
+      <div class="dim" id="dim" hidden><div class="sheet" role="dialog" aria-modal="true" aria-label="Trocar de conta"><div class="grab"></div><div id="accs"></div><div class="addacc"><i>+</i>Adicionar conta do Instagram</div></div></div>
+    </div>
+    <p class="when" style="margin-top:12px">Toque no nome da conta para trocar entre @joaofuedpsi e @unibasquete. Toque num post para ver legenda e roteiro.</p>
+  </section>
+  <section class="sec" id="v-tr" role="tabpanel" aria-labelledby="s-tr" hidden></section>
+  <section class="sec" id="v-ca" role="tabpanel" aria-labelledby="s-ca" hidden></section>
+  <section class="sec" id="v-re" role="tabpanel" aria-labelledby="s-re" hidden></section>
+  <p class="foot">Painel feito pela Owen com o que é público no Instagram, lido em 29/11/2026, sem acesso às contas. Nada foi publicado. As capas são propostas de arte; as fotos dos perfis não foram copiadas. <a href="https://wa.me/5511927515032">WhatsApp da Owen: (11) 92751-5032</a></p>
+</div>
 
-<script type="application/json" id="dados">{
-"arroba":"joaofuedpsi","nome":"Fued","posts_total":"21","seguidores":"2.708","seguindo":"1.130",
-"bio":["Estudante de Psicologia Ψ","Ex atleta profissional de basquete ⛹🏻‍♂️","@universitariounijuniorcatalao ✌🏼 @unibasquete 🏀"],
-"posts":[
-{"d":"02/01/24","f":"post","l":null,"c":null,"t":"Votos de ano novo com basquete","fix":true},
-{"d":"31/12/24","f":"post","l":null,"c":null,"t":"Meu porto seguro","fix":true},
-{"d":"20/06/24","f":"post","l":null,"c":null,"t":"Reflexão em emojis","fix":true},
-{"d":"26/11","f":"reel","l":232,"c":69,"t":"Professores x alunos no Universitário","collab":true,"nota":"de @guzinpenna"},
-{"d":"03/11","f":"post","l":140,"c":9,"t":"Primeiro Goiano da Uni Basquete","collab":true,"nota":"de @unibasquete"},
-{"d":"26/10","f":"post","l":166,"c":13,"t":"Fim de semana de psicologia"},
-{"d":"27/07","f":"post","l":null,"c":null,"t":"Post pessoal"},
-{"d":"18/06","f":"post","l":null,"c":null,"t":"Homenagem pessoal"},
-{"d":"26/04","f":"post","l":null,"c":null,"t":"Sem roteiros, mente no lugar"},
-{"d":"04/01","f":"post","l":232,"c":15,"t":"A águia"},
-{"d":"19/12/25","f":"post","l":null,"c":null,"t":"Por nós"},
-{"d":"18/10/25","f":"post","l":null,"c":null,"t":"Praia"}
-],
-"uni":{"arroba":"unibasquete","nome":"Basquete Universitário","posts_total":"13","seguidores":"363","seguindo":"342",
-"bio":["🏀 Time de Basquete | Colégio Universitário","Categorias infantil e juvenil, masculino e feminino"],
-"posts":[
-{"d":"03/11","f":"post","l":140,"c":9,"t":"Estreia no Campeonato Goiano"},
-{"d":"25/05","f":"post","l":121,"c":13,"t":"Infantil fem. campeã regional JEEG's"},
-{"d":"25/05","f":"post","l":89,"c":8,"t":"Juvenil fem. 3º no regional"},
-{"d":"15/03","f":"post","l":76,"c":2,"t":"Elenco juvenil masc. 2026"},
-{"d":"15/03","f":"post","l":66,"c":3,"t":"Elenco infantil masc. 2026"},
-{"d":"15/03","f":"post","l":76,"c":8,"t":"Elenco juvenil fem. 2026"},
-{"d":"15/03","f":"post","l":63,"c":6,"t":"Elenco infantil fem. 2026"},
-{"d":"17/11/25","f":"reel","l":64,"c":9,"t":"Treino com coach convidado"},
-{"d":"03/11/25","f":"reel","l":59,"c":21,"t":"Treino com coach convidado"},
-{"d":"26/10/25","f":"reel","l":148,"c":25,"t":"Tabelas novas na quadra"},
-{"d":"11/10/25","f":"reel","l":67,"c":8,"t":"Fim de semana intenso"}
-]},
-"funciona":[
-"O que mistura basquete e escola é o que mais engaja: o reel professores x alunos teve 232 curtidas e 69 comentários, e a águia 232 curtidas.",
-"O único post de psicologia (26/10) teve 166 curtidas: o público quer ver esse lado.",
-"A Uni Basquete já chama você de técnico (post de 03/11). Isso dá autoridade real para falar da cabeça no esporte."
-],
-"uni_le":[
-"Perfil pequeno (363 seguidores) e com longos intervalos: sem posts de junho a outubro de 2026.",
-"O que funciona lá: resultado (Goiano 140 curtidas, campeãs regionais 121) e quadra nova (148 curtidas, 25 comentários).",
-"Tom de família: \"Família Unibasquete\", \"O trabalho não para\", 🦅🏀🔥. Cor azul do escudo da águia.",
-"Nenhum cronograma de treino publicado: dias, horários, recesso e volta precisam vir de você."
-],
-"confirmar":[
-"Dias e horários de treino de cada categoria (infantil e juvenil, masculino e feminino). Os posts de terça estão no dia de treino só como suposição.",
-"Data do último treino de 2026 e da volta em 2027.",
-"Se haverá peneira ou matrícula para 2027, e quando.",
-"Autorização de imagem dos alunos pelo colégio e pelos responsáveis. Sem ela, nada de rosto de aluno.",
-"Se a Uni Basquete e o colégio aceitam posts em colaboração."
-],
-"semana":[
-{"t":"Dia de treino","x":"Reel curto gravado no treino: a parte mental do que foi treinado."},
-{"t":"Dois dias depois","x":"Carrossel de psicologia do esporte que o aluno e os pais salvam."},
-{"t":"Férias","x":"1 post por semana: descanso, metas e treino em casa."},
-{"t":"Volta","x":"Convite para a volta aos treinos com a data confirmada."}
-],
-"plano":[
-{"d":"01/12","dow":"ter","tr":"Dia de treino","t":"O que eu observo num treino","f":"Reel","mostrar":"quadra, bola e tabelas novas, você de costas observando. Sem rosto de aluno.","leg":"No treino eu olho a técnica. Mas também olho quem levanta rápido depois do erro. Isso também se treina. 🦅🏀","collab":"@unibasquete"},
-{"d":"03/12","dow":"qui","tr":"Depois do Goiano","t":"O que fica do primeiro Goiano","f":"Carrossel","mostrar":"3 lições de cabeça de quem jogou o estadual pela primeira vez: ganhar, perder e seguir.","leg":"Primeiro Goiano da Uni. Teve vitória, teve derrota e teve muita evolução. 3 coisas que a gente leva para 2027. O trabalho não para. 🦅","collab":"@unibasquete"},
-{"d":"08/12","dow":"ter","tr":"Dia de treino","t":"3 minutos antes do treino","f":"Reel","mostrar":"você mostrando uma rotina simples: respirar, escolher uma meta do dia, entrar na quadra.","leg":"Antes de entrar na quadra: 3 respirações, 1 meta para o treino de hoje. Teste no próximo treino e me conta."},
-{"d":"10/12","dow":"qui","tr":"Depois do treino","t":"Errou? O próximo lance é o que conta","f":"Carrossel","mostrar":"o que fazer na cabeça logo depois de um erro, em 4 quadros.","leg":"Todo mundo erra lance livre. O que muda o jogo é o que você faz no segundo seguinte. Salve para lembrar no próximo jogo."},
-{"d":"15/12","dow":"ter","tr":"Último treino do ano [confirmar data]","t":"Retrospectiva Família Unibasquete 2026","f":"Reel","mostrar":"fotos já autorizadas do ano: elencos, JEEG's e Goiano.","leg":"2026 da Uni: campeãs regionais no JEEG's, primeiro Goiano e muito treino. Obrigado, Família Unibasquete. 🦅🏀🔥","collab":"@unibasquete"},
-{"d":"17/12","dow":"qui","tr":"Férias","t":"Descansar também é treino","f":"Carrossel","mostrar":"sono, brincar de outros esportes e um pouco de bola, sem cobrança.","leg":"Férias não são parar tudo. É deixar o corpo e a cabeça recuperarem para voltar com vontade."},
-{"d":"22/12","dow":"ter","tr":"Férias [confirmar recesso]","t":"Feliz Natal, Família Unibasquete","f":"Stories","mostrar":"escudo da águia e uma mensagem curta.","leg":"Feliz Natal para atletas, famílias e técnicos da Uni. Que venha 2027. 🦅"},
-{"d":"29/12","dow":"ter","tr":"Férias","t":"Meta de resultado x meta de processo","f":"Carrossel","mostrar":"exemplo: \"ser campeão\" x \"treinar arremesso 3 vezes por semana\".","leg":"Ser campeão é sonho. Arremessar 3 vezes por semana é plano. Qual é a sua meta de processo para 2027?"},
-{"d":"05/01","dow":"ter","tr":"Férias","t":"Desafio de férias: 50 arremessos","f":"Reel","mostrar":"você arremessando e contando os acertos.","leg":"Desafio de férias: 50 arremessos e anote quantos caíram. Repita na semana que vem e compare. Marque um colega do time."},
-{"d":"12/01","dow":"ter","tr":"Férias","t":"Do basquete profissional à Psicologia","f":"Carrossel","mostrar":"sua história em 5 quadros: atleta, o que a cabeça ensinou, por que estudar Psicologia.","leg":"Joguei basquete profissional. Foi lá que percebi que a cabeça decide tanto quanto o corpo. Por isso hoje estudo Psicologia."},
-{"d":"19/01","dow":"ter","tr":"Antes da volta","t":"Pais na arquibancada: 3 frases que ajudam","f":"Carrossel","mostrar":"3 frases que ajudam e 3 que pesam, para os pais lerem antes da temporada.","leg":"Para os pais da Família Unibasquete: o que o seu filho escuta da arquibancada entra em quadra com ele. Salve e mande para outro pai."},
-{"d":"26/01","dow":"ter","tr":"Volta aos treinos [confirmar data]","t":"Voltamos: temporada 2027","f":"Reel","mostrar":"quadra pronta, bola e a data da volta. [peneira, se houver]","leg":"Temporada 2027 começando. Volta aos treinos: [data e horário]. Bora, Família Unibasquete! 🦅🏀","collab":"@unibasquete"}
-],
-"pergunta":"Como o Fued transforma o treino da Uni Basquete em conteúdo que mostra a cabeça no esporte?",
-"resposta":"um post no dia de treino e outro dois dias depois, sempre sobre o lado mental do que foi treinado, com a Uni em colaboração.",
-"ajustes":[
-{"titulo":"Bio que explica","curto":"Técnico + estudante de Psicologia","viu":"A bio diz estudante e ex-atleta, mas não diz que você é técnico da Uni nem sobre o que você posta.","fazer":"Exemplo: \"Técnico @unibasquete · Estudante de Psicologia Ψ · A cabeça também joga 🏀\".","medir":"Visitas ao perfil que viram seguidores."},
-{"titulo":"Reels próprios","curto":"O formato que mais engajou","viu":"Seu post com mais comentários (69) é um reel de outro perfil. Nos 12 posts lidos, nenhum reel é seu.","fazer":"Um reel por semana gravado no treino, com 15 a 30 segundos.","medir":"Visualizações e compartilhamentos por reel."},
-{"titulo":"Ritmo do treino","curto":"2 por semana, preso à rotina","viu":"Os posts saem com 1 a 3 meses de intervalo.","fazer":"Usar o próprio cronograma de treino como calendário: dia de treino e dois dias depois. Nas férias, 1 por semana.","medir":"Semanas com os 2 posts no ar."}
-],
-"indicador":"Salvamentos e compartilhamentos dos posts de treino",
-"como_contar":"Depois de 3 dias de cada post, abra Ver insights no Instagram e anote quantas vezes ele foi salvo e compartilhado. É o sinal de que alunos e pais usaram o conteúdo.",
-"m_ult":"3",
-"limites":[
-"Lemos os perfis @joaofuedpsi e @unibasquete e os 12 posts que aparecem em cada um em 29/11/2026.",
-"Nenhum dos dois perfis publica cronograma de treino. As datas do plano usam terça como dia de treino só como suposição, até você confirmar.",
-"Não vimos alcance, stories nem mensagens: isso só quem tem acesso à conta vê.",
-"Como estudante, os posts falam de estudo e da experiência no esporte. Nada de atendimento, diagnóstico ou promessa de tratamento.",
-"Alunos são menores: só aparecem com autorização do colégio e dos responsáveis."
-]}</script>
+<script type="application/json" id="dados">{"fases": {"fech": {"n": "Fechamento 2026", "c": "#0b3d91"}, "ferias": {"n": "Férias", "c": "#c77d00"}, "pre": {"n": "Pré-temporada", "c": "#a61b29"}, "base": {"n": "Fundamentos e sistema", "c": "#1f6f50"}, "comp": {"n": "Competição", "c": "#5b2a86"}}, "semanas": [{"d": "2026-12-01", "fase": "fech", "foco": "Avaliação de fim de ano", "drill": "Testes de quadra", "como": "5 pontos de arremesso (10 de cada), 20 lances livres e sprint de fundo a fundo, cronometrado.", "inf": "Mesmos testes com distância de 3 pontos reduzida (marca no garrafão). Anotar em ficha simples.", "juv": "Testes completos + salto vertical na parede. Cada atleta recebe o próprio número.", "mental": "Meta de processo: cada atleta escolhe 1 fundamento para treinar nas férias.", "ferias": false}, {"d": "2026-12-08", "fase": "fech", "foco": "Último treino do ano", "drill": "Jogo festivo entre turmas", "como": "Infantil e juvenil misturados em times, com regra de que todo mundo pontua antes de valer cesta repetida.", "inf": "Jogo reduzido 3x3 meia quadra e entrega do plano de férias impresso.", "juv": "Jogo 5x5 com técnicos dos dois lados e entrega do plano de férias.", "mental": "Fechar o ano com reconhecimento: cada atleta fala um ponto forte de um colega.", "ferias": false}, {"d": "2026-12-15", "fase": "ferias", "foco": "Férias: controle de bola", "drill": "Rotina de 5 minutos de drible", "como": "Pound dribble forte, crossover, entre as pernas e por trás, 30 segundos cada, com as duas mãos.", "inf": "3 minutos, só pound e crossover, olhando para a frente.", "juv": "5 minutos com 2 bolas no final.", "mental": "Constância vence intensidade: 15 minutos por dia valem mais que 2 horas uma vez.", "ferias": true}, {"d": "2026-12-22", "fase": "ferias", "foco": "Férias: Natal", "drill": "Arremesso de 1 mão na parede", "como": "De frente para a parede, 25 arremessos só com a mão do arremesso, cotovelo alinhado.", "inf": "15 repetições.", "juv": "25 repetições + 25 com a mão fraca no chão.", "mental": "Descansar também é parte do treino.", "ferias": true}, {"d": "2026-12-29", "fase": "ferias", "foco": "Férias: metas 2027", "drill": "Folha de metas", "como": "Uma meta de resultado e três metas de processo, escritas e coladas no quarto.", "inf": "Uma meta de processo só.", "juv": "Três metas de processo com dias da semana.", "mental": "Meta de resultado é sonho, meta de processo é plano.", "ferias": true}, {"d": "2027-01-05", "fase": "ferias", "foco": "Férias: desafio de arremesso", "drill": "Desafio 50 arremessos", "como": "50 arremessos de média distância, anotar quantos caíram e repetir na semana seguinte.", "inf": "30 arremessos de perto da cesta.", "juv": "50 arremessos de 5 pontos.", "mental": "Comparar com você mesmo, não com o colega.", "ferias": true}, {"d": "2027-01-12", "fase": "ferias", "foco": "Férias: quem é o técnico", "drill": "Ball handling com a mão fraca", "como": "3 minutos só com a mão fraca: parado, andando e trocando de direção.", "inf": "2 minutos parado.", "juv": "3 minutos em movimento.", "mental": "A cabeça decide tanto quanto o corpo.", "ferias": true}, {"d": "2027-01-19", "fase": "ferias", "foco": "Férias: família", "drill": "Passe na parede", "como": "Passe de peito e quicado na parede, 2 x 30 segundos.", "inf": "Só passe de peito.", "juv": "Alternando mãos e passe de uma mão.", "mental": "O que o atleta escuta da arquibancada entra em quadra com ele.", "ferias": true}, {"d": "2027-01-26", "fase": "ferias", "foco": "Férias: contagem para a volta", "drill": "Mobilidade de tornozelo e quadril", "como": "10 minutos de mobilidade para voltar sem lesão.", "inf": "Circuito de 5 exercícios.", "juv": "Circuito + 3 séries de saltos leves.", "mental": "Dormir bem é treino invisível.", "ferias": true}, {"d": "2027-02-02", "fase": "pre", "foco": "Volta e padrões do time", "drill": "Regras do time + testes iniciais", "como": "Combinar os 3 padrões (pontualidade, voz em quadra, esforço máximo) e repetir os testes de dezembro.", "inf": "Padrões com exemplos práticos e jogo 3x3 no fim.", "juv": "Atletas votam o capitão e assinam os padrões.", "mental": "Time forte tem padrão claro: todo mundo sabe o que é esperado.", "ferias": false}, {"d": "2027-02-09", "fase": "pre", "foco": "Footwork (Carnaval na terça)", "drill": "Jump stop, pivô e tripla ameaça", "como": "Parada em dois tempos, pivô de frente e de costas, posição de tripla ameaça antes de cada passe.", "inf": "Só jump stop e pivô, com bola parada.", "juv": "Jab step e drible de ataque a partir da tripla ameaça.", "mental": "O básico bem feito é o que separa o bom do ótimo.", "ferias": false}, {"d": "2027-02-16", "fase": "pre", "foco": "Defesa individual", "drill": "Zig-zag defensivo de quadra inteira", "como": "Defensor acompanha o driblador em zig-zag até o fundo, com postura baixa e sem cruzar os pés.", "inf": "Sem bola primeiro, depois com driblador em velocidade baixa.", "juv": "1x1 de quadra inteira com contenção e troca de direção.", "mental": "Defesa é escolha: não depende do dia bom de arremesso.", "ferias": false}, {"d": "2027-02-23", "fase": "pre", "foco": "Condicionamento com bola", "drill": "11-man break", "como": "Contra-ataque contínuo 3x2 com 11 atletas: quem pega o rebote sai em velocidade com os alas.", "inf": "Versão 2x1 contínuo, ritmo controlado.", "juv": "11-man break completo, 4 minutos sem parar.", "mental": "Cansado, a cabeça decide: escolher o passe certo com o coração acelerado.", "ferias": false}, {"d": "2027-03-02", "fase": "base", "foco": "Passe e corte", "drill": "5 abertos: passe e corte", "como": "Ataque com os 5 longe da cesta: passou, corta para a cesta e o espaço é preenchido.", "inf": "4 abertos, sem defesa, depois com defesa passiva.", "juv": "5x5 com regra: só vale cesta depois de um corte.", "mental": "Passar a bola é confiar no colega.", "ferias": false}, {"d": "2027-03-09", "fase": "base", "foco": "Defesa de ajuda", "drill": "Shell drill 4x4", "como": "4 atacantes passam ao redor do perímetro e a defesa ajusta: ver bola e marcador, ajuda e recuperação.", "inf": "Shell 3x3 com pausas para mostrar a posição.", "juv": "Shell 4x4 com infiltração e rotação completa.", "mental": "Ninguém defende sozinho: falar é parte da defesa.", "ferias": false}, {"d": "2027-03-16", "fase": "base", "foco": "Elencos 2027 e closeouts", "drill": "Closeout", "como": "Defensor sai do garrafão e fecha no arremessador com passos curtos e mão alta, sem passar direto.", "inf": "Closeout com bola parada e passos contados.", "juv": "Closeout + 1x1 vivo depois do fechamento.", "mental": "Cada atleta tem um papel: o elenco é o time inteiro.", "ferias": false}, {"d": "2027-03-23", "fase": "base", "foco": "Rebote", "drill": "Bloqueio de rebote 3x3", "como": "Técnico arremessa, cada defensor encontra o atacante, bloqueia e só depois vai na bola.", "inf": "1x1 de bloqueio de rebote, com bola rolada.", "juv": "3x3 com contagem: rebote ofensivo vale ponto para o ataque.", "mental": "Rebote é vontade organizada.", "ferias": false}, {"d": "2027-03-30", "fase": "base", "foco": "Bloqueio direto", "drill": "Pick-and-roll 2x2", "como": "Armador usa o bloqueio, lê a defesa e escolhe: arremesso, passe para quem rola ou para o aberto.", "inf": "2x1 de leitura: atacar o lado do bloqueio ou devolver.", "juv": "2x2 vivo com defesa trocando e não trocando.", "mental": "Ler antes de decidir: olhos acima da bola.", "ferias": false}, {"d": "2027-04-06", "fase": "comp", "foco": "Transição", "drill": "3x2 e 2x1 contínuo", "como": "3 atacam 2; quem defendeu sai no contra-ataque 2x1 do outro lado, sem parar.", "inf": "2x1 com regra de 3 dribles no máximo.", "juv": "3x2 com tempo de 6 segundos para finalizar.", "mental": "Vantagem dura pouco: decidir rápido.", "ferias": false}, {"d": "2027-04-13", "fase": "comp", "foco": "Vantagem e jogo com regra", "drill": "Advantage 4x3", "como": "4 atacam 3, o quarto defensor entra depois de 2 segundos. Depois, coletivo valendo ponto só após 3 passes.", "inf": "3x2 e coletivo com regra de 3 passes.", "juv": "4x3 e coletivo com regra de 3 passes e 1 corte.", "mental": "A regra força o hábito: jogar junto.", "ferias": false}, {"d": "2027-04-20", "fase": "comp", "foco": "Fim de jogo", "drill": "Situações especiais", "como": "Últimos 24 segundos: perdendo por 2, ganhando por 1, saída de bola com 5 segundos.", "inf": "Saída de bola lateral e de fundo, sem tempo.", "juv": "3 situações com cronômetro e placar no quadro.", "mental": "Fim de jogo se treina: quem ensaia, não congela.", "ferias": false}, {"d": "2027-04-27", "fase": "comp", "foco": "Lance livre sob pressão", "drill": "Lance livre sob fadiga", "como": "Sprint de quadra e logo depois 2 lances livres, com a mesma rotina sempre.", "inf": "1 sprint curto + 2 lances; rotina de 3 passos.", "juv": "Sprint + 2 lances; errou, o time corre.", "mental": "Rotina pré-lance: respirar, quicar, mirar. Sempre igual.", "ferias": false}, {"d": "2027-05-04", "fase": "comp", "foco": "Scout e jogo reduzido", "drill": "Vídeo do adversário + 3x3", "como": "Juvenil assiste 10 minutos do adversário e treina o plano; infantil joga 3x3 com muitos toques na bola.", "inf": "3x3 meia quadra, 3 minutos por jogo.", "juv": "10 min de vídeo e 5x5 simulando o adversário.", "mental": "Conhecer o adversário tira o medo.", "ferias": false}, {"d": "2027-05-11", "fase": "comp", "foco": "Semana de jogo JEEG's [confirmar data]", "drill": "Treino de ativação", "como": "Treino curto: aquecimento, arremessos, jogadas ensaiadas e lances livres. Nada de cansar.", "inf": "45 minutos, jogadas de saída de bola.", "juv": "60 minutos, plano de jogo e situações especiais.", "mental": "Foco no que está no seu controle: esforço, voz e atitude.", "ferias": false}, {"d": "2027-05-18", "fase": "comp", "foco": "Pós-jogo", "drill": "Revisão e próximo lance", "como": "Revisão de 3 lances do jogo e treino do que faltou.", "inf": "Roda de conversa: um acerto e um ajuste de cada um.", "juv": "Vídeo de 3 lances e treino focado.", "mental": "Next play: errou, o próximo lance é o que conta.", "ferias": false}, {"d": "2027-05-25", "fase": "comp", "foco": "Ajuda no lado fraco (Corpus Christi na quinta)", "drill": "Defesa no lado fraco", "como": "Defensor longe da bola fica entre o marcador e a cesta e ajuda na infiltração.", "inf": "2x2 com uma infiltração por vez.", "juv": "Shell 4x4 com infiltração de linha de fundo.", "mental": "Estar no lugar certo também é jogar.", "ferias": false}, {"d": "2027-06-01", "fase": "comp", "foco": "Estadual [confirmar se classificar]", "drill": "Plano de jogo", "como": "Ensaiar 2 jogadas de ataque, saída de bola e defesa de pressão.", "inf": "Saída de bola contra pressão.", "juv": "Jogadas + defesa de pressão quadra inteira.", "mental": "Pressão é privilégio: só sente quem chegou lá.", "ferias": false}, {"d": "2027-06-08", "fase": "base", "foco": "Jogo de costas para a cesta", "drill": "Mikan e drop step", "como": "Mikan drill para finalizar dos dois lados e drop step para os pivôs.", "inf": "Mikan drill, 1 minuto de cada lado.", "juv": "Drop step e finalização com contato.", "mental": "Treino repetitivo é onde nasce a confiança.", "ferias": false}, {"d": "2027-06-15", "fase": "base", "foco": "Arremesso em movimento", "drill": "Arremesso após recepção", "como": "Recebe o passe em movimento, pés prontos e arremesso em 1 tempo.", "inf": "Recepção parada com os pés já posicionados.", "juv": "Saindo de bloqueio e em 1-2 passos.", "mental": "Pés prontos, mãos prontas: preparar antes de a bola chegar.", "ferias": false}, {"d": "2027-06-22", "fase": "base", "foco": "Avaliação do semestre", "drill": "Testes de quadra (repetição)", "como": "Os mesmos testes de dezembro e fevereiro para comparar.", "inf": "Mesmos testes, com ficha de evolução.", "juv": "Mesmos testes + conversa individual de 5 minutos.", "mental": "Evolução se mede contra você mesmo.", "ferias": false}, {"d": "2027-06-29", "fase": "base", "foco": "Último treino do semestre", "drill": "Jogo festivo e plano de julho", "como": "Jogo entre turmas e entrega do plano de férias de julho.", "inf": "3x3 festivo.", "juv": "5x5 festivo com os técnicos.", "mental": "Reconhecer o esforço do semestre.", "ferias": false}, {"d": "2027-07-06", "fase": "ferias", "foco": "Recesso: duas bolas", "drill": "Drible com 2 bolas", "como": "Driblar com as duas mãos ao mesmo tempo, depois alternado.", "inf": "Uma bola em cada mão, parado.", "juv": "Andando e trocando de ritmo.", "mental": "Treinar o lado fraco é treinar a confiança.", "ferias": true}, {"d": "2027-07-13", "fase": "ferias", "foco": "Recesso: reação", "drill": "Bola de tênis", "como": "Drible com uma mão e pega a bola de tênis jogada por alguém com a outra.", "inf": "Joga e pega parado.", "juv": "Joga, pega e troca de mão.", "mental": "Cabeça erguida: driblar sem olhar a bola.", "ferias": true}, {"d": "2027-07-20", "fase": "ferias", "foco": "Recesso: assistir basquete", "drill": "Assistir com olho de técnico", "como": "Ver 1 quarto de jogo olhando só uma coisa: defesa, passe ou rebote.", "inf": "Olhar só os passes.", "juv": "Anotar 3 jogadas que se repetem.", "mental": "Aprender também é observar.", "ferias": true}, {"d": "2027-07-27", "fase": "ferias", "foco": "Recesso: contagem para a volta", "drill": "Mobilidade e saltos leves", "como": "10 minutos de mobilidade e 3 séries de saltos.", "inf": "Mobilidade.", "juv": "Mobilidade e saltos.", "mental": "Volta com meta nova para o semestre.", "ferias": true}, {"d": "2027-08-03", "fase": "pre", "foco": "Volta do 2º semestre", "drill": "Retomada e testes", "como": "Testes de quadra e jogo reduzido para voltar ao ritmo.", "inf": "Retomada leve e 3x3.", "juv": "Testes e coletivo controlado.", "mental": "Meta do semestre: uma por atleta, escrita.", "ferias": false}, {"d": "2027-08-10", "fase": "pre", "foco": "Transição defensiva", "drill": "Volta defensiva", "como": "Ao perder a bola, um para a bola e os outros correm para o garrafão.", "inf": "2x2 com volta defensiva.", "juv": "5x5 com bônus para quem parar a bola.", "mental": "Primeira reação depois do erro define o lance.", "ferias": false}, {"d": "2027-08-17", "fase": "base", "foco": "Ataque com leitura", "drill": "Motion 5 abertos com leitura", "como": "Ataque livre com leituras: corte, bloqueio fora da bola e passe extra.", "inf": "4 abertos com corte e passe extra.", "juv": "5x5 com bloqueio fora da bola.", "mental": "O passe extra é de quem pensa no time.", "ferias": false}, {"d": "2027-08-24", "fase": "comp", "foco": "Preparação para o Goiano [confirmar calendário]", "drill": "Jogo-treino", "como": "Coletivos contra outros times da região, se for possível marcar.", "inf": "Jogo-treino com tempo corrido.", "juv": "Jogo-treino com tempos e substituições.", "mental": "Jogo-treino é laboratório: testar sem medo.", "ferias": false}, {"d": "2027-08-31", "fase": "comp", "foco": "Fechamento de agosto", "drill": "Situações especiais 2", "como": "Saída de bola contra pressão e últimas posses.", "inf": "Saída de bola contra pressão.", "juv": "Últimas posses com placar.", "mental": "Liderança: o capitão fala primeiro.", "ferias": false}], "plan": [{"d": "2026-12-01", "f": "Reels", "t": "Dia de teste na Uni", "leg": "Dia de teste na Uni: arremesso, lance livre e velocidade. Número não é nota, é ponto de partida. 🦅🏀", "rot": ["Abertura: cronômetro disparando e tênis na linha de fundo", "Cortes rápidos: 5 pontos de arremesso, lance livre, sprint", "Fued fecha: \"o número de hoje é o ponto de partida\""], "fase": "fech", "collab": true, "sem": 0, "id": "n0"}, {"d": "2026-12-03", "f": "Carrossel", "t": "Como medir a evolução de um atleta", "leg": "Na NBA todo jogador tem números. Aqui também: 3 testes simples que qualquer time faz. Salve e teste no seu treino.", "rot": ["Capa: 3 testes que todo atleta deveria fazer", "5 pontos de arremesso", "20 lances livres", "Sprint de quadra", "Repita em junho e compare"], "fase": "fech", "collab": false, "sem": 0, "id": "n1"}, {"d": "2026-12-08", "f": "Reels", "t": "Último treino de 2026 [confirmar data]", "leg": "Último treino do ano da Família Unibasquete. Campeãs regionais no JEEG's, primeiro Goiano e muito treino. Obrigado! 🦅🏀🔥", "rot": ["Abertura: a bola quicando na quadra vazia", "Momentos do ano em fotos autorizadas", "Jogo festivo e roda final"], "fase": "fech", "collab": true, "sem": 1, "id": "n2"}, {"d": "2026-12-10", "f": "Carrossel", "t": "O plano de férias da Uni", "leg": "Férias não é parar. São 15 minutos por dia, 4 dias por semana. Arrasta e salva o plano. 🦅", "rot": ["Capa: plano de férias, 15 min por dia", "Controle de bola: 5 min", "Arremesso de perto: 5 min", "Mobilidade e alongamento: 5 min", "Marque @unibasquete quando treinar"], "fase": "fech", "collab": false, "sem": 1, "id": "n3"}, {"d": "2026-12-15", "f": "Reels", "t": "Treino de férias: 5 min de drible", "leg": "Desafio de férias: 5 minutos de drible por dia. Grava e marca @unibasquete. 🏀", "rot": ["Fued demonstrando os 4 dribles, 5 segundos cada", "Texto na tela: 30s cada, duas mãos", "Fecha: \"marca a Uni quando fizer\""], "fase": "ferias", "collab": false, "sem": 2, "id": "n4"}, {"d": "2026-12-22", "f": "Stories", "t": "Feliz Natal, Família Unibasquete", "leg": "Feliz Natal para atletas, famílias e técnicos da Uni. Que venha 2027! 🦅🎄", "rot": ["Stories: escudo da águia", "Mensagem curta do Fued", "Caixinha: \"qual sua meta para 2027?\""], "fase": "ferias", "collab": false, "sem": 3, "id": "n5"}, {"d": "2026-12-29", "f": "Carrossel", "t": "Meta de resultado x meta de processo", "leg": "Ser campeão é sonho. Arremessar 3 vezes por semana é plano. Qual é a sua meta de processo para 2027?", "rot": ["Fued escrevendo no papel", "Resultado: ser campeão", "Processo: 3 treinos de arremesso por semana", "Fecha com a pergunta"], "fase": "ferias", "collab": false, "sem": 4, "id": "n6"}, {"d": "2027-01-05", "f": "Reels", "t": "Desafio de férias: 50 arremessos", "leg": "50 arremessos, anota quantos caíram. Semana que vem repete e compara. Marca um colega do time. 🏀", "rot": ["Fued arremessando, contador na tela", "Resultado final", "Desafio para os alunos"], "fase": "ferias", "collab": false, "sem": 5, "id": "n7"}, {"d": "2027-01-12", "f": "Carrossel", "t": "Do basquete profissional à Psicologia", "leg": "Joguei basquete profissional. Foi lá que percebi que a cabeça decide tanto quanto o corpo. Por isso hoje estudo Psicologia. Ψ🏀", "rot": ["Foto antiga jogando", "O que a quadra ensinou", "Por que Psicologia", "Hoje: técnico da Uni", "Estudante, aprendendo todo dia"], "fase": "ferias", "collab": false, "sem": 6, "id": "n8"}, {"d": "2027-01-19", "f": "Carrossel", "t": "Pais na arquibancada: 3 frases que ajudam", "leg": "Para os pais da Família Unibasquete: 3 frases que ajudam e 3 que pesam. Salve e mande para outro pai.", "rot": ["Capa: pais na arquibancada", "Ajuda: \"adoro te ver jogar\"", "Ajuda: \"o que você aprendeu hoje?\"", "Pesa: corrigir do lado de fora", "Pesa: comparar com colega"], "fase": "ferias", "collab": false, "sem": 7, "id": "n9"}, {"d": "2027-01-26", "f": "Reels", "t": "Uma semana para a volta [confirmar data]", "leg": "Falta uma semana para a volta dos treinos. Tênis, garrafa d'água e vontade. Bora, Família Unibasquete! 🦅", "rot": ["Tênis, bola e garrafa na quadra", "Contagem: 7 dias", "Lista do que levar"], "fase": "ferias", "collab": false, "sem": 8, "id": "n10"}, {"d": "2027-02-02", "f": "Reels", "t": "Primeiro treino de 2027", "leg": "Primeiro treino de 2027 da Família Unibasquete. Novos padrões, mesma águia. 🦅🏀", "rot": ["Abertura: portão da quadra abrindo", "Roda inicial com os técnicos", "Primeiro arremesso do ano"], "fase": "pre", "collab": true, "sem": 9, "id": "n11"}, {"d": "2027-02-04", "f": "Carrossel", "t": "Os 3 padrões do nosso time", "leg": "Times da NBA têm padrões que valem para todo mundo. Os nossos para 2027: chegar no horário, falar em quadra e dar o máximo.", "rot": ["Capa: 3 padrões", "Pontualidade", "Voz em quadra", "Esforço máximo", "Quem combina, cumpre"], "fase": "pre", "collab": false, "sem": 9, "id": "n12"}, {"d": "2027-02-09", "f": "Reels", "t": "Carnaval: treino de 15 minutos em casa", "leg": "Feriado de Carnaval sem treino na quadra. Quem quiser, 15 minutos em casa: drible, passe na parede e mobilidade. 🎭🏀", "rot": ["Fued em casa com a bola", "3 exercícios de 5 min", "\"Volta quinta na quadra\""], "fase": "pre", "collab": true, "sem": 10, "id": "n13"}, {"d": "2027-02-11", "f": "Carrossel", "t": "Pés antes das mãos", "leg": "Na NBA, o treino começa pelos pés. Jump stop, pivô e tripla ameaça: arrasta e veja como treinamos.", "rot": ["Capa: pés antes das mãos", "Jump stop", "Pivô", "Tripla ameaça", "Treino da semana na Uni"], "fase": "pre", "collab": false, "sem": 10, "id": "n14"}, {"d": "2027-02-16", "f": "Reels", "t": "Rotina do time: zig-zag defensivo", "leg": "Defesa começa nos pés. Zig-zag defensivo na Uni: postura baixa e sem cruzar os pés. 🦅", "rot": ["Abertura: pés deslizando na quadra", "Atletas em fila fazendo o zig-zag", "Fued corrigindo a postura"], "fase": "pre", "collab": true, "sem": 11, "id": "n15"}, {"d": "2027-02-18", "f": "Carrossel", "t": "Defesa é escolha", "leg": "Arremesso tem dia bom e dia ruim. Defesa não: é escolha. 4 coisas que olhamos na defesa da Uni.", "rot": ["Capa: defesa é escolha", "Postura baixa", "Mão na linha da bola", "Não cruzar os pés", "Voz: \"bola!\""], "fase": "pre", "collab": false, "sem": 11, "id": "n16"}, {"d": "2027-02-23", "f": "Reels", "t": "Rotina do time: 11-man break", "leg": "Um dos exercícios mais usados no basquete americano para correr com bola. Hoje na Uni. 🏀🔥", "rot": ["Abertura: rebote e saída rápida", "Plano aberto da quadra toda", "Placar de cestas em 4 minutos"], "fase": "pre", "collab": true, "sem": 12, "id": "n17"}, {"d": "2027-02-25", "f": "Carrossel", "t": "Por que correr com bola", "leg": "Correr só por correr cansa. Correr com bola treina a decisão no cansaço. É assim que preparamos o time.", "rot": ["Capa: correr com bola", "Condicionamento", "Decisão no cansaço", "Jogo mais rápido", "Fim da pré-temporada"], "fase": "pre", "collab": false, "sem": 12, "id": "n18"}, {"d": "2027-03-02", "f": "Reels", "t": "Rotina do time: passou, cortou", "leg": "Regra do treino: passou, corta. A bola gira e todo mundo participa. 🦅🏀", "rot": ["Abertura: passe e corte em câmera lenta", "Sequência de 3 cortes", "Cesta depois do giro"], "fase": "base", "collab": true, "sem": 13, "id": "n19"}, {"d": "2027-03-04", "f": "Carrossel", "t": "O ataque dos 5 abertos", "leg": "Um dos ataques mais usados hoje, do colégio à NBA. Arrasta para ver as 3 regras.", "rot": ["Capa: 5 abertos", "Regra 1: passou, corta", "Regra 2: preencher o espaço", "Regra 3: backdoor se for pressionado", "Como treinamos"], "fase": "base", "collab": false, "sem": 13, "id": "n20"}, {"d": "2027-03-09", "f": "Reels", "t": "Rotina do time: shell drill", "leg": "O exercício de defesa mais clássico do basquete. 4 contra 4, ninguém defende sozinho. 🦅", "rot": ["Abertura: técnico apitando", "Defesa girando com a bola", "Ajuda e recuperação"], "fase": "base", "collab": true, "sem": 14, "id": "n21"}, {"d": "2027-03-11", "f": "Carrossel", "t": "Ver a bola e o marcador", "leg": "Na defesa de ajuda o atleta vê a bola e o marcador ao mesmo tempo. Arrasta e entenda o triângulo.", "rot": ["Capa: o triângulo", "Ver a bola", "Ver o marcador", "Ajudar", "Recuperar"], "fase": "base", "collab": false, "sem": 14, "id": "n22"}, {"d": "2027-03-16", "f": "Carrossel", "t": "Elencos 2027 da Uni Basquete", "leg": "Apresentamos os elencos 2027: infantil e juvenil, feminino e masculino. Família Unibasquete! 🦅🏀", "rot": ["Foto de cada elenco (com autorização)", "Nome das 4 turmas", "Técnicos"], "fase": "base", "collab": false, "sem": 15, "id": "n23"}, {"d": "2027-03-18", "f": "Reels", "t": "Rotina do time: closeout", "leg": "Fechar no arremessador sem passar direto: passos curtos, mão alta. Treino de hoje na Uni.", "rot": ["Abertura: defensor saindo do garrafão", "Passos curtos", "Mão alta, arremesso contestado"], "fase": "base", "collab": true, "sem": 15, "id": "n24"}, {"d": "2027-03-23", "f": "Reels", "t": "Rotina do time: bloqueio de rebote", "leg": "Primeiro encontra o adversário, depois vai na bola. Rebote é vontade organizada. 🦅", "rot": ["Abertura: bola batendo no aro", "Bloqueio em câmera lenta", "Rebote seguro"], "fase": "base", "collab": true, "sem": 16, "id": "n25"}, {"d": "2027-03-25", "f": "Carrossel", "t": "4 passos do rebote", "leg": "Encontrar, bloquear, subir e proteger. Arrasta e salva para o próximo treino.", "rot": ["Capa: 4 passos do rebote", "Encontrar", "Bloquear", "Subir", "Proteger a bola"], "fase": "base", "collab": false, "sem": 16, "id": "n26"}, {"d": "2027-03-30", "f": "Reels", "t": "Rotina do time: pick-and-roll", "leg": "A jogada mais usada da NBA, treinada na Uni. Bloqueio, leitura e decisão. 🏀", "rot": ["Abertura: bloqueio acontecendo", "Duas leituras diferentes", "Cesta de quem rolou"], "fase": "base", "collab": true, "sem": 17, "id": "n27"}, {"d": "2027-04-01", "f": "Carrossel", "t": "Pick-and-roll em 3 leituras", "leg": "Quando o defensor fica, quando passa por baixo e quando troca. Arrasta para ver cada leitura.", "rot": ["Capa: 3 leituras", "Defensor fica: arremesso", "Passa por baixo: infiltração", "Troca: bola para o pivô", "Como treinamos"], "fase": "base", "collab": false, "sem": 17, "id": "n28"}, {"d": "2027-04-06", "f": "Reels", "t": "Rotina do time: 3 contra 2", "leg": "Vantagem dura 3 segundos. Treino de transição na Uni. 🦅🔥", "rot": ["Abertura: saída rápida", "Passe extra", "Finalização"], "fase": "comp", "collab": true, "sem": 18, "id": "n29"}, {"d": "2027-04-08", "f": "Carrossel", "t": "Temporada de jogos começando", "leg": "Começa a fase de jogos. O que muda no treino: menos volume, mais situação de jogo.", "rot": ["Capa: modo jogo", "Treino mais curto e intenso", "Situações de jogo", "Descanso e sono", "Agenda de jogos [confirmar]"], "fase": "comp", "collab": false, "sem": 18, "id": "n30"}, {"d": "2027-04-13", "f": "Reels", "t": "Rotina do time: 4 contra 3", "leg": "Um a mais no ataque: achar o livre antes da defesa chegar. 🏀", "rot": ["Abertura: defensor atrasado entrando", "Passe para o livre", "Cesta"], "fase": "comp", "collab": true, "sem": 19, "id": "n31"}, {"d": "2027-04-15", "f": "Carrossel", "t": "Por que o coletivo tem regra", "leg": "Na Uni o coletivo tem regra: só vale ponto depois de 3 passes. Arrasta para entender por quê.", "rot": ["Capa: coletivo com regra", "A regra", "O hábito", "O jogo", "Resultado"], "fase": "comp", "collab": false, "sem": 19, "id": "n32"}, {"d": "2027-04-20", "f": "Reels", "t": "Rotina do time: últimos 24 segundos", "leg": "Fim de jogo também se treina. Cronômetro ligado na Uni. ⏱️🏀", "rot": ["Abertura: cronômetro 0:24", "Prancheta do técnico", "Arremesso final"], "fase": "comp", "collab": true, "sem": 20, "id": "n33"}, {"d": "2027-04-22", "f": "Carrossel", "t": "O que fazer no último minuto", "leg": "Perdendo por 2 com 24 segundos: arremessa de 2 ou de 3? Arrasta e responde nos comentários.", "rot": ["Capa: último minuto", "Situação", "Opção 1", "Opção 2", "O que o time decidiu"], "fase": "comp", "collab": false, "sem": 20, "id": "n34"}, {"d": "2027-04-27", "f": "Reels", "t": "Rotina do time: lance livre cansado", "leg": "Sprint, respira, quica, arremessa. Lance livre se treina cansado. 🦅", "rot": ["Abertura: atleta ofegante na linha", "Respiração", "Bola caindo"], "fase": "comp", "collab": true, "sem": 21, "id": "n35"}, {"d": "2027-04-29", "f": "Carrossel", "t": "A rotina do lance livre", "leg": "Os melhores da NBA fazem tudo igual antes de cada lance livre. Monte a sua em 3 passos.", "rot": ["Capa: rotina do lance livre", "Respirar", "Quicar sempre igual", "Mirar e soltar", "Treine cansado"], "fase": "comp", "collab": false, "sem": 21, "id": "n36"}, {"d": "2027-05-04", "f": "Reels", "t": "Rotina do time: estudando o adversário", "leg": "Antes do jogo, vídeo. Igual na NBA. 🎥🏀", "rot": ["Abertura: tela com o vídeo", "Técnico apontando", "Treino do plano em quadra"], "fase": "comp", "collab": true, "sem": 22, "id": "n37"}, {"d": "2027-05-06", "f": "Carrossel", "t": "Como se preparar para um jogo", "leg": "Sono, comida, rotina e cabeça. 5 dicas para a semana de jogo.", "rot": ["Capa: semana de jogo", "Dormir", "Comer", "Rotina", "Cabeça no próximo lance"], "fase": "comp", "collab": false, "sem": 22, "id": "n38"}, {"d": "2027-05-11", "f": "Reels", "t": "Semana de JEEG's [confirmar data]", "leg": "Semana de JEEG's! Treino leve, cabeça no lugar. Vamos, Família Unibasquete! 🦅🏀🔥", "rot": ["Abertura: uniforme dobrado", "Treino de ativação", "Grito do time"], "fase": "comp", "collab": true, "sem": 23, "id": "n39"}, {"d": "2027-05-13", "f": "Stories", "t": "Dia de jogo [confirmar]", "leg": "Hoje é dia de jogo. Esforço, voz e atitude: o resto é consequência. 🦅", "rot": ["Stories: escudo e horário", "Aquecimento", "Placar ao final"], "fase": "comp", "collab": false, "sem": 23, "id": "n40"}, {"d": "2027-05-18", "f": "Reels", "t": "O que o jogo ensinou", "leg": "Ganhou ou perdeu, o jogo ensina. Hoje revisamos 3 lances e voltamos para a quadra. 🦅", "rot": ["Abertura: placar do jogo", "Roda pós-jogo", "Volta ao treino"], "fase": "comp", "collab": true, "sem": 24, "id": "n41"}, {"d": "2027-05-20", "f": "Carrossel", "t": "Errou? O próximo lance é o que conta", "leg": "Todo mundo erra. O que muda o jogo é o que você faz no segundo seguinte. Salve para lembrar.", "rot": ["Capa: next play", "Errou", "Respira", "Próxima ação", "Exemplo da NBA"], "fase": "comp", "collab": false, "sem": 24, "id": "n42"}, {"d": "2027-05-25", "f": "Reels", "t": "Rotina do time: lado fraco", "leg": "Longe da bola também se defende. Treino de ajuda no lado fraco. 🦅", "rot": ["Abertura: defensor no meio do garrafão", "Infiltração", "Ajuda e roubo"], "fase": "comp", "collab": true, "sem": 25, "id": "n43"}, {"d": "2027-05-27", "f": "Carrossel", "t": "Feriado: 10 minutos de vídeo", "leg": "Feriado sem treino. Dica: assista 10 minutos de um jogo e olhe só a defesa longe da bola.", "rot": ["Capa: feriado de Corpus Christi", "O que observar", "Lado fraco", "Comunicação", "Volta na terça"], "fase": "comp", "collab": false, "sem": 25, "id": "n44"}, {"d": "2027-06-01", "f": "Reels", "t": "Rumo ao estadual [confirmar]", "leg": "Treino com cara de decisão. Rumo ao estadual, Família Unibasquete! 🦅🔥", "rot": ["Abertura: quadro com o plano", "Jogadas ensaiadas", "Grito do time"], "fase": "comp", "collab": true, "sem": 26, "id": "n45"}, {"d": "2027-06-03", "f": "Carrossel", "t": "Ansiedade antes do jogo é normal", "leg": "Frio na barriga antes do jogo é o corpo se preparando. 3 coisas que ajudam.", "rot": ["Capa: frio na barriga", "É normal", "Respirar 4 segundos", "Foco na primeira ação", "Lembrar do treino"], "fase": "comp", "collab": false, "sem": 26, "id": "n46"}, {"d": "2027-06-08", "f": "Reels", "t": "Rotina do time: Mikan drill", "leg": "Exercício com nome de lenda da NBA: Mikan drill. Finalizar dos dois lados sem parar. 🏀", "rot": ["Abertura: bandejas alternadas", "Contador de cestas", "1 minuto"], "fase": "base", "collab": true, "sem": 27, "id": "n47"}, {"d": "2027-06-10", "f": "Carrossel", "t": "A confiança vem da repetição", "leg": "Ninguém fica confiante do nada. A confiança vem de repetir até ficar automático.", "rot": ["Capa: de onde vem a confiança", "Repetir", "Errar e ajustar", "Automático", "Jogo"], "fase": "base", "collab": false, "sem": 27, "id": "n48"}, {"d": "2027-06-15", "f": "Reels", "t": "Rotina do time: arremesso em movimento", "leg": "Pés prontos antes da bola chegar. Arremesso em movimento na Uni. 🏀", "rot": ["Abertura: pés preparando", "Recepção", "Swish"], "fase": "base", "collab": true, "sem": 28, "id": "n49"}, {"d": "2027-06-17", "f": "Carrossel", "t": "Pés prontos antes da bola", "leg": "O segredo do arremesso rápido está nos pés. Arrasta para ver.", "rot": ["Capa: pés prontos", "Posição", "Recepção", "Subida", "Soltura"], "fase": "base", "collab": false, "sem": 28, "id": "n50"}, {"d": "2027-06-22", "f": "Reels", "t": "Dia de teste: quanto evoluímos", "leg": "Mesmos testes de dezembro. Hora de ver quanto cada um evoluiu. 🦅📈", "rot": ["Abertura: ficha de dezembro", "Testes", "Comparação"], "fase": "base", "collab": true, "sem": 29, "id": "n51"}, {"d": "2027-06-24", "f": "Carrossel", "t": "O que o semestre mostrou", "leg": "Arremesso, lance livre e velocidade: o que melhorou no time em 6 meses.", "rot": ["Capa: semestre em números", "Arremesso", "Lance livre", "Velocidade", "Metas do 2º semestre"], "fase": "base", "collab": false, "sem": 29, "id": "n52"}, {"d": "2027-06-29", "f": "Reels", "t": "Último treino do semestre [confirmar]", "leg": "Fechamos o semestre! Obrigado, Família Unibasquete. Em agosto tem mais. 🦅🏀", "rot": ["Abertura: jogo festivo", "Roda final", "Até agosto"], "fase": "base", "collab": true, "sem": 30, "id": "n53"}, {"d": "2027-07-01", "f": "Carrossel", "t": "Plano de férias de julho", "leg": "15 minutos por dia para voltar em agosto melhor do que saiu. Arrasta e salva.", "rot": ["Capa: plano de julho", "Drible", "Arremesso", "Mobilidade", "Marque @unibasquete"], "fase": "base", "collab": false, "sem": 30, "id": "n54"}, {"d": "2027-07-06", "f": "Reels", "t": "Desafio de julho: 2 bolas", "leg": "Desafio de férias: drible com 2 bolas. Grava e marca @unibasquete. 🏀🏀", "rot": ["Fued driblando com 2 bolas", "Nível 1, 2 e 3", "Desafio"], "fase": "ferias", "collab": false, "sem": 31, "id": "n55"}, {"d": "2027-07-13", "f": "Reels", "t": "Drible com bola de tênis", "leg": "Treino de reação que dá para fazer em casa: drible e bola de tênis. 🎾🏀", "rot": ["Fued demonstrando", "Versão fácil", "Versão difícil"], "fase": "ferias", "collab": false, "sem": 32, "id": "n56"}, {"d": "2027-07-20", "f": "Carrossel", "t": "Como assistir basquete igual técnico", "leg": "Julho tem Summer League da NBA. Dica: escolha uma coisa só para observar. Arrasta. 🏀", "rot": ["Capa: assistir igual técnico", "Escolha um foco", "Defesa", "Passe", "Anote 3 coisas"], "fase": "ferias", "collab": false, "sem": 33, "id": "n57"}, {"d": "2027-07-27", "f": "Reels", "t": "Uma semana para a volta [confirmar data]", "leg": "Falta uma semana! Segundo semestre da Família Unibasquete chegando. 🦅", "rot": ["Tênis na quadra", "Contagem", "\"Bora\""], "fase": "ferias", "collab": false, "sem": 34, "id": "n58"}, {"d": "2027-08-03", "f": "Reels", "t": "Voltamos: 2º semestre", "leg": "Segundo semestre começou. Mesmos padrões, novas metas. 🦅🏀", "rot": ["Abertura: quadra cheia", "Roda inicial", "Primeiro coletivo"], "fase": "pre", "collab": true, "sem": 35, "id": "n59"}, {"d": "2027-08-05", "f": "Carrossel", "t": "Metas do 2º semestre", "leg": "Cada atleta da Uni escreveu uma meta de processo para o semestre. Qual é a sua?", "rot": ["Capa: metas do semestre", "Exemplo 1", "Exemplo 2", "Exemplo 3", "Comente a sua"], "fase": "pre", "collab": false, "sem": 35, "id": "n60"}, {"d": "2027-08-10", "f": "Reels", "t": "Rotina do time: volta defensiva", "leg": "Perdeu a bola? Corre para trás. Treino de volta defensiva. 🦅", "rot": ["Abertura: bola perdida", "Sprint de volta", "Defesa armada"], "fase": "pre", "collab": true, "sem": 36, "id": "n61"}, {"d": "2027-08-12", "f": "Carrossel", "t": "Parar a bola em 3 passos", "leg": "Contra-ataque se para em 3 passos. Arrasta.", "rot": ["Capa: parar a bola", "Correr", "Parar a bola", "Achar o marcador", "Fechar"], "fase": "pre", "collab": false, "sem": 36, "id": "n62"}, {"d": "2027-08-17", "f": "Reels", "t": "Rotina do time: passe extra", "leg": "O passe extra transforma bom arremesso em ótimo arremesso. 🏀", "rot": ["Abertura: passe extra", "Giro da bola", "Arremesso livre"], "fase": "base", "collab": true, "sem": 37, "id": "n63"}, {"d": "2027-08-19", "f": "Carrossel", "t": "O passe extra", "leg": "Por que times da NBA passam a bola mais uma vez antes de arremessar. Arrasta.", "rot": ["Capa: o passe extra", "Bom arremesso", "Ótimo arremesso", "Como treinamos", "Resultado"], "fase": "base", "collab": false, "sem": 37, "id": "n64"}, {"d": "2027-08-24", "f": "Reels", "t": "Rumo ao Goiano 2027 [confirmar]", "leg": "Segundo Goiano da história da Uni chegando. Preparação começou. 🦅🔥", "rot": ["Abertura: logo do campeonato", "Treino intenso", "Grito do time"], "fase": "comp", "collab": true, "sem": 38, "id": "n65"}, {"d": "2027-08-26", "f": "Carrossel", "t": "Jogo-treino é laboratório", "leg": "No jogo-treino o placar importa menos. É onde se testa o que foi treinado.", "rot": ["Capa: laboratório", "Testar", "Errar", "Ajustar", "Jogo oficial"], "fase": "comp", "collab": false, "sem": 38, "id": "n66"}, {"d": "2027-08-31", "f": "Reels", "t": "Rotina do time: saída de bola", "leg": "Saída de bola contra pressão, cronômetro ligado. 🦅⏱️", "rot": ["Abertura: reposição de fundo", "Pressão", "Bola no ataque"], "fase": "comp", "collab": true, "sem": 39, "id": "n67"}], "contas": {"fued": {"handle": "joaofuedpsi", "nome": "Fued", "base": 21, "seg": "2.708", "sgn": "1.130", "bio": "Estudante de Psicologia Ψ\nEx atleta profissional de basquete ⛹🏻‍♂️ <span class=\"m\">@universitariounijuniorcatalao<\/span> ✌🏼<span class=\"m\">@unibasquete<\/span> 🏀", "hls": [["💚", "I💚"], ["Ψ", "psico"], ["🙂", "🙂"], ["🏀", "FSB"], ["🏀", "LSB"], ["🏝️", "JERICOACOARA🏝️"], ["🏀", "Lsb"], ["🦅", "🏀🦅"]], "posts": [{"id": "f1", "d": "2024-01-02", "t": "Votos de ano novo com basquete", "tipo": "car", "l": null, "c": null, "fix": true}, {"id": "f2", "d": "2024-12-31", "t": "Meu porto seguro", "tipo": "car", "l": null, "c": null, "fix": true}, {"id": "f3", "d": "2024-06-20", "t": "Reflexão em emojis", "tipo": "car", "l": null, "c": null, "fix": true}, {"id": "f4", "d": "2026-11-26", "t": "Professores x alunos no Universitário", "tipo": "reel", "l": 232, "c": 69, "f": "Reels", "autor": "guzinpenna", "collabCom": "joaofuedpsi"}, {"id": "f5", "d": "2026-11-03", "t": "Primeiro Goiano da Uni Basquete", "tipo": "car", "l": 140, "c": 9, "autor": "unibasquete", "collabCom": "joaofuedpsi"}, {"id": "f6", "d": "2026-10-26", "t": "Fim de semana de psicologia", "tipo": "car", "l": 166, "c": 13}, {"id": "f7", "d": "2026-07-27", "t": "Post pessoal", "tipo": "car", "l": null, "c": null}, {"id": "f8", "d": "2026-06-18", "t": "Homenagem pessoal", "tipo": "car", "l": null, "c": null}, {"id": "f9", "d": "2026-04-26", "t": "Sem roteiros, mente no lugar", "tipo": "car", "l": null, "c": null}, {"id": "f10", "d": "2026-01-04", "t": "A águia", "tipo": "car", "l": 232, "c": 15}, {"id": "f11", "d": "2025-12-19", "t": "Por nós", "tipo": "car", "l": null, "c": null}, {"id": "f12", "d": "2025-10-18", "t": "Praia", "tipo": "car", "l": null, "c": null}], "tags": []}, "uni": {"handle": "unibasquete", "nome": "Basquete Universitário", "base": 13, "seg": "363", "sgn": "342", "bio": "🏀 Time de Basquete | Colégio Universitário", "hls": [], "posts": [{"id": "u1", "d": "2026-11-03", "t": "Estreia no Campeonato Goiano", "tipo": "car", "l": 140, "c": 9, "collabCom": "joaofuedpsi"}, {"id": "u2", "d": "2026-05-25", "t": "Infantil feminino campeã regional JEEG's", "tipo": "post", "l": 121, "c": 13}, {"id": "u3", "d": "2026-05-25", "t": "Juvenil feminino 3º no regional", "tipo": "post", "l": 89, "c": 8}, {"id": "u4", "d": "2026-03-15", "t": "Elenco juvenil masculino 2026", "tipo": "post", "l": 76, "c": 2}, {"id": "u5", "d": "2026-03-15", "t": "Elenco infantil masculino 2026", "tipo": "post", "l": 66, "c": 3}, {"id": "u6", "d": "2026-03-15", "t": "Elenco juvenil feminino 2026", "tipo": "post", "l": 76, "c": 8}, {"id": "u7", "d": "2026-03-15", "t": "Elenco infantil feminino 2026", "tipo": "post", "l": 63, "c": 6}, {"id": "u8", "d": "2025-11-17", "t": "Treino com coach convidado", "tipo": "reel", "l": 64, "c": 9, "f": "Reels"}, {"id": "u9", "d": "2025-11-07", "t": "Treinamento exclusivo de basquete", "tipo": "post", "l": 126, "c": 8, "autor": "universitariounijuniorcatalao", "collabCom": "unibasquete"}, {"id": "u10", "d": "2025-11-03", "t": "Treino com coach convidado", "tipo": "reel", "l": 59, "c": 21, "f": "Reels"}, {"id": "u11", "d": "2025-10-26", "t": "Tabelas novas na quadra", "tipo": "reel", "l": 148, "c": 25, "f": "Reels"}, {"id": "u12", "d": "2025-10-11", "t": "Fim de semana intenso", "tipo": "reel", "l": 67, "c": 8, "f": "Reels"}], "tags": []}}, "turmas": {"inf": {"nome": "Infantil", "curto": "Infantil", "idade": "12 a 14 anos, feminino e masculino [confirmar faixa no regulamento]", "nota": "75 minutos. Mais bola por atleta, jogos reduzidos e regras simples. Feminino e masculino seguem o mesmo plano; o técnico ajusta o ritmo ao grupo.", "treino": [["0 a 10", "Aquecimento com bola", "Mobilidade, corrida com drible e controle de bola parado."], ["10 a 25", "Fundamento", "Arremesso de perto com técnica (uma mão, cotovelo alinhado) e finalização dos dois lados."], ["25 a 40", "Exercício da semana", "O foco da semana, na versão infantil abaixo."], ["40 a 55", "Jogo reduzido", "3x3 meia quadra com a regra da semana: todos tocam na bola."], ["55 a 70", "Coletivo", "5x5 com paradas curtas para corrigir uma coisa só."], ["70 a 75", "Fechamento", "2 lances livres cada e roda: a frase de cabeça da semana."]]}, "juv": {"nome": "Juvenil", "curto": "Juvenil", "idade": "15 a 17 anos, feminino e masculino [confirmar faixa no regulamento]", "nota": "90 minutos. Mais intensidade, leitura de jogo e situações de partida. Feminino e masculino seguem o mesmo plano; o técnico ajusta o volume ao grupo.", "treino": [["0 a 12", "Aquecimento", "Ativação dinâmica e arremesso de perto (form shooting) até a média distância."], ["12 a 27", "Fundamento por posição", "Armadores: drible e passe. Alas: arremesso após recepção. Pivôs: jogo de costas e rebote."], ["27 a 47", "Exercício da semana", "O foco da semana, na versão juvenil abaixo."], ["47 a 62", "Competitivo com placar", "Exercício com vantagem (4x3, 3x2) valendo ponto para ataque e defesa."], ["62 a 82", "Coletivo com regra", "5x5 com a regra da semana e situações de fim de jogo."], ["82 a 90", "Fechamento", "Lances livres cansado e roda: o que levar para o jogo."]]}}, "fases_ord": [["fech", "Fechamento 2026", "1 a 10/12: testes e plano de férias"], ["ferias", "Férias", "dezembro, janeiro e julho: 15 minutos por dia em casa"], ["pre", "Pré-temporada", "fevereiro e agosto: padrões, pés, defesa e condicionamento"], ["base", "Fundamentos e sistema", "março, junho e agosto: passe e corte, ajuda, rebote, pick-and-roll"], ["comp", "Competição", "abril a junho e fim de agosto: transição, fim de jogo, JEEG's e Goiano"]], "regras": {"nao": ["Não chamar o Fued de psicólogo: ele é estudante de Psicologia, sem CRP.", "Nada de atendimento, diagnóstico ou promessa de tratamento. O conteúdo é estudo e experiência de quadra.", "Rosto de aluno só com autorização por escrito do colégio e dos responsáveis. Sem ela: pés, bola, costas e quadra.", "Não expor o erro de um aluno nem comparar atletas pelo nome.", "Não publicar data de jogo, feriado ou volta antes de o colégio confirmar."], "sim": ["Gravar no treino de terça e postar no mesmo dia à noite.", "Primeiro segundo do reel: a bola, o apito ou o tênis na quadra.", "Reel da rotina em colaboração com @unibasquete, para aparecer nos dois perfis.", "Fechar a legenda com uma pergunta ou com \"salve para o próximo treino\".", "Assinatura da Uni: 🦅🏀 e \"Família Unibasquete\"."], "bio": "Técnico @unibasquete 🦅\nEstudante de Psicologia Ψ\nEx atleta profissional de basquete ⛹🏻‍♂️\nA cabeça também joga 🏀", "destaques": ["Treinos: os reels da rotina do time.", "Turmas: elencos 2027 de cada categoria.", "Jogos: JEEG's e Goiano.", "Férias: os planos de 15 minutos.", "Psico: já existe, manter."], "confirmar": ["Dias e horários de treino de cada turma. Terça e quinta são suposição.", "Se o Fued treina infantil e juvenil, ou divide as turmas com @roberttxera.", "Último treino de 2026, volta em 2027 e recesso de julho.", "Datas do JEEG's 2027 e do Goiano 2027.", "Faixas de idade de cada categoria no regulamento.", "Autorização de imagem dos alunos, pelo colégio e pelos responsáveis.", "Se a Uni Basquete aceita os posts em colaboração."], "lemos": ["@joaofuedpsi lido em 29/11/2026: 21 posts, 12 visíveis lidos. Nenhum reel próprio; melhor resultado foi o reel do colégio (232 curtidas, 69 comentários).", "@unibasquete lido em 29/11/2026: 13 posts, 12 lidos. O post de 03/11 cita o Fued e @roberttxera como técnicos.", "Nenhum dos dois perfis publica cronograma de treino. O único horário público foi um treino especial \"Sábado (08/11) às 14h\" de 2025, no perfil do colégio.", "Feriados conferidos no calendário: Carnaval 09/02/2027 e Corpus Christi 27/05/2027.", "Não vimos alcance, stories nem mensagens: só quem tem acesso à conta vê."]}}</script>
 <script>
 "use strict";
 const D = JSON.parse(document.getElementById("dados").textContent);
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const li = a => "<ul>" + a.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>";
-const eng = p => p.l == null ? "curtidas ocultas" : p.l + " curt." + (p.c ? " · " + p.c + " com." : "");
-const tilePost = p => `<div class="tile${p.f === "reel" ? " v" : ""}"><span class="d">${esc(p.d)}${p.fix ? " · fixado" : ""}</span><span class="t">${esc(p.t)}</span><span class="m">${p.f === "reel" ? "Reel" : "Post"} · ${esc(eng(p))}${p.nota ? " · " + esc(p.nota) : ""}</span></div>`;
-const tileNew = p => `<div class="tile new"><span class="d">${esc(p.d)}</span><span class="t">${esc(p.t)}</span><span class="m">${esc(p.f)} · proposta</span></div>`;
-const phone = (A, tiles) => `<div class="phone"><div class="ph-top">${esc(A.arroba)}</div>
-  <div class="ph-head"><div class="av" aria-hidden="true">${A.arroba === "unibasquete" ? "🦅" : esc(A.nome.charAt(0))}</div><div class="st"><div><b>${esc(A.posts_total)}</b>posts</div><div><b>${esc(A.seguidores)}</b>seguidores</div><div><b>${esc(A.seguindo)}</b>seguindo</div></div></div>
-  <div class="bio"><b>${esc(A.nome)}</b><br>${A.bio.map(esc).join("<br>")}</div>
-  <a class="ig-btn" href="https://www.instagram.com/${esc(A.arroba)}/" target="_blank" rel="noopener">Abrir no Instagram</a>
-  <div class="grid">${tiles}</div></div>`;
+const MES = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const MESL = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const SEM = ["dom","seg","ter","qua","qui","sex","sáb"];
+const dd = iso => { const [y,m,d] = iso.split("-").map(Number); return new Date(Date.UTC(y, m-1, d)); };
+const dm = iso => iso.slice(8,10) + "/" + iso.slice(5,7);
+const wd = iso => SEM[dd(iso).getUTCDay()];
+const longd = iso => { const x = dd(iso); return x.getUTCDate() + " de " + MESL[x.getUTCMonth()] + (x.getUTCFullYear() !== 2026 ? " de " + x.getUTCFullYear() : ""); };
+const num = n => n.toLocaleString("pt-BR");
+const I = {
+  chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m6 9 6 6 6-6"/></svg>',
+  threads:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16.5 11.2c-.6-3-3.9-3.5-5.6-2.1M16.5 11.2c.3 2.6-1.3 4.3-3.5 4.3-1.6 0-2.9-.8-2.9-2.2 0-2.3 3.5-2.6 6.4-2.1Zm0 0c3 .6 3.6 3.3 2.4 5.3-1.4 2.4-4.1 3.5-6.9 3.5C7 20 4 16.6 4 12s3-8 8-8c3.6 0 6 1.7 7.1 4.6"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg>',
+  menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>',
+  back:'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5 8 12l7 7"/></svg>',
+  addp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="8" r="4"/><path d="M2 21c.8-4 3.6-6 7-6s6.2 2 7 6M19 8v6M16 11h6"/></svg>',
+  grid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>',
+  reels:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8h18M8 3l3 5M14 3l3 5"/><path d="m10 11.5 5 3-5 3Z" fill="currentColor" stroke="none"/></svg>',
+  tag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="10" r="3"/><path d="M6.5 21c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/></svg>',
+  car:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 3h11a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M4 7v12a2 2 0 0 0 2 2h12" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+  clip:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Zm3 6v6l5-3Z"/></svg>',
+  pin:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M15 3 21 9l-3 1-4 4 1 5-2 1-4-4-5 5-1-1 5-5-4-4 1-2 5 1 4-4Z"/></svg>',
+  play:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m7 4 13 8-13 8Z"/></svg>',
+  dots:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>',
+  heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20.5s-8.5-5.3-8.5-11.2A4.8 4.8 0 0 1 12 6.4a4.8 4.8 0 0 1 8.5 2.9c0 5.9-8.5 11.2-8.5 11.2Z"/></svg>',
+  com:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.7 16.4A9 9 0 1 0 17.3 20l3.7 1Z"/></svg>',
+  rep:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10V8a3 3 0 0 1 3-3h12l-3-3M20 14v2a3 3 0 0 1-3 3H5l3 3"/></svg>',
+  share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 3 11 14M22 3l-7 18-4-7-7-4Z"/></svg>',
+  save:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21 12 16l-7 5V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1Z"/></svg>',
+  mute:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M11 5 6 9H2v6h4l5 4ZM22 9l-6 6M16 9l6 6"/></svg>'
+};
+const PH = D.fases;
+const ACC = D.contas;
 
-$("h1").textContent = "Marketing · " + D.nome;
-
-let conta = "fued";
-function redes() {
-  const uni = conta === "uni";
-  const A = uni ? D.uni : D;
-  $("redes").innerHTML = `<div class="acc" role="group" aria-label="Perfil">
-    <button data-conta="fued" aria-pressed="${!uni}">@joaofuedpsi</button>
-    <button data-conta="uni" aria-pressed="${uni}">@unibasquete</button></div>
-  <div class="two">${phone(A, A.posts.map(tilePost).join(""))}
-  <div class="col">${uni ? `
-   <div class="card"><h3>Uni Basquete · lido em 29/11</h3><div class="kp">
-    <div><b>${esc(D.uni.seguidores)}</b><span>seguidores</span></div>
-    <div><b>${esc(D.uni.posts_total)}</b><span>posts no perfil</span></div>
-    <div><b>4</b><span>categorias: infantil e juvenil, masc. e fem.</span></div>
-   </div></div>
-   <div class="card"><h3>O que a Uni ensina para o seu perfil</h3>${li(D.uni_le)}</div>` : `
-   <div class="card"><h3>Instagram · lido em 29/11</h3><div class="kp">
-    <div><b>${esc(D.seguidores)}</b><span>seguidores</span></div>
-    <div><b>${esc(D.posts_total)}</b><span>posts no perfil</span></div>
-    <div><b>${esc(D.m_ult)}</b><span>posts nos últimos 3 meses (2 em colaboração)</span></div>
-    <div><b>0</b><span>reels próprios nos 12 posts lidos</span></div>
-   </div><p class="sm">Os quadros do celular resumem os posts. As fotos não foram copiadas.</p></div>
-   <div class="card"><h3>O que já funciona</h3>${li(D.funciona)}</div>`}
-   <div class="card"><h3>A confirmar com você</h3>${li(D.confirmar)}</div>
-  </div></div>`;
+/* ---- posts por conta, até o mês escolhido ---- */
+let fim = "2026-12-31";
+const MESES = []; for (let i = 0; i < 9; i++) { const y = i < 1 ? 2026 : 2027, m = i < 1 ? 11 : i - 1; MESES.push([y, m]); }
+$("mes").innerHTML = MESES.map(([y,m], i) => `<option value="${i}">${MESL[m]} de ${y}</option>`).join("");
+const lastDay = (y, m) => new Date(Date.UTC(y, m+1, 0)).toISOString().slice(0,10);
+function postsDe(conta) {
+  const A = ACC[conta];
+  const plan = D.plan.filter(p => p.d <= fim && (conta === "fued" || p.collab)).map(p => ({...p, novo:true}));
+  const all = plan.concat(A.posts);
+  const fix = all.filter(p => p.fix), rest = all.filter(p => !p.fix).sort((a,b) => b.d.localeCompare(a.d));
+  return fix.concat(rest);
 }
-redes();
-$("redes").addEventListener("click", e => { const b = e.target.closest("[data-conta]"); if (!b) return; conta = b.dataset.conta; redes(); });
+function marcados(conta) { return ACC[conta].tags || []; }
 
-$("plano").innerHTML = `<div class="two">${phone(D, D.plano.slice().reverse().map(tileNew).join("") + D.posts.filter(p => !p.fix).map(tilePost).join(""))}
- <div class="col">
-  <div class="card"><h3>O calendário é o treino</h3>
-   <p>Os posts seguem o cronograma de treino dos alunos da Uni Basquete, de 01/12/2026 a 26/01/2027.</p>
-   <div class="wk">${D.semana.map(s => `<div><b>${esc(s.t)}</b>${esc(s.x)}</div>`).join("")}</div>
-   <p class="sm">Nenhum perfil publica os dias de treino. Terça está como dia de treino só como suposição: mande os dias reais e as datas mudam.</p></div>
-  ${D.plano.map((p, i) => `<article class="day"><div class="dt">${esc(p.d)}<span>${esc(p.dow)}</span></div><div>
-    <span class="tr">${esc(p.tr)}</span>${p.collab ? `<span class="tag">com ${esc(p.collab)}</span>` : ""}<h3>${esc(p.t)}</h3><div>${esc(p.f)} · ${esc(p.mostrar)}</div>
-    <div class="leg" id="leg${i}">${esc(p.leg)}</div><button class="copy" data-alvo="leg${i}">Copiar legenda</button></div></article>`).join("")}
-  <p class="sm">O que está entre [colchetes] só entra depois que você confirmar.</p>
- </div></div>`;
+/* ---- estado ---- */
+const S = { conta:"fued", tab:"grid", tela:"perfil", foco:null, aberto:{} };
 
-$("analise").innerHTML = `
- <div class="hero"><small>${esc(D.nome)} · dezembro e janeiro</small><p class="q">${esc(D.pergunta)}</p>
-  <p class="a"><b>Resposta:</b> ${esc(D.resposta)}</p>
-  <div class="three">${D.ajustes.map(a => `<div><b>${esc(a.titulo)}</b>${esc(a.curto)}</div>`).join("")}</div></div>
- <h2>3 ajustes</h2>
- <div class="three">${D.ajustes.map(a => `<article class="card adj"><h3>${esc(a.titulo)}</h3><dl>
-   <dt>O que vimos</dt><dd>${esc(a.viu)}</dd><dt>O que fazer</dt><dd>${esc(a.fazer)}</dd><dt>Como medir</dt><dd>${esc(a.medir)}</dd></dl></article>`).join("")}</div>
- <h2>Um número para acompanhar</h2>
- <div class="card"><h3>${esc(D.indicador)}</h3>
-  <p>${esc(D.como_contar)}</p>
-  <div class="tw"><table><thead><tr><th>Post</th><th>Salvos</th><th>Compart.</th></tr></thead><tbody>
-  ${D.plano.map((p, i) => `<tr><td>${esc(p.d)} · ${esc(p.t)}</td><td><input id="s${i}" inputmode="numeric" aria-label="Salvos em ${esc(p.d)}"></td><td><input id="c${i}" inputmode="numeric" aria-label="Compartilhamentos em ${esc(p.d)}"></td></tr>`).join("")}
-  </tbody></table></div><p class="sm">O que você digitar fica salvo só neste aparelho.</p></div>
- <h2>Como lemos</h2>
- <div class="card">${li(D.limites)}</div>`;
+const artOf = (p, big) => {
+  const c = p.novo ? (PH[p.fase] || {}).c : null;
+  const k = p.novo ? (p.collab ? "Unibasquete · " : "") + (p.f === "Reels" ? "rotina do time" : p.f === "Stories" ? "stories" : "Fued") : "post publicado";
+  return `<div class="art${p.novo ? "" : " old"}" style="${c ? "--c:" + c : ""}">${p.novo ? '<span class="e">🦅</span>' : ""}<span class="k">${esc(k)}</span><span class="t">${esc(p.t)}</span></div>`;
+};
+const tileIcon = p => p.fix ? `<span class="ic">${I.pin}</span>` : p.f === "Reels" || p.tipo === "reel" ? `<span class="ic">${I.clip}</span>` : (p.f === "Carrossel" || p.tipo === "car") ? `<span class="ic">${I.car}</span>` : "";
 
-$("foot").innerHTML = "Painel feito pela Owen. Proposta montada com o que é público no Instagram, lido em 29/11/2026, sem acesso à sua conta. Nada foi publicado no seu perfil. Quer as peças prontas? WhatsApp da Owen: (11) 92751-5032.";
-
-const CH = "owen-" + D.arroba + "-";
-document.querySelectorAll("td input").forEach(el => {
-  try { el.value = localStorage.getItem(CH + el.id) || ""; } catch (e) {}
-  el.addEventListener("input", () => { try { localStorage.setItem(CH + el.id, el.value); } catch (e) {} });
-});
-document.addEventListener("click", e => {
-  const b = e.target.closest(".copy"); if (!b) return;
-  const alvo = $(b.dataset.alvo), nome = b.textContent;
-  const selecionar = () => { const r = document.createRange(); r.selectNodeContents(alvo); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Texto selecionado: copie"; };
-  const ok = () => { b.textContent = "Copiado"; setTimeout(() => b.textContent = nome, 1600); };
-  if (navigator.clipboard) navigator.clipboard.writeText(alvo.textContent).then(ok, selecionar); else selecionar();
-});
-
-const nomes = ["redes","plano","analise"];
-function abrir(n) {
-  if (n === "unibasquete") { conta = "uni"; redes(); n = "redes"; }
-  if (!nomes.includes(n)) n = "redes";
-  nomes.forEach(k => { $(k).hidden = k !== n; $("t-" + k).setAttribute("aria-selected", k === n); });
+function perfil() {
+  const A = ACC[S.conta], ps = postsDe(S.conta), reels = ps.filter(p => p.f === "Reels" || p.tipo === "reel"), tg = marcados(S.conta);
+  const lista = S.tab === "grid" ? ps : S.tab === "reels" ? reels : tg;
+  const tiles = lista.length ? `<div class="grid">${lista.map(p => `<button class="tile${S.tab === "reels" ? " r" : ""}" data-post="${esc(p.id)}" aria-label="${esc(p.t)}">${artOf(p)}${S.tab === "reels" ? `<span class="vw">${I.play}${p.novo ? "programado" : esc(p.v || "")}</span>` : tileIcon(p)}</button>`).join("")}</div>`
+    : `<div class="empty"><b>${S.tab === "tags" ? "Fotos e vídeos seus" : "Ainda não há reels"}</b>${S.tab === "tags" ? "Quando as pessoas marcarem você em fotos e vídeos, eles aparecerão aqui." : ""}</div>`;
+  $("scr").innerHTML = `
+  <div class="bar"><button class="h" id="trocar" aria-haspopup="dialog">${esc(A.handle)} ${I.chev}</button><span class="r">${I.threads}${I.plus}${I.menu}</span></div>
+  <div class="ph"><div class="av ${S.conta === "uni" ? "u" : "f"}">${S.conta === "uni" ? "🦅" : "F"}<span class="plus">+</span></div>
+   <div class="who"><p class="nm">${esc(A.nome)}</p><div class="cnt"><div><b>${num(A.base + ps.filter(p => p.novo).length)}</b>posts</div><div><b>${esc(A.seg)}</b>seguidores</div><div><b>${esc(A.sgn)}</b>seguindo</div></div></div></div>
+  <div class="bio">${A.bio}</div>
+  <div class="btns"><span>Editar perfil</span><span>Compartilhar perfil</span><span class="i">${I.addp}</span></div>
+  <div class="hls">${A.hls.map(h => `<div><i><span>${esc(h[0])}</span></i>${esc(h[1])}</div>`).join("")}<div><i class="nv"><span>+</span></i>Novo</div></div>
+  <div class="ptabs" role="tablist">
+   <button role="tab" data-tab="grid" aria-label="Publicações" aria-selected="${S.tab === "grid"}">${I.grid}</button>
+   <button role="tab" data-tab="reels" aria-label="Reels" aria-selected="${S.tab === "reels"}">${I.reels}</button>
+   <button role="tab" data-tab="tags" aria-label="Marcados" aria-selected="${S.tab === "tags"}">${I.tag}</button>
+  </div>${tiles}`;
+  $("me").textContent = S.conta === "uni" ? "🦅" : "F";
+  $("me").style.background = S.conta === "uni" ? "#0b3d91" : "";
 }
-nomes.forEach(k => $("t-" + k).onclick = () => { abrir(k); try { history.replaceState(null, "", "#" + k); } catch (e) {} });
-addEventListener("hashchange", () => abrir(location.hash.slice(1)));
-abrir(location.hash.slice(1));
+
+function postHTML(p, conta) {
+  const A = ACC[conta];
+  const autor = p.autor || A.handle, collab = p.novo && p.collab ? (conta === "fued" ? "unibasquete" : "joaofuedpsi") : p.collabCom;
+  const u = (p.autor || "").includes("unibasquete") || (!p.autor && conta === "uni");
+  const n = p.f === "Carrossel" ? (p.rot || []).length || 5 : 0;
+  const isReel = p.f === "Reels" || p.tipo === "reel";
+  const ab = S.aberto[p.id];
+  return `<article class="post" id="p-${esc(p.id)}">
+   <div class="pt"><span class="mini${u ? " u" : ""}">${u ? "🦅" : "F"}</span><span class="w">${esc(autor)}${collab ? " e " + esc(collab) : ""}<small>${p.novo ? (isReel ? "Áudio original" : "Catalão, Goiás") : ""}</small></span>${I.dots}</div>
+   <div class="media">${artOf(p, true)}${n ? `<span class="cnt1">1/${n}</span>` : ""}${isReel ? `<span class="snd">${I.mute}</span>` : ""}</div>
+   ${n ? `<div class="dots">${"<i></i>".repeat(Math.min(n, 5))}</div>` : ""}
+   ${p.novo ? `<div class="own" style="margin-top:${n ? 14 : 0}px"><button data-rot="${esc(p.id)}" aria-expanded="${!!ab}">${ab ? "Ocultar roteiro" : "Ver roteiro"}</button><button class="boost" data-copy="${esc(p.id)}">Copiar legenda</button></div>` : ""}
+   <div class="acts" style="${n && !p.novo ? "margin-top:12px" : ""}"><span>${I.heart}${p.l != null ? num(p.l) : ""}</span><span>${I.com}${p.c != null ? num(p.c) : ""}</span><span>${I.rep}</span><span>${I.share}</span><span class="sv">${I.save}</span></div>
+   ${p.novo ? `<div class="meta c">Programado para ${wd(p.d)}, ${longd(p.d)}</div>` : ""}
+   <div class="cap"><b>${esc(p.autor || A.handle)}</b> ${esc(p.leg || p.t)}</div>
+   ${ab ? `<div class="rot"><b>Roteiro da Owen</b><ol>${p.rot.map(r => `<li>${esc(r)}</li>`).join("")}</ol><div class="sm" style="margin-top:6px">Treino da semana: ${esc(D.semanas[p.sem].drill)}. Aluno menor só aparece com autorização.</div></div>` : ""}
+   <div class="meta">${p.novo ? "" : longd(p.d)}</div>
+  </article>`;
+}
+function feed() {
+  const lista = S.tab === "tags" ? marcados(S.conta) : S.tab === "reels" ? postsDe(S.conta).filter(p => p.f === "Reels" || p.tipo === "reel") : postsDe(S.conta);
+  $("scr").innerHTML = `<div class="bar sub"><button id="voltar" aria-label="Voltar">${I.back}</button><div><small>${esc(ACC[S.conta].handle)}</small><b>${S.tab === "reels" ? "Reels" : S.tab === "tags" ? "Marcados" : "Publicações"}</b></div></div>` + lista.map(p => postHTML(p, S.conta)).join("");
+}
+function render(scrollTo) {
+  if (S.tela === "perfil") perfil(); else feed();
+  if (scrollTo) { const el = $("p-" + scrollTo), bar = $("scr").querySelector(".bar"); if (el) $("scr").scrollTop = el.offsetTop - (bar ? bar.offsetHeight : 0); }
+}
+
+$("phone").addEventListener("click", e => {
+  const t = e.target.closest("button"); if (!t) { if (e.target === $("dim")) $("dim").hidden = true; return; }
+  if (t.id === "trocar") { abrirContas(); return; }
+  if (t.id === "voltar") { S.tela = "perfil"; render(); return; }
+  if (t.dataset.tab) { S.tab = t.dataset.tab; render(); return; }
+  if (t.dataset.post) { S.tela = "feed"; S.foco = t.dataset.post; render(S.foco); return; }
+  if (t.dataset.rot) { const y = $("scr").scrollTop; S.aberto[t.dataset.rot] = !S.aberto[t.dataset.rot]; render(); $("scr").scrollTop = y; return; }
+  if (t.dataset.copy) { const p = D.plan.find(x => x.id === t.dataset.copy); copiar(p.leg, t); return; }
+  if (t.dataset.acc) { S.conta = t.dataset.acc; S.tela = "perfil"; S.tab = "grid"; $("dim").hidden = true; render(); $("scr").scrollTop = 0; return; }
+});
+function abrirContas() {
+  $("accs").innerHTML = Object.keys(ACC).map(k => `<button class="acc" data-acc="${k}"><span class="mini${k === "uni" ? " u" : ""}">${k === "uni" ? "🦅" : "F"}</span><b>${esc(ACC[k].handle)}</b><span class="rd${S.conta === k ? " on" : ""}"></span></button>`).join("");
+  $("dim").hidden = false;
+}
+function copiar(txt, b) {
+  const nome = b.textContent, ok = () => { b.textContent = "Copiada"; setTimeout(() => b.textContent = nome, 1500); };
+  if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, () => {});
+}
+$("mes").addEventListener("change", e => { const [y,m] = MESES[+e.target.value]; fim = lastDay(y, m); S.tela = "perfil"; render(); $("scr").scrollTop = 0; });
+
+/* ---- Treinos ---- */
+let turma = "inf";
+function treinos() {
+  const T = D.turmas[turma];
+  const porMes = {};
+  D.semanas.forEach((s, i) => { const k = s.d.slice(0,7); (porMes[k] = porMes[k] || []).push([s, i]); });
+  $("v-tr").innerHTML = `
+  <h2>Plano de treino por turma, de dezembro de 2026 a agosto de 2027</h2>
+  <p>Cada semana tem um foco, como num time profissional: o mesmo conceito aparece no aquecimento, no exercício principal e no jogo. Os posts mostram essa rotina.</p>
+  <div class="tg" role="group" aria-label="Turma">${Object.keys(D.turmas).map(k => `<button data-turma="${k}" aria-pressed="${turma === k}">${esc(D.turmas[k].nome)}</button>`).join("")}</div>
+  <div class="card"><h3>${esc(T.nome)} · ${esc(T.idade)}</h3><p class="sm">${esc(T.nota)}</p>
+   <div class="tw"><table><thead><tr><th>Minutos</th><th>Bloco</th><th>O que acontece</th></tr></thead><tbody>
+   ${T.treino.map(b => `<tr><td>${esc(b[0])}</td><td><b>${esc(b[1])}</b></td><td>${esc(b[2])}</td></tr>`).join("")}</tbody></table></div></div>
+  <h2>As fases da temporada</h2>
+  <div class="fz">${D.fases_ord.map(f => `<div style="--c:${PH[f[0]].c}"><b>${esc(f[1])}</b><span>${esc(f[2])}</span></div>`).join("")}</div>
+  <p class="sm" style="margin-top:8px">Datas de férias, volta, JEEG's e Goiano são suposições até o Fued e o colégio confirmarem. Terça e quinta estão como dias de treino pelo mesmo motivo.</p>
+  ${Object.keys(porMes).map(k => { const [y,m] = k.split("-").map(Number); return `<h2>${MESL[m-1][0].toUpperCase() + MESL[m-1].slice(1)} de ${y}</h2>` +
+    porMes[k].map(([s, i]) => { const ps = D.plan.filter(p => p.sem === i); return `<article class="card wk"><div class="dt">${dm(s.d)}<span>semana ${i+1}</span></div><div>
+     <span class="pill" style="--c:${PH[s.fase].c}">${esc(PH[s.fase].n)}</span><h3 style="display:inline">${esc(s.foco)}</h3>
+     <dl><dt>${s.ferias ? "Em casa" : "Exercício"}</dt><dd><b>${esc(s.drill)}.</b> ${esc(s.como)}</dd>
+     <dt>${esc(T.curto)}</dt><dd>${esc(s[turma])}</dd>
+     <dt>Cabeça</dt><dd>${esc(s.mental)}</dd>
+     <dt>Posts</dt><dd>${ps.map(p => `<button class="lk" data-ir="${esc(p.id)}">${wd(p.d)} ${dm(p.d)} · ${esc(p.f)}: ${esc(p.t)}</button>`).join("<br>")}</dd></dl></div></article>`; }).join(""); }).join("")}`;
+}
+$("v-tr").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.turma) { turma = b.dataset.turma; treinos(); }
+  if (b.dataset.ir) irPara(b.dataset.ir); });
+
+/* ---- Calendário ---- */
+function calendario() {
+  const porMes = {}; D.plan.forEach(p => { const k = p.d.slice(0,7); (porMes[k] = porMes[k] || []).push(p); });
+  $("v-ca").innerHTML = `<h2>Calendário de posts</h2>
+   <div class="card"><p>${D.plan.length} posts de 01/12/2026 a 31/08/2027: reel da rotina do time na terça, dia de treino, e carrossel na quinta. Nas férias, 1 post por semana. Os reels da rotina saem em colaboração com @unibasquete, então aparecem nos dois perfis.</p>
+   <p class="sm">Toque num post para abrir no celular.</p></div>` +
+   Object.keys(porMes).map(k => { const [y,m] = k.split("-").map(Number); return `<h2>${MESL[m-1][0].toUpperCase() + MESL[m-1].slice(1)} de ${y}</h2><div class="card">` +
+    porMes[k].map(p => `<div class="cal"><div class="dt">${dm(p.d)}<span>${wd(p.d)}</span></div><button class="lk" data-ir="${esc(p.id)}">${esc(p.t)}</button><span class="f">${esc(p.f)}${p.collab ? " · collab" : ""}</span></div>`).join("") + "</div>"; }).join("");
+}
+$("v-ca").addEventListener("click", e => { const b = e.target.closest("[data-ir]"); if (b) irPara(b.dataset.ir); });
+function irPara(id) {
+  const p = D.plan.find(x => x.id === id); const [y, m] = p.d.split("-").map(Number);
+  const i = MESES.findIndex(([yy, mm]) => yy === y && mm === m - 1); $("mes").value = Math.max(i, 0); fim = lastDay(...MESES[Math.max(i,0)]);
+  S.conta = "fued"; S.tab = "grid"; S.tela = "feed"; secao("ig"); render(id); window.scrollTo(0, 0);
+}
+
+/* ---- Antes de postar ---- */
+function regras() {
+  const R = D.regras;
+  $("v-re").innerHTML = `<h2>Antes de postar</h2>
+   <div class="card">${R.nao.map(x => `<div class="rule"><i>✕</i><span>${esc(x)}</span></div>`).join("")}${R.sim.map(x => `<div class="rule ok"><i>✓</i><span>${esc(x)}</span></div>`).join("")}</div>
+   <h2>Bio sugerida</h2><div class="card"><p style="white-space:pre-line">${esc(R.bio)}</p><p class="sm">Hoje a bio não diz que ele é técnico da Uni nem sobre o que ele posta.</p></div>
+   <h2>Destaques sugeridos</h2><div class="card"><ul>${R.destaques.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+   <h2>A confirmar com o Fued</h2><div class="card"><ul>${R.confirmar.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+   <h2>O que lemos</h2><div class="card"><ul>${R.lemos.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`;
+}
+
+/* ---- seções ---- */
+const SECS = ["ig","tr","ca","re"];
+function secao(k) { if (!SECS.includes(k)) k = "ig"; SECS.forEach(s => { $("v-" + s).hidden = s !== k; $("s-" + s).setAttribute("aria-selected", s === k); }); }
+SECS.forEach(s => $("s-" + s).onclick = () => { secao(s); try { history.replaceState(null, "", "#" + s); } catch (e) {} });
+treinos(); calendario(); regras(); render();
+const h = location.hash.slice(1);
+if (h === "unibasquete") { S.conta = "uni"; render(); } else secao(h);
 </script>
-
-<footer style="padding:24px;text-align:center"><a href="https://wa.me/5511927515032" style="color:inherit">Fale com a Owen pelo WhatsApp</a></footer></body></html>
+</body></html>
