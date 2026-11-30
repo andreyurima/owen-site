@@ -1,5 +1,6 @@
 // Checagem dos painéis gerados. Uso: node tools/painel/verificar.mjs
-// Falha (exit 1) se alguma página não cumprir: noindex, og:*, og.png 1200x630, wa.me/55 com o número do site,
+// Falha (exit 1) se alguma página não cumprir: noindex, og:*, og.png 1200x630, 1 botão no hero (direct ig.me da Owen,
+// ou wa.me/55 com o número do site quando os dados têm canal: whatsapp),
 // datas 30/11 a 31/12, nenhuma pauta de Black Friday e links internos existentes.
 import { readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
@@ -44,8 +45,15 @@ for (const slug of slugs) {
     if (!ok || width !== 1200 || height !== 630) fail(slug, 'og.png não é PNG 1200x630 (' + size + ')');
   }
 
+  const dados = JSON.parse((await readFile(path.join(repo, 'tools', 'painel', 'dados', slug + '.json'), 'utf8')).replace(/^﻿/, ''));
   const waLinks = [...index.matchAll(/href="https:\/\/wa\.me\/(\d+)\?text=([^"]+)"/g)];
-  if (waLinks.length !== 1) fail(slug, 'esperava 1 botão wa.me no hero, achei ' + waLinks.length);
+  const igLinks = [...index.matchAll(/<a class="cta" href="https:\/\/ig\.me\/m\/owenstrategy">/g)];
+  if (dados.canal === 'whatsapp') {
+    if (waLinks.length !== 1) fail(slug, 'esperava 1 botão wa.me no hero, achei ' + waLinks.length);
+  } else {
+    if (igLinks.length !== 1) fail(slug, 'esperava 1 botão ig.me/m/owenstrategy no hero, achei ' + igLinks.length);
+    if (waLinks.length) fail(slug, 'botão de WhatsApp numa página que usa o Instagram');
+  }
   for (const [, number, text] of waLinks) {
     if (number !== WA) fail(slug, 'número ' + number + ' difere do site (' + WA + ')');
     if (!decodeURIComponent(text).trim()) fail(slug, 'texto do WhatsApp vazio');
@@ -71,7 +79,7 @@ for (const slug of slugs) {
     }
   }
   for (const [, url] of index.matchAll(/\bhref="(https?:[^"]+)"/g)) {
-    if (!/^https:\/\/(wa\.me\/|www\.instagram\.com\/|canva\.link\/)/.test(url)) fail(slug, 'link externo inesperado: ' + url);
+    if (!/^https:\/\/(wa\.me\/|ig\.me\/m\/owenstrategy$|www\.instagram\.com\/|canva\.link\/)/.test(url)) fail(slug, 'link externo inesperado: ' + url);
   }
   report.push([slug, size, dates.length, links].join(' | '));
 }

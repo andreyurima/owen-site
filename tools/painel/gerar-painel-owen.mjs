@@ -3,7 +3,7 @@
 // painel-owen.css, painel-owen.js e materiais/ ficam na raiz do repositório e são a fonte única.
 // Uso:  node tools/painel/gerar-painel-owen.mjs [slug ...] [--out <pasta>]
 // Depois: python tools/painel/gerar-og.py   (cria <slug>/og.png)  e  node tools/painel/verificar.mjs
-// Origem: 28.11 (Painel Owen). 30.11: noindex, og:*, botão de WhatsApp no hero.
+// Origem: 28.11 (Painel Owen). 30.11: noindex, og:*, botão no hero (direct do Instagram; WhatsApp com canal: whatsapp).
 import { mkdir, readFile, readdir, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,6 +13,8 @@ const repo = path.resolve(tools, '..', '..');
 const SITE = 'https://andreyurima.github.io/owen-site/';
 // Contato da Owen já publicado no site (index.html da raiz: rodapé, JSON-LD e links wa.me). verificar.mjs confere os dois.
 const WA = '5511927515032';
+// Direct do Instagram da Owen (link oficial ig.me).
+const IG_DM = 'https://ig.me/m/owenstrategy';
 const BLACK_FRIDAY = /black\s*friday|\bBF\b/i;
 
 const args = process.argv.slice(2);
@@ -68,7 +70,10 @@ function renderPage(data, snapshot) {
   const { slug, name, goal, diagnosis, metric, diagnosisDate, snapshotDate, calendar, materials = [] } = data;
   const profileUrl = 'https://www.instagram.com/' + encodeURIComponent(slug) + '/';
   const ctaText = data.cta || 'Oi, Owen! Vim pelo plano de dezembro de ' + name + '.';
-  const cta = '<a class="cta" href="https://wa.me/' + WA + '?text=' + encode(ctaText) + '">Conversar com a Owen no WhatsApp</a>';
+  // 30.11 noite: o WhatsApp da Owen está restrito; o botão leva ao direct do @owenstrategy. 'canal: whatsapp' nos dados mantém o wa.me.
+  const cta = data.canal === 'whatsapp'
+    ? '<a class="cta" href="https://wa.me/' + WA + '?text=' + encode(ctaText) + '">Conversar com a Owen no WhatsApp</a>'
+    : '<a class="cta" href="' + IG_DM + '">Responder à Owen no Instagram</a>';
   const sections = [['redes','Redes'], ['planejamento','Planejamento'], ['analise','Status e análise']];
   if (materials.length) sections.push(['materiais','Materiais']);
   const nav = sections.map(([id, label], index) => '<button type="button" role="tab" id="tab-' + id + '" aria-controls="' + id
