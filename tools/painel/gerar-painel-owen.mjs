@@ -4,6 +4,8 @@
 // Uso:  node tools/painel/gerar-painel-owen.mjs [slug ...] [--out <pasta>]
 // Depois: python tools/painel/gerar-og.py   (cria <slug>/og.png)  e  node tools/painel/verificar.mjs
 // Origem: 28.11 (Painel Owen). 30.11: noindex, og:*, botão no hero (direct do Instagram; WhatsApp com canal: whatsapp).
+// 30.11 noite: layout "v2" (dados com "layout": "v2"): topo curto, 3 coisas para fazer, calendário de dezembro, achados e fecho.
+// Páginas sem "layout" seguem o desenho antigo (Agropesca e Geovana, já enviadas, ficam byte a byte iguais).
 import { mkdir, readFile, readdir, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -106,17 +108,54 @@ function renderPage(data, snapshot) {
     + '</main><script src="../painel-owen.js" defer></script>');
 }
 
+
+const WEEKDAYS = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+const weekday = value => WEEKDAYS[new Date(value + 'T12:00:00Z').getUTCDay()];
+
+// Layout v2: mobile primeiro, sem abas e sem parágrafo longo no topo.
+function renderPageV2(data, snapshot) {
+  const { slug, name, goal, tres, calendar, achados, medir, snapshotDate } = data;
+  const profileUrl = 'https://www.instagram.com/' + encodeURIComponent(slug) + '/';
+  const cta = '<a class="cta" href="' + IG_DM + '">Fale com a Owen no Instagram</a>';
+  const three = tres.map((item, index) => '<li class="step"><span class="num" aria-hidden="true">' + (index + 1) + '</span><div><h3>' + escape(item.titulo)
+    + '</h3><p>' + escape(item.linha) + '</p></div></li>').join('');
+  const days = calendar.map(({date: when, format, title, brief, legenda}) => '<details><summary><span class="when"><time datetime="' + when + '">' + date(when)
+    + '</time> ' + weekday(when) + '</span><span class="what">' + escape(title) + '</span><span class="format">' + escape(format) + '</span></summary><p>' + escape(brief) + '</p>'
+    + (legenda ? '<p class="caption"><strong>Legenda sugerida</strong> ' + escape(legenda) + '</p>' : '') + '</details>').join('');
+  const groups = achados.map(group => '<article class="card find"><h3>' + escape(group.titulo) + '</h3><ul>'
+    + group.itens.map(item => '<li>' + escape(item) + '</li>').join('') + '</ul></article>').join('');
+  const numbers = kpis.map(([label, key]) => '<div class="kpi"><strong>' + value(snapshot, key) + '</strong><span>' + label + '</span></div>').join('');
+  return html(name + ' · Owen', '../', openGraph(data),
+    '<header class="top"><div class="top-inner"><div class="brand"><span>O</span>Owen</div></div></header>'
+    + '<main class="v2"><header class="hero"><div><p class="period">Plano de dezembro</p><h1>' + escape(name) + '</h1><p class="lead">' + escape(goal)
+    + '</p>' + cta + '</div></header>'
+    + '<section class="block" id="tres"><h2>3 coisas para fazer em dezembro</h2><ol class="steps">' + three + '</ol></section>'
+    + '<section class="block" id="calendario"><h2>Calendário de dezembro</h2><p class="muted">Toque numa data para ver o que postar.</p><div class="calendar">' + days + '</div></section>'
+    + '<section class="block" id="achados"><h2>O que a gente viu</h2><div class="finds">' + groups + '</div><div class="card measure"><h3>Como medir</h3><p>' + escape(medir) + '</p></div>'
+    + '<div class="card"><div class="kpis">' + numbers + '</div><small class="source">Leitura pública do Instagram em ' + date(snapshotDate)
+    + '/2026 · <a href="' + profileUrl + '">@' + escape(slug) + '</a> · <a href="phone.html">ver o retrato do perfil</a></small></div></section>'
+    + '<section class="block close" id="fecho"><h2>Ficou alguma dúvida?</h2><p>A gente ajuda com qualquer coisa de marketing e de estratégia de crescimento da sua empresa.</p>'
+    + '<a class="cta" href="' + IG_DM + '">Fale com a Owen no Instagram</a></section></main>');
+}
+
 const pages = [];
 for (const file of files) {
   if (!/^[\w.-]+\.json$/.test(file)) throw new Error('Nome de entrada inválido: ' + file);
   const data = await readJson(path.join(tools, 'dados', file));
+  const v2 = data.layout === 'v2';
   if (data.slug + '.json' !== file || !/^[a-z0-9][a-z0-9_.-]+$/.test(data.slug)
-      || data.calendar?.at(0)?.date !== '2026-11-30' || data.calendar?.at(-1)?.date !== '2026-12-31'
+      || (!v2 && (data.calendar?.at(0)?.date !== '2026-11-30' || data.calendar?.at(-1)?.date !== '2026-12-31'))
+      || (v2 && (!/^2026-12-\d\d$/.test(data.calendar?.at(0)?.date) || data.calendar.at(-1).date > '2026-12-31'))
       || !data.calendar.every((item, index) => /^\d{4}-\d{2}-\d{2}$/.test(item.date)
           && (!index || item.date > data.calendar[index - 1].date) && item.format && item.title && item.brief)) {
     throw new Error('Rota ou calendário inválido em ' + file);
   }
-  const planText = [data.goal, data.diagnosis, data.metric, ...data.calendar.flatMap(item => [item.title, item.brief])].join(' ');
+  if (v2) {
+    if (data.tres?.length !== 3 || !data.tres.every(item => item.titulo && item.linha) || !data.goal || data.goal.split(/\s+/).length > 13
+        || !data.achados?.length || !data.medir) throw new Error('Dados v2 incompletos em ' + file);
+  }
+  const planText = [data.goal, data.diagnosis, data.metric, data.medir, ...(data.tres ?? []).flatMap(item => [item.titulo, item.linha]),
+    ...(data.achados ?? []).flatMap(group => [group.titulo, ...group.itens]), ...data.calendar.flatMap(item => [item.title, item.brief, item.legenda])].join(' ');
   if (BLACK_FRIDAY.test(planText)) throw new Error('Pauta de Black Friday em ' + file);
   const snapshot = await readJson(path.join(tools, 'snapshots', data.slug + '-' + data.snapshotDate + '.json'));
   for (const item of data.materials ?? []) {
@@ -125,7 +164,7 @@ for (const file of files) {
     }
     await stat(path.join(repo, 'materiais', item.file));
   }
-  pages.push({ data, page: renderPage(data, snapshot), phone: renderPhone(data, snapshot) });
+  pages.push({ data, page: (v2 ? renderPageV2 : renderPage)(data, snapshot), phone: renderPhone(data, snapshot) });
 }
 
 for (const { data, page, phone } of pages) {

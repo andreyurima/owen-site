@@ -1,59 +1,28 @@
 {
   "slug": "theletromoveis.catalao",
   "name": "TH Eletromóveis",
-  "goal": "Responder às dúvidas de produto com demonstrações e um canal claro.",
-  "diagnosis": "Os destaques Novidades e Dúvidas foram registrados em 28/11. Confirmar produto, preço e atendimento antes da publicação.",
-  "metric": "Consultas qualificadas com produto identificado.",
-  "diagnosisDate": "28/11",
+  "layout": "v2",
   "snapshotDate": "2026-11-25",
+  "goal": "Vender mais móveis e eletro, com preço claro e um telefone.",
+  "tres": [
+    { "titulo": "Legenda que vende", "linha": "Em cada post, escreva produto, preço, parcela e o WhatsApp." },
+    { "titulo": "Um telefone na frente", "linha": "A bio tem 3 telefones. Ponha um link wa.me do número principal." },
+    { "titulo": "Preço de verdade em 5 produtos", "linha": "Mostre 5 produtos com preço, parcela e estoque." }
+  ],
   "calendar": [
-    {
-      "date": "2026-11-30",
-      "format": "Stories",
-      "title": "Destaques e canal",
-      "brief": "Validar os contatos e separar as dúvidas que a loja mais recebe."
-    },
-    {
-      "date": "2026-12-04",
-      "format": "Reel",
-      "title": "Demonstração curta",
-      "brief": "Filmar medidas e uso real de um produto disponível."
-    },
-    {
-      "date": "2026-12-09",
-      "format": "Carrossel",
-      "title": "Checklist antes de comprar",
-      "brief": "Explicar como conferir medidas, entrega e montagem."
-    },
-    {
-      "date": "2026-12-14",
-      "format": "Reel",
-      "title": "Preparar a casa para as festas",
-      "brief": "Demonstrar uma opção e indicar o que precisa medir antes de comprar."
-    },
-    {
-      "date": "2026-12-18",
-      "format": "Stories",
-      "title": "Pesquisa no mês do 13º",
-      "brief": "Convidar a pedir orçamento informando produto e bairro; confirmar condições."
-    },
-    {
-      "date": "2026-12-22",
-      "format": "Carrossel",
-      "title": "Retirada antes do Natal",
-      "brief": "Publicar disponibilidade e prazo somente após a loja validar."
-    },
-    {
-      "date": "2026-12-27",
-      "format": "Reel",
-      "title": "Morar melhor nas férias",
-      "brief": "Mostrar um recurso de organização de um produto real."
-    },
-    {
-      "date": "2026-12-31",
-      "format": "Stories",
-      "title": "Plantão de réveillon",
-      "brief": "Indicar o contato e os horários de resposta aprovados."
-    }
-  ]
+    { "date": "2026-12-03", "format": "Reel", "title": "5 preços da semana", "brief": "O apresentador ao lado de cada produto, com o preço.", "legenda": "Estes 5 estão com preço especial. Qual você quer? Chame no WhatsApp." },
+    { "date": "2026-12-04", "format": "Carrossel", "title": "Produto com preço", "brief": "Um produto por quadro, com preço e parcela.", "legenda": "[produto] por [preço] ou [parcelas]. Entrega e montagem grátis em Catalão e região." },
+    { "date": "2026-12-08", "format": "Stories", "title": "Estoque de verdade", "brief": "Mostre o que ainda tem na loja." },
+    { "date": "2026-12-12", "format": "Reel", "title": "Entrega saindo", "brief": "Um móvel sendo entregue, com autorização do cliente.", "legenda": "Comprou ontem, a gente leva e monta. [prazo]" },
+    { "date": "2026-12-16", "format": "Post", "title": "Termine o ano de casa nova", "brief": "Um produto real, com preço e contato." },
+    { "date": "2026-12-19", "format": "Reel", "title": "O produto em 10 segundos", "brief": "Mostre o que ele faz, sem fala e com legenda." },
+    { "date": "2026-12-22", "format": "Post", "title": "Última chamada de Natal", "brief": "Os produtos que sobraram, com a data limite da condição." },
+    { "date": "2026-12-30", "format": "Stories", "title": "Horário do fim de ano", "brief": "Avise o horário de atendimento, depois de confirmar com a loja." }
+  ],
+  "achados": [
+    { "titulo": "O que já funciona", "itens": ["Tem apresentador e artes com a cor da loja.", "Entrega e montagem grátis estão logo na bio.", "O vídeo \"Fim de mês com super promoção\" (27/10) fez 647 visualizações, acima da média de 436."] },
+    { "titulo": "O que ajustar", "itens": ["Posts de 12, 16 e 24/11 saem com legenda só de hashtags.", "A bio lista 3 telefones e não achamos link de WhatsApp.", "As artes falam em preços especiais sem dizer o valor.", "Alguns posts aparecem com o selo de conteúdo de IA. Foto real do produto passa mais confiança."] },
+    { "titulo": "A confirmar com você", "itens": ["5 produtos com preço, parcela e estoque.", "Qual dos telefones é o principal.", "Até quando cada condição vale."] }
+  ],
+  "medir": "Conversas e vendas que chegam pelo WhatsApp principal, por produto."
 }
