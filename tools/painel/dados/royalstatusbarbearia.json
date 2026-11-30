@@ -2,9 +2,9 @@
   "slug": "royalstatusbarbearia",
   "name": "Royal Status Barbearia",
   "goal": "Mostrar o resultado dos cortes e explicar como reservar com o Cairo.",
-  "diagnosis": "O perfil público aparecia como Cairo Pires e tinha link de agendamento em 28/11. Confirmar o destino e os horários.",
+  "diagnosis": "Na leitura de 25/11, o perfil público aparecia como Royal Status Barbearia e tinha link de agendamento; o retorno de 28/11 registrou o nome Cairo Pires. Confirmar o destino e os horários.",
   "metric": "Cliques de agendamento e reservas confirmadas.",
-  "diagnosisDate": "28/11",
+  "diagnosisDate": "25/11 e retorno de 28/11",
   "snapshotDate": "2026-11-25",
   "calendar": [
     {
