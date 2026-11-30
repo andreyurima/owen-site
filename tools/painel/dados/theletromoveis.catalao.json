@@ -1,0 +1,59 @@
+{
+  "slug": "theletromoveis.catalao",
+  "name": "TH Eletromóveis",
+  "goal": "Responder às dúvidas de produto com demonstrações e um canal claro.",
+  "diagnosis": "Os destaques Novidades e Dúvidas foram registrados em 28/11. Confirmar produto, preço e atendimento antes da publicação.",
+  "metric": "Consultas qualificadas com produto identificado.",
+  "diagnosisDate": "28/11",
+  "snapshotDate": "2026-11-25",
+  "calendar": [
+    {
+      "date": "2026-11-30",
+      "format": "Stories",
+      "title": "Destaques e canal",
+      "brief": "Validar os contatos e separar as dúvidas que a loja mais recebe."
+    },
+    {
+      "date": "2026-12-04",
+      "format": "Reel",
+      "title": "Demonstração curta",
+      "brief": "Filmar medidas e uso real de um produto disponível."
+    },
+    {
+      "date": "2026-12-09",
+      "format": "Carrossel",
+      "title": "Checklist antes de comprar",
+      "brief": "Explicar como conferir medidas, entrega e montagem."
+    },
+    {
+      "date": "2026-12-14",
+      "format": "Reel",
+      "title": "Preparar a casa para as festas",
+      "brief": "Demonstrar uma opção e indicar o que precisa medir antes de comprar."
+    },
+    {
+      "date": "2026-12-18",
+      "format": "Stories",
+      "title": "Pesquisa no mês do 13º",
+      "brief": "Convidar a pedir orçamento informando produto e bairro; confirmar condições."
+    },
+    {
+      "date": "2026-12-22",
+      "format": "Carrossel",
+      "title": "Retirada antes do Natal",
+      "brief": "Publicar disponibilidade e prazo somente após a loja validar."
+    },
+    {
+      "date": "2026-12-27",
+      "format": "Reel",
+      "title": "Morar melhor nas férias",
+      "brief": "Mostrar um recurso de organização de um produto real."
+    },
+    {
+      "date": "2026-12-31",
+      "format": "Stories",
+      "title": "Plantão de réveillon",
+      "brief": "Indicar o contato e os horários de resposta aprovados."
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "slug": "sigoqueseja",
+  "name": "Que Seja",
+  "goal": "Apresentar a próxima coleção com demonstrações e pedido direto pelo WhatsApp.",
+  "diagnosis": "Na leitura de 25/11, o WhatsApp brasileiro já aparecia na bio. Confirmar coleção e peças da próxima campanha.",
+  "metric": "Conversas de pedido com peça identificada e vendas atribuídas.",
+  "diagnosisDate": "25/11 e retorno de 28/11",
+  "snapshotDate": "2026-11-25",
+  "calendar": [
+    {
+      "date": "2026-11-30",
+      "format": "Stories",
+      "title": "Escolher a próxima coleção",
+      "brief": "Confirmar peças e testar a conversa iniciada pelo WhatsApp da bio."
+    },
+    {
+      "date": "2026-12-04",
+      "format": "Reel",
+      "title": "Peça em uso",
+      "brief": "Filmar contexto real e mostrar um detalhe que a foto não revela."
+    },
+    {
+      "date": "2026-12-09",
+      "format": "Carrossel",
+      "title": "Escolhas para presentear",
+      "brief": "Montar sugestões com disponibilidade e critérios descritos pela equipe."
+    },
+    {
+      "date": "2026-12-14",
+      "format": "Reel",
+      "title": "Combinação para confraternização",
+      "brief": "Demonstrar uma composição e indicar como perguntar pela peça."
+    },
+    {
+      "date": "2026-12-18",
+      "format": "Stories",
+      "title": "Lista de desejos de dezembro",
+      "brief": "Convidar o público a salvar uma peça e confirmar disponibilidade no WhatsApp."
+    },
+    {
+      "date": "2026-12-22",
+      "format": "Carrossel",
+      "title": "Últimos presentes para o Natal",
+      "brief": "Mostrar somente peças e condições confirmadas."
+    },
+    {
+      "date": "2026-12-27",
+      "format": "Reel",
+      "title": "Seleção para a virada e férias",
+      "brief": "Demonstrar duas formas de usar itens já aprovados pela loja."
+    },
+    {
+      "date": "2026-12-31",
+      "format": "Stories",
+      "title": "Como pedir no fim do ano",
+      "brief": "Divulgar atendimento, retirada e prazos após validação da equipe."
+    }
+  ]
+}

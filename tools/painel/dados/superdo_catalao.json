@@ -1,0 +1,59 @@
+{
+  "slug": "superdo_catalao",
+  "name": "SuperDó",
+  "goal": "Mostrar ofertas em vídeo e esclarecer como acessar o grupo de promoções.",
+  "diagnosis": "Na leitura de 25/11, a bio mostrava site e outros links. Confirmar o grupo vigente e a disponibilidade das ofertas.",
+  "metric": "Entradas no grupo e consultas motivadas pelas ofertas.",
+  "diagnosisDate": "25/11 e retorno de 28/11",
+  "snapshotDate": "2026-11-25",
+  "calendar": [
+    {
+      "date": "2026-11-30",
+      "format": "Stories",
+      "title": "Link do grupo",
+      "brief": "Validar qual convite está vigente em aparelho de visitante."
+    },
+    {
+      "date": "2026-12-04",
+      "format": "Reel",
+      "title": "Ofertas no corredor",
+      "brief": "Mostrar itens reais e conferir com a loja preço e validade."
+    },
+    {
+      "date": "2026-12-09",
+      "format": "Carrossel",
+      "title": "Lista para a confraternização",
+      "brief": "Organizar categorias compradas juntas, com preço só após aprovação."
+    },
+    {
+      "date": "2026-12-14",
+      "format": "Reel",
+      "title": "Como achar ofertas válidas",
+      "brief": "Mostrar a sinalização da loja e o link correto no perfil."
+    },
+    {
+      "date": "2026-12-18",
+      "format": "Stories",
+      "title": "Planejamento das compras do mês",
+      "brief": "Usar checklist de categorias no período do 13º."
+    },
+    {
+      "date": "2026-12-22",
+      "format": "Carrossel",
+      "title": "Últimas compras de Natal",
+      "brief": "Montar checklist para a ceia e publicar expediente confirmado."
+    },
+    {
+      "date": "2026-12-27",
+      "format": "Reel",
+      "title": "Compras para o réveillon",
+      "brief": "Mostrar seleção disponível para quem vai receber em casa."
+    },
+    {
+      "date": "2026-12-31",
+      "format": "Stories",
+      "title": "Fechamento da loja",
+      "brief": "Publicar horário de réveillon e retorno confirmado pela equipe."
+    }
+  ]
+}

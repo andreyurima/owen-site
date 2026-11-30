@@ -1,0 +1,59 @@
+{
+  "slug": "visagebeleza",
+  "name": "Visage",
+  "goal": "Usar antes e depois para encaminhar o público ao canal certo de agendamento.",
+  "diagnosis": "Na leitura de 25/11, a bio trazia ligação e WhatsApp e mais 7 links; o retorno de 28/11 registrou WhatsApp e outro link. A equipe precisa confirmar o caminho preferencial.",
+  "metric": "Conversas de agendamento e horários reservados.",
+  "diagnosisDate": "25/11 e retorno de 28/11",
+  "snapshotDate": "2026-11-25",
+  "calendar": [
+    {
+      "date": "2026-11-30",
+      "format": "Stories",
+      "title": "Caminho do agendamento",
+      "brief": "Testar os links públicos e escolher com a equipe o primeiro caminho."
+    },
+    {
+      "date": "2026-12-04",
+      "format": "Reel",
+      "title": "Antes e depois",
+      "brief": "Usar um atendimento real com autorização e mostrar a técnica no final."
+    },
+    {
+      "date": "2026-12-09",
+      "format": "Carrossel",
+      "title": "Preparação para o atendimento",
+      "brief": "Listar o que enviar ao pedir horário e as dúvidas mais comuns."
+    },
+    {
+      "date": "2026-12-14",
+      "format": "Reel",
+      "title": "Arrumação para confraternização",
+      "brief": "Mostrar um resultado real e orientar a consultar agenda."
+    },
+    {
+      "date": "2026-12-18",
+      "format": "Stories",
+      "title": "Agenda de dezembro",
+      "brief": "Convidar a perguntar por disponibilidade, sem prometer vagas."
+    },
+    {
+      "date": "2026-12-22",
+      "format": "Carrossel",
+      "title": "Cuidados para o Natal",
+      "brief": "Publicar dicas da equipe para manter o resultado."
+    },
+    {
+      "date": "2026-12-27",
+      "format": "Reel",
+      "title": "Rotina de férias",
+      "brief": "Mostrar o cuidado básico de manutenção que a equipe recomenda."
+    },
+    {
+      "date": "2026-12-31",
+      "format": "Stories",
+      "title": "Atendimento na virada",
+      "brief": "Publicar expediente e canal homologado quando a equipe fechar os horários."
+    }
+  ]
+}
