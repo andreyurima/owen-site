@@ -1,59 +1,98 @@
 {
   "slug": "superdo_catalao",
   "name": "SuperDó",
-  "goal": "Mostrar ofertas em vídeo e esclarecer como acessar o grupo de promoções.",
-  "diagnosis": "Na leitura de 25/11, a bio mostrava site e outros links. Confirmar o grupo vigente e a disponibilidade das ofertas.",
-  "metric": "Entradas no grupo e consultas motivadas pelas ofertas.",
-  "diagnosisDate": "25/11 e retorno de 28/11",
+  "layout": "v2",
   "snapshotDate": "2026-11-25",
+  "goal": "Levar os 24 mil seguidores às ofertas, com vídeo e preço.",
+  "tres": [
+    {
+      "titulo": "Oferta em vídeo",
+      "linha": "Os reels tiveram de 22 a 53 curtidas e as artes recentes, de 1 a 6."
+    },
+    {
+      "titulo": "Grupo a um toque",
+      "linha": "Ponha o link do grupo em primeiro na bio e como adesivo nos stories."
+    },
+    {
+      "titulo": "Destaques de agora",
+      "linha": "Troque os destaques antigos por Ofertas da semana e Como pedir."
+    }
+  ],
   "calendar": [
     {
-      "date": "2026-11-30",
-      "format": "Stories",
-      "title": "Link do grupo",
-      "brief": "Validar qual convite está vigente em aparelho de visitante."
+      "date": "2026-12-02",
+      "format": "Reel",
+      "title": "Oferta no corredor",
+      "brief": "Anuncie uma oferta em vídeo curto, com o preço na tela."
     },
     {
       "date": "2026-12-04",
       "format": "Reel",
-      "title": "Ofertas no corredor",
-      "brief": "Mostrar itens reais e conferir com a loja preço e validade."
+      "title": "Panettone da padaria",
+      "brief": "Vídeo da padaria, com preço e limite por cliente, depois de confirmar."
     },
     {
-      "date": "2026-12-09",
-      "format": "Carrossel",
-      "title": "Lista para a confraternização",
-      "brief": "Organizar categorias compradas juntas, com preço só após aprovação."
+      "date": "2026-12-07",
+      "format": "Stories",
+      "title": "Link do grupo de ofertas",
+      "brief": "Link do grupo como adesivo nos stories."
+    },
+    {
+      "date": "2026-12-10",
+      "format": "Reel",
+      "title": "Tábua de frios",
+      "brief": "Mostre a tábua de frios, com o preço na tela."
     },
     {
       "date": "2026-12-14",
+      "format": "Post",
+      "title": "Destaques novos",
+      "brief": "Avise os destaques Ofertas da semana e Como pedir."
+    },
+    {
+      "date": "2026-12-17",
       "format": "Reel",
-      "title": "Como achar ofertas válidas",
-      "brief": "Mostrar a sinalização da loja e o link correto no perfil."
+      "title": "Oferta em 10 segundos",
+      "brief": "Alguém da equipe conta a oferta do dia."
     },
     {
-      "date": "2026-12-18",
-      "format": "Stories",
-      "title": "Planejamento das compras do mês",
-      "brief": "Usar checklist de categorias no período do 13º."
-    },
-    {
-      "date": "2026-12-22",
-      "format": "Carrossel",
-      "title": "Últimas compras de Natal",
-      "brief": "Montar checklist para a ceia e publicar expediente confirmado."
-    },
-    {
-      "date": "2026-12-27",
+      "date": "2026-12-21",
       "format": "Reel",
-      "title": "Compras para o réveillon",
-      "brief": "Mostrar seleção disponível para quem vai receber em casa."
+      "title": "Compras pelo site e delivery",
+      "brief": "Mostre como pedir pelo site e pelo delivery."
     },
     {
-      "date": "2026-12-31",
+      "date": "2026-12-23",
       "format": "Stories",
-      "title": "Fechamento da loja",
-      "brief": "Publicar horário de réveillon e retorno confirmado pela equipe."
+      "title": "Horário de Natal",
+      "brief": "Avise o horário das lojas, depois de confirmar."
     }
-  ]
+  ],
+  "achados": [
+    {
+      "titulo": "O que já funciona",
+      "itens": [
+        "Vídeos da loja e da padaria rendem: de 22 a 53 curtidas.",
+        "Já existe grupo de ofertas, site e delivery.",
+        "São 24,5 mil seguidores."
+      ]
+    },
+    {
+      "titulo": "O que ajustar",
+      "itens": [
+        "As artes recentes tiveram de 1 a 6 curtidas.",
+        "O post de 24/11 chama as pessoas para um grupo. A bio mostra o site e mais 4 links.",
+        "Aparecem destaques antigos, como Dia das Mães e Sorteio 11/05."
+      ]
+    },
+    {
+      "titulo": "A confirmar com você",
+      "itens": [
+        "As ofertas de dezembro, com preço e limite por cliente.",
+        "O link do grupo de ofertas.",
+        "O WhatsApp que recebe pedidos."
+      ]
+    }
+  ],
+  "medir": "Entradas no grupo por dia, e curtidas e visualizações de vídeo contra arte."
 }

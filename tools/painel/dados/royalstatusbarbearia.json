@@ -1,59 +1,99 @@
 {
   "slug": "royalstatusbarbearia",
   "name": "Royal Status Barbearia",
-  "goal": "Mostrar o resultado dos cortes e explicar como reservar com o Cairo.",
-  "diagnosis": "Na leitura de 25/11, o perfil público aparecia como Royal Status Barbearia e tinha link de agendamento; o retorno de 28/11 registrou o nome Cairo Pires. Confirmar o destino e os horários.",
-  "metric": "Cliques de agendamento e reservas confirmadas.",
-  "diagnosisDate": "25/11 e retorno de 28/11",
+  "layout": "v2",
   "snapshotDate": "2026-11-25",
+  "goal": "Encher a agenda com legenda em todo reel e contato que abre.",
+  "tres": [
+    {
+      "titulo": "Legenda em todo reel",
+      "linha": "Duas linhas: o serviço, o Jardim Europa e o link de agendamento."
+    },
+    {
+      "titulo": "Fixados de hoje",
+      "linha": "Fixe a tabela de serviços, a agenda da semana e o melhor corte do mês."
+    },
+    {
+      "titulo": "Contato que abre",
+      "linha": "Escreva (64) 98163-1044, ponha o link wa.me e escolha o corte pronto como capa."
+    }
+  ],
   "calendar": [
     {
-      "date": "2026-11-30",
-      "format": "Stories",
-      "title": "Teste da reserva",
-      "brief": "Abrir o link como cliente e conferir se o calendário corresponde à barbearia."
+      "date": "2026-12-02",
+      "format": "Reel",
+      "title": "Corte pronto, com legenda",
+      "brief": "Mostre o corte pronto. Na legenda: serviço, bairro e link de agendamento."
     },
     {
       "date": "2026-12-04",
-      "format": "Reel",
-      "title": "Corte completo em 15 segundos",
-      "brief": "Mostrar transição e acabamento em cliente que autorize o uso."
+      "format": "Post fixado",
+      "title": "Tabela de serviços",
+      "brief": "Cabelo, barba e sobrancelha. Os preços só entram depois que você confirmar."
     },
     {
-      "date": "2026-12-09",
-      "format": "Carrossel",
-      "title": "Qual corte pedir?",
-      "brief": "Apresentar referências já feitas e explicar como levar uma foto."
+      "date": "2026-12-07",
+      "format": "Stories",
+      "title": "Agenda da semana",
+      "brief": "Mostre os horários livres da semana."
+    },
+    {
+      "date": "2026-12-10",
+      "format": "Reel",
+      "title": "Antes e depois em 10 segundos",
+      "brief": "Corte em antes e depois, com a legenda do serviço."
     },
     {
       "date": "2026-12-14",
+      "format": "Post fixado",
+      "title": "Melhor corte do mês",
+      "brief": "Escolha o melhor corte e fixe no topo."
+    },
+    {
+      "date": "2026-12-17",
       "format": "Reel",
-      "title": "Barba para a confraternização",
-      "brief": "Mostrar o cuidado no acabamento com orientação do Cairo."
+      "title": "Corte e barba para as festas",
+      "brief": "Corte pronto, com nome e telefone na tela e a legenda."
     },
     {
-      "date": "2026-12-18",
+      "date": "2026-12-21",
       "format": "Stories",
-      "title": "Agenda do mês do 13º",
-      "brief": "Convidar a consultar um horário pelo link que o Cairo validar."
+      "title": "Últimos horários antes do Natal",
+      "brief": "Mostre os horários livres, depois de confirmar."
     },
     {
-      "date": "2026-12-22",
-      "format": "Carrossel",
-      "title": "Corte antes do Natal",
-      "brief": "Listar orientações para quem vai reservar e validar o expediente."
-    },
-    {
-      "date": "2026-12-27",
-      "format": "Reel",
-      "title": "Manutenção nas férias",
-      "brief": "Demonstrar como manter o acabamento em casa até o próximo corte."
-    },
-    {
-      "date": "2026-12-31",
+      "date": "2026-12-23",
       "format": "Stories",
-      "title": "Horário de réveillon",
-      "brief": "Informar agenda e retorno a partir das confirmações do Cairo."
+      "title": "Horário de fim de ano",
+      "brief": "Avise o horário da barbearia, depois de confirmar."
     }
-  ]
+  ],
+  "achados": [
+    {
+      "titulo": "O que já funciona",
+      "itens": [
+        "Os vídeos mostram o corte pronto, com o nome e o telefone escritos na tela.",
+        "A bio já tem link para agendar (barbearia.cc/royal-status).",
+        "O endereço está na bio.",
+        "Os reels passam de 600 visualizações com frequência."
+      ]
+    },
+    {
+      "titulo": "O que ajustar",
+      "itens": [
+        "Dos 10 reels recentes que lemos, 9 estão sem legenda.",
+        "Os 2 posts fixados no topo são de 2023 e 2024.",
+        "O ZAP da bio está sem o DDD e há vídeo com capa preta na grade."
+      ]
+    },
+    {
+      "titulo": "A confirmar com você",
+      "itens": [
+        "Os preços dos serviços e se haverá condição em dezembro.",
+        "Quais horários entram.",
+        "Quem responde o WhatsApp."
+      ]
+    }
+  ],
+  "medir": "Agendamentos pelo link por semana e toques no link da bio."
 }
