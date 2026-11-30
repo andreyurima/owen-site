@@ -1,59 +1,28 @@
 {
   "slug": "sigoqueseja",
   "name": "Que Seja",
-  "goal": "Apresentar a próxima coleção com demonstrações e pedido direto pelo WhatsApp.",
-  "diagnosis": "Na leitura de 25/11, o WhatsApp brasileiro já aparecia na bio. Confirmar coleção e peças da próxima campanha.",
-  "metric": "Conversas de pedido com peça identificada e vendas atribuídas.",
-  "diagnosisDate": "25/11 e retorno de 28/11",
+  "layout": "v2",
   "snapshotDate": "2026-11-25",
+  "goal": "Vender mais bijoux em dezembro, com preço à vista e post todo dia.",
+  "tres": [
+    { "titulo": "Poste todo dia", "linha": "Entre 05/11 e 22/11 não saiu post novo. Em dezembro, 1 peça por dia." },
+    { "titulo": "Diga o que a pessoa ganha", "linha": "Em cada aviso, conte a condição e como pegar pelo WhatsApp." },
+    { "titulo": "Mostre o preço", "linha": "Uma peça por quadro, com preço e o WhatsApp." }
+  ],
   "calendar": [
-    {
-      "date": "2026-11-30",
-      "format": "Stories",
-      "title": "Escolher a próxima coleção",
-      "brief": "Confirmar peças e testar a conversa iniciada pelo WhatsApp da bio."
-    },
-    {
-      "date": "2026-12-04",
-      "format": "Reel",
-      "title": "Peça em uso",
-      "brief": "Filmar contexto real e mostrar um detalhe que a foto não revela."
-    },
-    {
-      "date": "2026-12-09",
-      "format": "Carrossel",
-      "title": "Escolhas para presentear",
-      "brief": "Montar sugestões com disponibilidade e critérios descritos pela equipe."
-    },
-    {
-      "date": "2026-12-14",
-      "format": "Reel",
-      "title": "Combinação para confraternização",
-      "brief": "Demonstrar uma composição e indicar como perguntar pela peça."
-    },
-    {
-      "date": "2026-12-18",
-      "format": "Stories",
-      "title": "Lista de desejos de dezembro",
-      "brief": "Convidar o público a salvar uma peça e confirmar disponibilidade no WhatsApp."
-    },
-    {
-      "date": "2026-12-22",
-      "format": "Carrossel",
-      "title": "Últimos presentes para o Natal",
-      "brief": "Mostrar somente peças e condições confirmadas."
-    },
-    {
-      "date": "2026-12-27",
-      "format": "Reel",
-      "title": "Seleção para a virada e férias",
-      "brief": "Demonstrar duas formas de usar itens já aprovados pela loja."
-    },
-    {
-      "date": "2026-12-31",
-      "format": "Stories",
-      "title": "Como pedir no fim do ano",
-      "brief": "Divulgar atendimento, retirada e prazos após validação da equipe."
-    }
-  ]
+    { "date": "2026-12-02", "format": "Reel", "title": "Ensaio com as peças em uso", "brief": "Ensaio de moda como os que você já faz, com a peça do dia à mostra." },
+    { "date": "2026-12-04", "format": "Carrossel", "title": "Uma peça, um preço", "brief": "Uma peça por quadro, com preço e o WhatsApp.", "legenda": "[peça] por [preço]. Chame no WhatsApp." },
+    { "date": "2026-12-08", "format": "Reel", "title": "Conversa no sofá", "brief": "Uma nova conversa, no estilo do Sofá com a Fer. Ele teve 177 curtidas." },
+    { "date": "2026-12-11", "format": "Stories", "title": "O que você ganha", "brief": "Conte a condição da semana e como pegar. A condição só entra depois que você confirmar." },
+    { "date": "2026-12-15", "format": "Reel", "title": "Parceria com as peças", "brief": "Chame uma parceira para vestir as peças. As parcerias com a Ysla tiveram de 100 a 168 curtidas." },
+    { "date": "2026-12-18", "format": "Carrossel", "title": "Peças para presentear", "brief": "Uma peça por quadro, com preço e estoque." },
+    { "date": "2026-12-22", "format": "Stories", "title": "Lista de espera no WhatsApp", "brief": "Se fizer sentido para você, convide a entrar na lista pelo WhatsApp." },
+    { "date": "2026-12-24", "format": "Stories", "title": "Horário de Natal", "brief": "Avise o horário de atendimento, depois de confirmar." }
+  ],
+  "achados": [
+    { "titulo": "O que já funciona", "itens": ["Ensaios de moda bonitos, com as peças em uso.", "Parcerias e conversas puxam resposta: Ysla (168 curtidas) e Sofá com a Fer (177).", "O vídeo \"Feriado à vista e modernidade\" (06/10) fez 6.403 visualizações, acima da média de 4.419."] },
+    { "titulo": "O que ajustar", "itens": ["Entre 05/11 e 22/11 não aparece post novo no perfil.", "O post \"Pistas: reserve 27/11\" pedia para reservar a data e não dizia o que a pessoa ganha.", "Nos começos de legenda que lemos não aparece preço nem como comprar."] },
+    { "titulo": "A confirmar com você", "itens": ["A condição de dezembro.", "Quais peças entram, com preço e estoque.", "Se a lista de espera pelo WhatsApp faz sentido."] }
+  ],
+  "medir": "Conversas no WhatsApp antes e depois de cada aviso, e pedidos por peça."
 }

@@ -1,59 +1,28 @@
 {
   "slug": "nb_berloques",
   "name": "NB Berloques",
-  "goal": "Mostrar os detalhes das peças e tornar a coleção em destaque fácil de encontrar.",
-  "diagnosis": "Na leitura de 25/11, a bio já apontava para a loja e outros links. Confirmar a coleção, estoque e destino preferencial.",
-  "metric": "Cliques para a coleção e pedidos atribuídos ao perfil.",
-  "diagnosisDate": "25/11 e retorno de 28/11",
+  "layout": "v2",
   "snapshotDate": "2026-11-25",
+  "goal": "Mais vendas pelo site e WhatsApp, com vídeo e menos fotos repetidas.",
+  "tres": [
+    { "titulo": "Junte as fotos parecidas", "linha": "Em 23/11, 4 posts saíram com a mesma legenda. Use 1 carrossel." },
+    { "titulo": "Faça vídeo com gente", "linha": "O reel de 19/11 teve 119 curtidas. As fotos de 23 e 25/11, de 4 a 15." },
+    { "titulo": "Fixe o que vale agora", "linha": "O post fixado é um sorteio de abril de 2024. Fixe a condição, a entrega grátis e o 10x." }
+  ],
   "calendar": [
-    {
-      "date": "2026-11-30",
-      "format": "Stories",
-      "title": "Coleção da vez",
-      "brief": "Testar a rota da bio e destacar só uma coleção aprovada pela equipe."
-    },
-    {
-      "date": "2026-12-04",
-      "format": "Reel",
-      "title": "Detalhe de um berloque",
-      "brief": "Filmar escala e acabamento de uma peça real."
-    },
-    {
-      "date": "2026-12-09",
-      "format": "Carrossel",
-      "title": "Como escolher para presente",
-      "brief": "Montar sugestões usando peças com disponibilidade confirmada."
-    },
-    {
-      "date": "2026-12-14",
-      "format": "Reel",
-      "title": "Composição de pulseira",
-      "brief": "Demonstrar como combinar peças para diferentes estilos."
-    },
-    {
-      "date": "2026-12-18",
-      "format": "Stories",
-      "title": "Lista de presentes no mês do 13º",
-      "brief": "Organizar sugestões por faixa apenas se valores forem aprovados."
-    },
-    {
-      "date": "2026-12-22",
-      "format": "Carrossel",
-      "title": "Embalagem para o Natal",
-      "brief": "Mostrar embalagem e confirmar prazo de retirada ou entrega."
-    },
-    {
-      "date": "2026-12-27",
-      "format": "Reel",
-      "title": "Combinações para a virada",
-      "brief": "Mostrar opções neutras e uma composição de festa."
-    },
-    {
-      "date": "2026-12-31",
-      "format": "Stories",
-      "title": "Cuidados nas férias",
-      "brief": "Compartilhar orientações de manutenção validadas pela loja."
-    }
-  ]
+    { "date": "2026-12-03", "format": "Reel", "title": "3 peças com preço", "brief": "Vídeo com gente mostrando 3 peças, com o preço na tela." },
+    { "date": "2026-12-04", "format": "Post fixado", "title": "O que vale agora", "brief": "Fixe a condição de dezembro, a entrega grátis e o 10x sem juros. A condição só entra depois que você confirmar." },
+    { "date": "2026-12-07", "format": "Carrossel", "title": "Piercings juntos", "brief": "Reúna as fotos parecidas em um só carrossel." },
+    { "date": "2026-12-10", "format": "Reel", "title": "Prata no pulso", "brief": "Foto ou vídeo no pulso, com o preço escrito." },
+    { "date": "2026-12-14", "format": "Reel", "title": "Caixas do fim de ano", "brief": "Mostre as caixas de presente sendo preparadas." },
+    { "date": "2026-12-17", "format": "Carrossel", "title": "5 peças com estoque", "brief": "Uma peça por quadro, com preço, estoque e o link do site." },
+    { "date": "2026-12-21", "format": "Reel", "title": "Entrega saindo", "brief": "Mostre a entrega grátis saindo da loja." },
+    { "date": "2026-12-23", "format": "Stories", "title": "Horário de fim de ano", "brief": "Avise o horário da loja, depois de confirmar. A bio diz seg-sex 9h-19h e sáb 9h-14h." }
+  ],
+  "achados": [
+    { "titulo": "O que já funciona", "itens": ["Entrega grátis e 10x sem juros são argumentos fortes.", "Foto no pulso com o preço escrito.", "Vídeo com gente rende mais: o aviso do feriado teve 119 curtidas."] },
+    { "titulo": "O que ajustar", "itens": ["Em 23/11, 4 posts saíram com a mesma legenda do piercing. Em 25/11, 2 iguais.", "O post fixado é um sorteio de abril de 2024.", "As fotos de 23 e 25/11 tiveram de 4 a 15 curtidas."] },
+    { "titulo": "A confirmar com você", "itens": ["A condição de dezembro.", "As 5 peças que entram, com estoque.", "O número do WhatsApp de Vendas."] }
+  ],
+  "medir": "Curtidas e mensagens por post, e toques no link da bio."
 }
