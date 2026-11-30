@@ -92,3 +92,41 @@ details p {margin:7px 0 0 15px;color:var(--muted)}
 iframe {height:570px}
 
 .cta {display:inline-block;margin-top:16px;padding:11px 18px;border-radius:9px;background:var(--accent);color:#202641;font-weight:750;text-decoration:none}
+
+/* Layout v2 (30.11 noite): mobile primeiro, topo curto, sem abas. Só vale dentro de main.v2. */
+.v2 {max-width:760px;padding-block:14px 40px}
+.v2 .hero {display:block;padding:22px 20px 24px;border-radius:16px}
+.v2 .hero h1 {font:700 clamp(28px,8vw,40px)/1.1 Georgia,serif;letter-spacing:-.03em;margin:4px 0 8px}
+.v2 .hero .lead {font-size:18px;line-height:1.4}
+.v2 .hero .cta {display:block;text-align:center;margin-top:18px;padding:14px 18px;font-size:17px}
+.v2 .block {padding-top:30px}
+.v2 .block h2 {font-size:22px;line-height:1.2;margin-bottom:12px}
+.v2 .block > .muted {margin:-6px 0 12px;font-size:15px}
+.steps {display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.step {display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:14px}
+.num {display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--nav);color:var(--accent);font-weight:800}
+.step h3 {font-size:17px;line-height:1.25}
+.step p {margin-top:3px;color:var(--muted);font-size:15px}
+.v2 summary {display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:baseline;list-style:none}
+.v2 summary::-webkit-details-marker {display:none}
+.v2 summary .when {font-weight:750;white-space:nowrap;font-variant-numeric:tabular-nums}
+.v2 summary .when time {font-size:inherit;color:inherit;padding:0}
+.v2 summary .what {font-weight:650}
+.v2 summary .format {grid-column:2;font-size:13px;color:var(--muted);padding:0}
+.v2 details {padding:12px 14px}
+.v2 details[open] {border-color:#b9a9e6}
+.v2 details p {margin:8px 0 0}
+.v2 .caption {font-size:14px;border-left:3px solid var(--accent);padding-left:10px}
+.v2 .caption strong {display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.finds {display:grid;gap:10px}
+.find ul {margin:8px 0 0;padding-left:20px}
+.find li {margin-top:5px}
+.measure,.finds + .card {margin-top:10px}
+.measure + .card {margin-top:10px}
+.close {text-align:center;padding:26px 20px;margin-top:30px;background:#292343;color:#fff;border-radius:16px}
+.close p {color:#eeebf7;margin:8px auto 0;max-width:34ch}
+.close .cta {margin-top:18px;padding:14px 22px;font-size:17px}
+@media(min-width:721px) {
+  .v2 .hero .cta {display:inline-block}
+  .finds {grid-template-columns:repeat(2,minmax(0,1fr))}
+}

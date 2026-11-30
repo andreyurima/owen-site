@@ -1,59 +1,29 @@
 {
   "slug": "pizzariafornao",
   "name": "Pizzaria Fornão",
-  "goal": "Transformar o apelo dos vídeos do forno em pedidos por um caminho simples.",
-  "diagnosis": "O retorno de 28/11 registrou o link de pedidos da bio sem 55. Conferir o destino no celular antes de sugerir a troca.",
-  "metric": "Conversas iniciadas no WhatsApp e pedidos atribuídos ao perfil.",
-  "diagnosisDate": "28/11",
+  "layout": "v2",
   "snapshotDate": "2026-11-25",
+  "goal": "Mais pedidos pelo WhatsApp, com link certo e vídeo do forno.",
+  "tres": [
+    { "titulo": "Arrume o link do WhatsApp", "linha": "Troque wa.me/64992599396 por wa.me/5564992599396 e teste em outro celular." },
+    { "titulo": "Mostre o forno em vídeo", "linha": "Pizza saindo do forno a lenha e queijo puxando: 2 vídeos por semana." },
+    { "titulo": "Diga o que vale em cada oferta", "linha": "Em cada promoção, avise o que vale e até que horas." }
+  ],
   "calendar": [
-    {
-      "date": "2026-11-30",
-      "format": "Stories",
-      "title": "Pedido em um toque",
-      "brief": "Testar o link da bio em dois celulares; mostrar como iniciar o pedido pelo caminho conferido."
-    },
-    {
-      "date": "2026-12-04",
-      "format": "Reel",
-      "title": "Do forno para a caixa",
-      "brief": "Filmar uma pizza real saindo do forno e convidar a consultar o cardápio."
-    },
-    {
-      "date": "2026-12-09",
-      "format": "Carrossel",
-      "title": "Como pedir",
-      "brief": "Mostrar sabor, tamanho, bairro e confirmação em passos curtos."
-    },
-    {
-      "date": "2026-12-14",
-      "format": "Reel",
-      "title": "Bastidor das confraternizações",
-      "brief": "Mostrar a equipe preparando um pedido e orientar a consultar antecedência."
-    },
-    {
-      "date": "2026-12-18",
-      "format": "Stories",
-      "title": "Noite de pizza no mês do 13º",
-      "brief": "Abrir enquete de sabores e divulgar combo só após confirmar disponibilidade."
-    },
-    {
-      "date": "2026-12-22",
-      "format": "Carrossel",
-      "title": "Pizza para reunir a família",
-      "brief": "Mostrar opções do cardápio aprovado e indicar o expediente da semana de Natal."
-    },
-    {
-      "date": "2026-12-27",
-      "format": "Reel",
-      "title": "Favorita das férias",
-      "brief": "Perguntar qual pizza o público levaria para uma noite de férias."
-    },
-    {
-      "date": "2026-12-31",
-      "format": "Stories",
-      "title": "Expediente da virada",
-      "brief": "Informar horário e retirada somente após confirmação da equipe."
-    }
-  ]
+    { "date": "2026-12-03", "format": "Reel", "title": "Do forno à caixa", "brief": "Mostre a pizza saindo do forno a lenha.", "legenda": "Sai assim do nosso forno a lenha. Peça: wa.me/5564992599396" },
+    { "date": "2026-12-05", "format": "Reel", "title": "Queijo puxando", "brief": "Corte da pizza em close, na mesa, com o preço no fim." },
+    { "date": "2026-12-09", "format": "Post", "title": "Quarta de sempre", "brief": "Mostre a promoção da quarta. O preço entra só depois que você confirmar.", "legenda": "Quarta é dia: pizza G por [preço]. Peça pelo WhatsApp." },
+    { "date": "2026-12-10", "format": "Reel", "title": "Pedido saindo", "brief": "Do forno à caixa e à moto, em 15 segundos." },
+    { "date": "2026-12-12", "format": "Stories", "title": "Forno cheio", "brief": "Vídeo dos pedidos saindo, no sábado." },
+    { "date": "2026-12-17", "format": "Post fixado", "title": "A regra da oferta", "brief": "Uma arte com o que vale, o horário e o limite de pedidos." },
+    { "date": "2026-12-19", "format": "Reel", "title": "Promoção da noite", "brief": "Alguém da equipe conta a promoção em 10 segundos." },
+    { "date": "2026-12-24", "format": "Stories", "title": "Horário de Natal", "brief": "Avise horário e limite de pedidos, depois de confirmar com a cozinha." },
+    { "date": "2026-12-31", "format": "Stories", "title": "Horário da virada", "brief": "Avise horário e retirada, depois de confirmar com a equipe." }
+  ],
+  "achados": [
+    { "titulo": "O que já funciona", "itens": ["Posta quase todo dia: os 12 posts lidos são de 17 a 25/11.", "As pessoas comentam mais do que curtem.", "Preço, horário, endereço e telefone aparecem nas artes."] },
+    { "titulo": "O que ajustar", "itens": ["O link da bio (wa.me/64992599396) está sem o 55 do Brasil. O WhatsApp pede o código do país.", "Os 12 posts lidos são fotos ou artes, sem vídeo.", "Vídeo costuma render mais: os poucos reels de outubro tiveram de 374 a 600 visualizações."] },
+    { "titulo": "A confirmar com você", "itens": ["Quais ofertas e preços valem em dezembro.", "Quantos pedidos a cozinha aguenta."] }
+  ],
+  "medir": "Pedidos que chegam pelo link do WhatsApp. Anote quantos chamaram e quantos pedidos saíram."
 }
