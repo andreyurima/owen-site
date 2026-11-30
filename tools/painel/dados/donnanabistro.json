@@ -1,0 +1,97 @@
+{
+  "slug": "donnanabistro",
+  "name": "Donnana Bistrô",
+  "layout": "v2",
+  "snapshotDate": "2026-11-30",
+  "goal": "Encher as mesas e a agenda de eventos de dezembro.",
+  "tres": [
+    {
+      "titulo": "Venda o evento de fim de ano",
+      "linha": "O reel de 26/10 mostrou buffet e espaço. Em dezembro, repita para confraternização."
+    },
+    {
+      "titulo": "Repita o que juntou gente",
+      "linha": "A segunda edição da noite de vinho e arte (09/11) teve 113 curtidas. Se houver nova edição, anuncie com data."
+    },
+    {
+      "titulo": "Mostre quem faz o Donnana",
+      "linha": "Um post por semana com o chef ou a equipe, e a reserva a um toque pelo WhatsApp da bio."
+    }
+  ],
+  "calendar": [
+    {
+      "date": "2026-12-02",
+      "format": "Reel",
+      "title": "Traga a confraternização para o Donnana",
+      "brief": "Mostre o salão e o buffet montados como no evento de 26/10.",
+      "legenda": "Confraternização da empresa ou da família? Chame no WhatsApp da bio."
+    },
+    {
+      "date": "2026-12-04",
+      "format": "Carrossel",
+      "title": "Menu Essencial no fim de ano",
+      "brief": "Mostre o menu em quadros, um prato por quadro. Preço só depois que você confirmar."
+    },
+    {
+      "date": "2026-12-08",
+      "format": "Reel",
+      "title": "Noite de experiência, edição de dezembro",
+      "brief": "Se houver nova noite de vinho e arte ou cerâmica, anuncie a data, depois de confirmar."
+    },
+    {
+      "date": "2026-12-11",
+      "format": "Stories",
+      "title": "Reservas de dezembro",
+      "brief": "Mostre quantas mesas ainda existem e o caminho da reserva."
+    },
+    {
+      "date": "2026-12-15",
+      "format": "Post",
+      "title": "A equipe do Donnana",
+      "brief": "Foto do chef ou da equipe e uma frase sobre o jantar de fim de ano."
+    },
+    {
+      "date": "2026-12-19",
+      "format": "Reel",
+      "title": "Jantar de Natal no Donnana",
+      "brief": "Mostre o ambiente decorado e o cardápio de Natal, se houver, depois de confirmar."
+    },
+    {
+      "date": "2026-12-23",
+      "format": "Stories",
+      "title": "Horário de Natal",
+      "brief": "Avise o horário da véspera e de 25/12, depois de confirmar."
+    },
+    {
+      "date": "2026-12-30",
+      "format": "Stories",
+      "title": "Horário da virada",
+      "brief": "Avise o horário e a reserva da virada, depois de confirmar."
+    }
+  ],
+  "achados": [
+    {
+      "titulo": "O que já funciona",
+      "itens": [
+        "Posta pelo menos 1 vez por semana em novembro, quase tudo em reel.",
+        "A segunda edição de vinho e arte (09/11) teve 113 curtidas.",
+        "O link da bio é wa.me/5564981156667, com o 55 do Brasil."
+      ]
+    },
+    {
+      "titulo": "O que ajustar",
+      "itens": [
+        "O reel de 16/11 teve 48 curtidas, menos da metade do de 09/11.",
+        "Nos 3 posts de novembro lidos, o assunto é Menu Essencial e vinho e arte, não dezembro."
+      ]
+    },
+    {
+      "titulo": "A confirmar com você",
+      "itens": [
+        "Se haverá cardápio ou jantar de Natal.",
+        "Datas livres para eventos e confraternizações em dezembro."
+      ]
+    }
+  ],
+  "medir": "Reservas e pedidos de evento que chegam pelo WhatsApp da bio depois de cada post."
+}
