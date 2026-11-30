@@ -1,0 +1,97 @@
+{
+  "slug": "opatraogrill",
+  "name": "Ô Patrão Grill e Petiscaria",
+  "layout": "v2",
+  "snapshotDate": "2026-11-30",
+  "goal": "Trazer as confraternizações de fim de ano, com legenda e reserva.",
+  "tres": [
+    {
+      "titulo": "Escreva legenda em todo post",
+      "linha": "Os 4 posts de novembro estão sem legenda. Diga o prato, o horário e como reservar."
+    },
+    {
+      "titulo": "Ponha o WhatsApp na bio",
+      "linha": "A bio traz os horários, mas não mostra link nem número para reservar mesa."
+    },
+    {
+      "titulo": "Chame a confraternização",
+      "linha": "Churrasco e cerveja gelada servem para grupo: mostre a mesa grande e convide a firma."
+    }
+  ],
+  "calendar": [
+    {
+      "date": "2026-12-02",
+      "format": "Reel",
+      "title": "Mesa de confraternização",
+      "brief": "Filme a mesa grande posta, a carne na brasa e a cerveja gelada. Legenda com horário e como reservar."
+    },
+    {
+      "date": "2026-12-04",
+      "format": "Post",
+      "title": "Horário e reserva",
+      "brief": "Arte com os dias e horários de dezembro, depois de confirmar, e o caminho para reservar."
+    },
+    {
+      "date": "2026-12-07",
+      "format": "Reel",
+      "title": "Churrasco saindo da brasa",
+      "brief": "Corte e brasa em close, 15 segundos."
+    },
+    {
+      "date": "2026-12-10",
+      "format": "Stories",
+      "title": "Reserve a mesa da firma",
+      "brief": "Convide empresas a reservar mesa para confraternização, com data limite de pedido."
+    },
+    {
+      "date": "2026-12-14",
+      "format": "Post",
+      "title": "Quem faz o Patrão",
+      "brief": "Foto do dono ou da equipe com uma frase de boas-vindas."
+    },
+    {
+      "date": "2026-12-18",
+      "format": "Reel",
+      "title": "Sexta de petisco e cerveja",
+      "brief": "Mostre a sexta de movimento com petiscos e a mesa cheia."
+    },
+    {
+      "date": "2026-12-23",
+      "format": "Stories",
+      "title": "Horário de Natal",
+      "brief": "Avise se abre na véspera e no dia 25, depois de confirmar."
+    },
+    {
+      "date": "2026-12-30",
+      "format": "Stories",
+      "title": "Horário da virada",
+      "brief": "Avise se abre no fim do ano, depois de confirmar."
+    }
+  ],
+  "achados": [
+    {
+      "titulo": "O que já funciona",
+      "itens": [
+        "Posta pelo menos 1 vez por semana: 22/11, 15/11, 12/11 e 10/11.",
+        "A bio diz o que vende (churrasco e cerveja gelada) e os horários.",
+        "O reel de 22/10, \"Almoço no Patrão\", foi o único com legenda e teve 23 curtidas, o mais alto dos posts lidos."
+      ]
+    },
+    {
+      "titulo": "O que ajustar",
+      "itens": [
+        "Os 4 posts de novembro não têm legenda e tiveram de 3 a 11 curtidas.",
+        "A bio não mostra link nem número para reservar.",
+        "Não há post sobre confraternização ou fim de ano nos posts lidos."
+      ]
+    },
+    {
+      "titulo": "A confirmar com você",
+      "itens": [
+        "Telefone ou WhatsApp para reserva.",
+        "Se o grill abre na véspera, no dia 25 e na virada."
+      ]
+    }
+  ],
+  "medir": "Reservas e mesas de grupo que chegam depois de cada post."
+}

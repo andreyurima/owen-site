@@ -1,0 +1,98 @@
+{
+  "slug": "realjoias.oficial",
+  "name": "Real Jóias",
+  "layout": "v2",
+  "snapshotDate": "2026-11-30",
+  "goal": "Fazer o sorteio de Natal de 31/12 chegar a quem passa pela joalheria.",
+  "tres": [
+    {
+      "titulo": "Conte o sorteio uma vez por semana",
+      "linha": "A promoção de Natal saiu em 13/11 e não voltou. Repita regra e data do sorteio em Stories e post."
+    },
+    {
+      "titulo": "Dê legenda às artes",
+      "linha": "4 das 5 artes de 13/11 estão sem legenda. Escreva o que vale, até quando e onde comprar."
+    },
+    {
+      "titulo": "Mostre a joia para presentear",
+      "linha": "Um reel curto por semana: a peça, quem ganha e como pedir."
+    }
+  ],
+  "calendar": [
+    {
+      "date": "2026-12-01",
+      "format": "Stories",
+      "title": "Lembrete do sorteio de Natal",
+      "brief": "Mostre a regra da promoção em 3 quadros, depois de você confirmar que ela segue valendo."
+    },
+    {
+      "date": "2026-12-03",
+      "format": "Reel",
+      "title": "Joia para presentear",
+      "brief": "Mostre uma peça na mão da vendedora e diga para quem ela serve de presente.",
+      "legenda": "Para quem você vai presentear neste Natal? Venha conhecer."
+    },
+    {
+      "date": "2026-12-07",
+      "format": "Carrossel",
+      "title": "Presente por pessoa",
+      "brief": "Um quadro por pessoa que vai ganhar a joia. Uma peça por quadro, preço só depois que você confirmar."
+    },
+    {
+      "date": "2026-12-10",
+      "format": "Reel",
+      "title": "38 anos fazendo joia em Catalão",
+      "brief": "Mostre a bancada, a fabricação e o conserto de relógio."
+    },
+    {
+      "date": "2026-12-14",
+      "format": "Stories",
+      "title": "Faltam dias para o sorteio",
+      "brief": "Conte quantos dias faltam e repita como participar."
+    },
+    {
+      "date": "2026-12-17",
+      "format": "Post",
+      "title": "Compre com tempo",
+      "brief": "Arte com o último dia seguro para encomendar e consertar relógio antes do Natal, depois de você confirmar."
+    },
+    {
+      "date": "2026-12-23",
+      "format": "Stories",
+      "title": "Horário de Natal",
+      "brief": "Avise horário de véspera e de 24 e 25, depois de confirmar com a equipe."
+    },
+    {
+      "date": "2026-12-31",
+      "format": "Stories",
+      "title": "Dia do sorteio",
+      "brief": "Mostre a data e o resultado do sorteio, depois de conferir a regra."
+    }
+  ],
+  "achados": [
+    {
+      "titulo": "O que já funciona",
+      "itens": [
+        "Tem uma campanha de Natal pronta: sorteio em 31/12 para compras acima de um valor.",
+        "A casa vende há mais de 38 anos e mostra fabricação sob medida (pingente em ouro 18k).",
+        "Os posts de agosto, sobre presentear, tiveram 10 curtidas cada."
+      ]
+    },
+    {
+      "titulo": "O que ajustar",
+      "itens": [
+        "Os 5 posts de 13/11 saíram no mesmo dia; 4 não têm legenda e têm de 0 a 1 curtida.",
+        "Depois de 13/11 não aparece post novo até 30/11.",
+        "A bio não mostra link para pedido."
+      ]
+    },
+    {
+      "titulo": "A confirmar com você",
+      "itens": [
+        "Se a promoção de Natal continua valendo e como ela termina.",
+        "Horário de atendimento em dezembro e na véspera."
+      ]
+    }
+  ],
+  "medir": "Conversas e visitas à loja depois de cada aviso do sorteio, e clientes que citam a promoção."
+}
