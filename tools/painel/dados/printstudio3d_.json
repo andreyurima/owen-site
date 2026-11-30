@@ -1,0 +1,98 @@
+{
+  "slug": "printstudio3d_",
+  "name": "Print Studio 3D",
+  "layout": "v2",
+  "snapshotDate": "2026-11-30",
+  "goal": "Vender chaveiros e peças em 3D como presente de Natal.",
+  "tres": [
+    {
+      "titulo": "Mostre o chaveiro como presente",
+      "linha": "O reel de 15/11 teve 21 curtidas, mais que o dobro dos reels de agosto. Em dezembro, mostre um presente por semana."
+    },
+    {
+      "titulo": "Diga até quando dá para encomendar",
+      "linha": "Peça personalizada leva tempo. Poste o último dia de pedido para o Natal."
+    },
+    {
+      "titulo": "Chame lojas e lembrancinhas",
+      "linha": "A bio diz que vendem no atacado. Mostre isso em um post só para lojistas e festas."
+    }
+  ],
+  "calendar": [
+    {
+      "date": "2026-12-02",
+      "format": "Reel",
+      "title": "Chaveiro personalizado para presente",
+      "brief": "Mostre o chaveiro sendo feito e entregue na caixa de presente.",
+      "legenda": "Quer um chaveiro com o nome da pessoa? Peça pelo direct."
+    },
+    {
+      "date": "2026-12-04",
+      "format": "Carrossel",
+      "title": "Presentes em 3D",
+      "brief": "Um item por quadro, como clicker, chaveiro e peça articulada. Preço só depois que você confirmar."
+    },
+    {
+      "date": "2026-12-08",
+      "format": "Reel",
+      "title": "Como a peça nasce",
+      "brief": "Mostre a impressora trabalhando em 15 segundos."
+    },
+    {
+      "date": "2026-12-11",
+      "format": "Stories",
+      "title": "Último dia para encomendar",
+      "brief": "Avise o prazo de pedido para o Natal, depois de confirmar."
+    },
+    {
+      "date": "2026-12-15",
+      "format": "Post",
+      "title": "Atacado para lojas e festas",
+      "brief": "Arte com como pedir em quantidade, depois de você confirmar as regras."
+    },
+    {
+      "date": "2026-12-18",
+      "format": "Reel",
+      "title": "Personalize ao vivo",
+      "brief": "Monte um chaveiro com o nome de um cliente, com autorização."
+    },
+    {
+      "date": "2026-12-22",
+      "format": "Stories",
+      "title": "Últimas peças para o Natal",
+      "brief": "Mostre o que ainda dá para entregar antes do Natal, depois de confirmar."
+    },
+    {
+      "date": "2026-12-30",
+      "format": "Stories",
+      "title": "Horário de atendimento no fim do ano",
+      "brief": "Avise o horário até a virada, depois de confirmar."
+    }
+  ],
+  "achados": [
+    {
+      "titulo": "O que já funciona",
+      "itens": [
+        "O reel de 15/11 sobre chaveiros e clickers teve 21 curtidas, o melhor de 2026 entre os reels com produto.",
+        "A bio diz o que a loja faz e que vende no atacado.",
+        "O post de gratidão de 21/07 teve 40 curtidas."
+      ]
+    },
+    {
+      "titulo": "O que ajustar",
+      "itens": [
+        "Só 1 post em novembro (15/11) entre os lidos; antes dele o anterior é de 01/09.",
+        "Os reels de 03/08 tiveram 10 e 6 curtidas.",
+        "A bio não mostra o preço nem o prazo de entrega."
+      ]
+    },
+    {
+      "titulo": "A confirmar com você",
+      "itens": [
+        "Prazo de produção para o Natal.",
+        "Se o pedido é pelo direct ou pelo link da bio."
+      ]
+    }
+  ],
+  "medir": "Pedidos que chegam pelo direct e pelo link da bio depois de cada post."
+}

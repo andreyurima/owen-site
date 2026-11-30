@@ -1,0 +1,97 @@
+{
+  "slug": "gabriel_cotz",
+  "name": "Criativa Decorações",
+  "layout": "v2",
+  "snapshotDate": "2026-11-30",
+  "goal": "Encher a agenda de festas de dezembro e janeiro.",
+  "tres": [
+    {
+      "titulo": "Diga qual é a promoção",
+      "linha": "O post de 16/11 diz 'Promoção imperdível' e não conta o que vale. Escreva o que é, até quando e como pedir orçamento."
+    },
+    {
+      "titulo": "Mostre a agenda de dezembro",
+      "linha": "Poste as datas livres de dezembro e janeiro. Quem decide a festa precisa saber se tem data."
+    },
+    {
+      "titulo": "Mostre o antes e o depois",
+      "linha": "Um reel curto da montagem da decoração e do arco de balões, do vazio ao pronto."
+    }
+  ],
+  "calendar": [
+    {
+      "date": "2026-12-02",
+      "format": "Carrossel",
+      "title": "Decoração de Natal para festa",
+      "brief": "Mostre a decoração de uma festa real, uma por quadro, com como pedir orçamento."
+    },
+    {
+      "date": "2026-12-04",
+      "format": "Reel",
+      "title": "Montagem da decoração",
+      "brief": "Filme a montagem em 15 segundos, do vazio ao pronto."
+    },
+    {
+      "date": "2026-12-08",
+      "format": "Post",
+      "title": "O que vem no pegue e monte",
+      "brief": "Arte com o que está incluído e como reservar, depois de você confirmar."
+    },
+    {
+      "date": "2026-12-11",
+      "format": "Stories",
+      "title": "Agenda de dezembro",
+      "brief": "Mostre as datas livres de dezembro e como reservar."
+    },
+    {
+      "date": "2026-12-15",
+      "format": "Reel",
+      "title": "Arco de balões de Natal",
+      "brief": "Mostre o arco de balões montado e a cor de cada um."
+    },
+    {
+      "date": "2026-12-18",
+      "format": "Post",
+      "title": "Quem monta a sua festa",
+      "brief": "Foto do Gabriel ou da equipe e uma frase de boas-vindas."
+    },
+    {
+      "date": "2026-12-22",
+      "format": "Stories",
+      "title": "Réveillon: datas livres",
+      "brief": "Avise as datas livres da virada, depois de confirmar."
+    },
+    {
+      "date": "2026-12-26",
+      "format": "Stories",
+      "title": "Agenda de janeiro",
+      "brief": "Convide a reservar as festas de janeiro, com as datas livres."
+    }
+  ],
+  "achados": [
+    {
+      "titulo": "O que já funciona",
+      "itens": [
+        "Tem 40,5 mil seguidores.",
+        "Posta festas reais: Hot Wheels e Galinha Pintadinha em 10/11.",
+        "A bio diz o que vende: decoração, buffet, arcos de balões, locação, pegue e monte e doces."
+      ]
+    },
+    {
+      "titulo": "O que ajustar",
+      "itens": [
+        "Os 3 posts de novembro tiveram de 0 a 4 curtidas, para 40,5 mil seguidores.",
+        "O post de 16/11 diz 'Promoção imperdível' e não conta o que vale.",
+        "O link da bio é de um sorteio (rifa.digital) e não de orçamento."
+      ]
+    },
+    {
+      "titulo": "A confirmar com você",
+      "itens": [
+        "Quais temas de Natal e réveillon existem.",
+        "Datas livres em dezembro e janeiro."
+      ]
+    }
+  ],
+  "medir": "Pedidos de orçamento depois de cada post e datas fechadas em dezembro e janeiro."
+}
