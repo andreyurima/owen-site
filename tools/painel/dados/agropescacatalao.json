@@ -1,0 +1,76 @@
+{
+  "slug": "agropescacatalao",
+  "name": "Agropesca Casa de Amigos",
+  "goal": "Ensinar a pedir no Disk Ração e usar o balcão como cenário dos vídeos.",
+  "diagnosis": "Na leitura de 25/11, o link da bio aparecia sem 55. O site indicava o Disk Ração; confirme o link atual no celular e o alcance da entrega antes de divulgar.",
+  "metric": "Conversas identificadas como Disk Ração e pedidos confirmados.",
+  "cta": "Oi, Owen! Vim pelo plano da Agropesca.",
+  "diagnosisDate": "25/11 e retorno de 28/11",
+  "snapshotDate": "2026-11-25",
+  "calendar": [
+    {
+      "date": "2026-11-30",
+      "format": "Stories",
+      "title": "Obrigado pelos 7 anos",
+      "brief": "Reaproveitar um registro da equipe com autorização; convidar a contar a primeira memória da loja."
+    },
+    {
+      "date": "2026-12-04",
+      "format": "Reel",
+      "title": "Disk Ração no balcão",
+      "brief": "Demonstrar como informar ração, quantidade e bairro pelo canal correto."
+    },
+    {
+      "date": "2026-12-09",
+      "format": "Carrossel",
+      "title": "Checklist de pescaria",
+      "brief": "Mostrar linha, anzol e isca; pedir para salvar antes da viagem."
+    },
+    {
+      "date": "2026-12-14",
+      "format": "Reel",
+      "title": "Caixa de pesca pronta para as férias",
+      "brief": "A equipe mostra o que levar conforme o tipo de pescaria."
+    },
+    {
+      "date": "2026-12-18",
+      "format": "Stories",
+      "title": "Lista de reposição no mês do 13º",
+      "brief": "Compartilhar uma enquete sobre o que precisa de reposição; publicar preços só se confirmados."
+    },
+    {
+      "date": "2026-12-22",
+      "format": "Carrossel",
+      "title": "Cuidados com os animais no Natal",
+      "brief": "Lembrar água, alimentação e organização de estoque; validar as orientações com a equipe."
+    },
+    {
+      "date": "2026-12-27",
+      "format": "Reel",
+      "title": "Ração no feriado",
+      "brief": "Demonstrar como consultar entrega e retirada; confirmar área atendida."
+    },
+    {
+      "date": "2026-12-31",
+      "format": "Stories",
+      "title": "Horário de réveillon",
+      "brief": "Publicar somente expediente validado e o canal para quem precisa de ração."
+    }
+  ],
+  "materials": [
+    {
+      "name": "7 anos da Agropesca",
+      "file": "agropesca-7-anos.png",
+      "alt": "Arte dos 7 anos da Agropesca com ilustração de uma vara de pesca",
+      "canva": "https://canva.link/rzbkd3h4tu0cig6",
+      "caption": "São 7 anos de Agropesca Casa de Amigos! Obrigado a todo mundo de Catalão e região que faz parte da nossa história. Que venham muitos anos de boas conversas, boas pescarias e encontros aqui na loja! 🎣💚"
+    },
+    {
+      "name": "Vai pescar?",
+      "file": "agropesca-vai-pescar.png",
+      "alt": "Arte verde com um lembrete de conferir linha, anzol e isca",
+      "canva": "https://canva.link/4chscbhjuhor86u",
+      "caption": "Vai pescar? Antes de sair, confira linha, anzol e isca. Se pintar dúvida sobre o que levar, passe na Agropesca Casa de Amigos e conte pra nossa equipe onde você vai pescar. A gente ajuda na escolha! 🎣"
+    }
+  ]
+}

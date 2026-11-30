@@ -1,0 +1,59 @@
+{
+  "slug": "nb_berloques",
+  "name": "NB Berloques",
+  "goal": "Mostrar os detalhes das peças e tornar a coleção em destaque fácil de encontrar.",
+  "diagnosis": "A bio já apontava para a loja e outros links em 28/11. Confirmar a coleção, estoque e destino preferencial.",
+  "metric": "Cliques para a coleção e pedidos atribuídos ao perfil.",
+  "diagnosisDate": "28/11",
+  "snapshotDate": "2026-11-25",
+  "calendar": [
+    {
+      "date": "2026-11-30",
+      "format": "Stories",
+      "title": "Coleção da vez",
+      "brief": "Testar a rota da bio e destacar só uma coleção aprovada pela equipe."
+    },
+    {
+      "date": "2026-12-04",
+      "format": "Reel",
+      "title": "Detalhe de um berloque",
+      "brief": "Filmar escala e acabamento de uma peça real."
+    },
+    {
+      "date": "2026-12-09",
+      "format": "Carrossel",
+      "title": "Como escolher para presente",
+      "brief": "Montar sugestões usando peças com disponibilidade confirmada."
+    },
+    {
+      "date": "2026-12-14",
+      "format": "Reel",
+      "title": "Composição de pulseira",
+      "brief": "Demonstrar como combinar peças para diferentes estilos."
+    },
+    {
+      "date": "2026-12-18",
+      "format": "Stories",
+      "title": "Lista de presentes no mês do 13º",
+      "brief": "Organizar sugestões por faixa apenas se valores forem aprovados."
+    },
+    {
+      "date": "2026-12-22",
+      "format": "Carrossel",
+      "title": "Embalagem para o Natal",
+      "brief": "Mostrar embalagem e confirmar prazo de retirada ou entrega."
+    },
+    {
+      "date": "2026-12-27",
+      "format": "Reel",
+      "title": "Combinações para a virada",
+      "brief": "Mostrar opções neutras e uma composição de festa."
+    },
+    {
+      "date": "2026-12-31",
+      "format": "Stories",
+      "title": "Cuidados nas férias",
+      "brief": "Compartilhar orientações de manutenção validadas pela loja."
+    }
+  ]
+}

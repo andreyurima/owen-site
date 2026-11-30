@@ -1,0 +1,59 @@
+{
+  "slug": "geovanasarahconfeitaria",
+  "name": "Geovana Sarah Confeitaria",
+  "goal": "Levar das referências de Natal às encomendas com informações claras.",
+  "diagnosis": "O retorno de 28/11 registrou destaques de jantar e sobremesas de Natal. Confirmar cardápio, capacidade e datas antes de citar oferta.",
+  "metric": "Conversas de encomenda e encomendas confirmadas.",
+  "diagnosisDate": "28/11",
+  "snapshotDate": "2026-11-25",
+  "calendar": [
+    {
+      "date": "2026-11-30",
+      "format": "Stories",
+      "title": "Destaques de Natal",
+      "brief": "Conferir cardápio e montar um destaque único com o caminho de encomenda."
+    },
+    {
+      "date": "2026-12-04",
+      "format": "Reel",
+      "title": "Uma sobremesa sendo finalizada",
+      "brief": "Filmar o acabamento de um item real, sem anunciar disponibilidade."
+    },
+    {
+      "date": "2026-12-09",
+      "format": "Carrossel",
+      "title": "Guia de encomenda",
+      "brief": "Mostrar como consultar tamanhos, retirada e antecedência."
+    },
+    {
+      "date": "2026-12-14",
+      "format": "Reel",
+      "title": "Montagem para confraternização",
+      "brief": "Mostrar embalagem, finalização e cuidados no transporte."
+    },
+    {
+      "date": "2026-12-18",
+      "format": "Stories",
+      "title": "Pedir com antecedência neste mês",
+      "brief": "Perguntar o que vai à mesa de Natal e confirmar vagas antes de anunciar."
+    },
+    {
+      "date": "2026-12-22",
+      "format": "Carrossel",
+      "title": "Entrega e retirada de Natal",
+      "brief": "Compilar horários, local e retirada já confirmados."
+    },
+    {
+      "date": "2026-12-27",
+      "format": "Reel",
+      "title": "Uma sobremesa para a virada",
+      "brief": "Mostrar uma referência do catálogo que possa ser confirmada."
+    },
+    {
+      "date": "2026-12-31",
+      "format": "Stories",
+      "title": "Virada e férias",
+      "brief": "Informar expediente e data de retomada após confirmação."
+    }
+  ]
+}

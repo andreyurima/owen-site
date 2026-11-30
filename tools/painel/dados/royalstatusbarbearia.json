@@ -1,0 +1,59 @@
+{
+  "slug": "royalstatusbarbearia",
+  "name": "Royal Status Barbearia",
+  "goal": "Mostrar o resultado dos cortes e explicar como reservar com o Cairo.",
+  "diagnosis": "O perfil público aparecia como Cairo Pires e tinha link de agendamento em 28/11. Confirmar o destino e os horários.",
+  "metric": "Cliques de agendamento e reservas confirmadas.",
+  "diagnosisDate": "28/11",
+  "snapshotDate": "2026-11-25",
+  "calendar": [
+    {
+      "date": "2026-11-30",
+      "format": "Stories",
+      "title": "Teste da reserva",
+      "brief": "Abrir o link como cliente e conferir se o calendário corresponde à barbearia."
+    },
+    {
+      "date": "2026-12-04",
+      "format": "Reel",
+      "title": "Corte completo em 15 segundos",
+      "brief": "Mostrar transição e acabamento em cliente que autorize o uso."
+    },
+    {
+      "date": "2026-12-09",
+      "format": "Carrossel",
+      "title": "Qual corte pedir?",
+      "brief": "Apresentar referências já feitas e explicar como levar uma foto."
+    },
+    {
+      "date": "2026-12-14",
+      "format": "Reel",
+      "title": "Barba para a confraternização",
+      "brief": "Mostrar o cuidado no acabamento com orientação do Cairo."
+    },
+    {
+      "date": "2026-12-18",
+      "format": "Stories",
+      "title": "Agenda do mês do 13º",
+      "brief": "Convidar a consultar um horário pelo link que o Cairo validar."
+    },
+    {
+      "date": "2026-12-22",
+      "format": "Carrossel",
+      "title": "Corte antes do Natal",
+      "brief": "Listar orientações para quem vai reservar e validar o expediente."
+    },
+    {
+      "date": "2026-12-27",
+      "format": "Reel",
+      "title": "Manutenção nas férias",
+      "brief": "Demonstrar como manter o acabamento em casa até o próximo corte."
+    },
+    {
+      "date": "2026-12-31",
+      "format": "Stories",
+      "title": "Horário de réveillon",
+      "brief": "Informar agenda e retorno a partir das confirmações do Cairo."
+    }
+  ]
+}
