@@ -1,59 +1,98 @@
 {
   "slug": "visagebeleza",
   "name": "Visage",
-  "goal": "Usar antes e depois para encaminhar o público ao canal certo de agendamento.",
-  "diagnosis": "Na leitura de 25/11, a bio trazia ligação e WhatsApp e mais 7 links; o retorno de 28/11 registrou WhatsApp e outro link. A equipe precisa confirmar o caminho preferencial.",
-  "metric": "Conversas de agendamento e horários reservados.",
-  "diagnosisDate": "25/11 e retorno de 28/11",
+  "layout": "v2",
   "snapshotDate": "2026-11-25",
+  "goal": "Agenda de dezembro cheia, com um link só e transformações toda semana.",
+  "tres": [
+    {
+      "titulo": "Um caminho para agendar",
+      "linha": "Ponha o link de agendamento em primeiro na bio e escreva o horário de atendimento."
+    },
+    {
+      "titulo": "Abra a agenda de festas",
+      "linha": "Abra a agenda de dezembro com uma condição para quem reservar."
+    },
+    {
+      "titulo": "Antes e depois toda semana",
+      "linha": "Um por semana, terminando com uma pergunta."
+    }
+  ],
   "calendar": [
     {
-      "date": "2026-11-30",
-      "format": "Stories",
-      "title": "Caminho do agendamento",
-      "brief": "Testar os links públicos e escolher com a equipe o primeiro caminho."
+      "date": "2026-12-02",
+      "format": "Reel",
+      "title": "Antes e depois da semana",
+      "brief": "Uma transformação real, com autorização da cliente. Termine com uma pergunta."
     },
     {
       "date": "2026-12-04",
-      "format": "Reel",
-      "title": "Antes e depois",
-      "brief": "Usar um atendimento real com autorização e mostrar a técnica no final."
+      "format": "Stories",
+      "title": "Um link para agendar",
+      "brief": "Mostre o link de agendamento e o horário de atendimento."
+    },
+    {
+      "date": "2026-12-07",
+      "format": "Post",
+      "title": "Agenda de festas aberta",
+      "brief": "Abra a agenda de dezembro. A condição de reserva só entra depois que você confirmar."
     },
     {
       "date": "2026-12-09",
-      "format": "Carrossel",
-      "title": "Preparação para o atendimento",
-      "brief": "Listar o que enviar ao pedir horário e as dúvidas mais comuns."
+      "format": "Reel",
+      "title": "Mechas e mega hair",
+      "brief": "Antes e depois de um serviço, com autorização da cliente. Termine com uma pergunta."
     },
     {
       "date": "2026-12-14",
       "format": "Reel",
-      "title": "Arrumação para confraternização",
-      "brief": "Mostrar um resultado real e orientar a consultar agenda."
+      "title": "Produção para as festas",
+      "brief": "Mostre uma produção de festa pronta, com a cliente."
     },
     {
-      "date": "2026-12-18",
-      "format": "Stories",
-      "title": "Agenda de dezembro",
-      "brief": "Convidar a perguntar por disponibilidade, sem prometer vagas."
-    },
-    {
-      "date": "2026-12-22",
-      "format": "Carrossel",
-      "title": "Cuidados para o Natal",
-      "brief": "Publicar dicas da equipe para manter o resultado."
-    },
-    {
-      "date": "2026-12-27",
+      "date": "2026-12-16",
       "format": "Reel",
-      "title": "Rotina de férias",
-      "brief": "Mostrar o cuidado básico de manutenção que a equipe recomenda."
+      "title": "Antes e depois da semana",
+      "brief": "Mais uma transformação, no estilo da mistura de tons."
     },
     {
-      "date": "2026-12-31",
+      "date": "2026-12-21",
       "format": "Stories",
-      "title": "Atendimento na virada",
-      "brief": "Publicar expediente e canal homologado quando a equipe fechar os horários."
+      "title": "Últimos horários de dezembro",
+      "brief": "Mostre os horários livres, depois de contar quantos restam."
+    },
+    {
+      "date": "2026-12-23",
+      "format": "Stories",
+      "title": "Horário de fim de ano",
+      "brief": "Avise o horário de atendimento, depois de confirmar."
     }
-  ]
+  ],
+  "achados": [
+    {
+      "titulo": "O que já funciona",
+      "itens": [
+        "Fotos e vídeos bem produzidos, com o rosto das clientes.",
+        "Histórias reais puxam conversa: os posts recentes com números visíveis tiveram de 27 a 62 comentários.",
+        "O post fixado de mistura de tons soma 764 curtidas e 267 comentários.",
+        "Ritmo constante em novembro."
+      ]
+    },
+    {
+      "titulo": "O que ajustar",
+      "itens": [
+        "A bio mostra um telefone, um link de mensagem e mais 7 links.",
+        "Nos começos de legenda que lemos, não aparece agenda de dezembro."
+      ]
+    },
+    {
+      "titulo": "A confirmar com você",
+      "itens": [
+        "Se haverá condição de reserva e para quais serviços.",
+        "Quantos horários de dezembro estão livres.",
+        "Autorização das clientes que aparecem."
+      ]
+    }
+  ],
+  "medir": "Conversas de agendamento que vieram do Instagram e reservas de dezembro fechadas."
 }
