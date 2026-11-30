@@ -1,0 +1,98 @@
+{
+  "slug": "vai_voando_catalao",
+  "name": "Vai Voando Mais Destinos",
+  "layout": "v2",
+  "snapshotDate": "2026-11-30",
+  "goal": "Fechar viagens de fim de ano e férias, com o Rafael à frente.",
+  "tres": [
+    {
+      "titulo": "Ponha o Rafael nos vídeos",
+      "linha": "O post 'Quem sou eu' (12/07) teve 150 curtidas. As artes de oferta de novembro tiveram de 3 a 7."
+    },
+    {
+      "titulo": "Venda a viagem de férias",
+      "linha": "Janeiro está perto. Mostre um destino por semana e como reservar."
+    },
+    {
+      "titulo": "Explique o boleto pré-pago",
+      "linha": "A bio diz 'até 12x no boleto pré-pago' e 'sem consulta SPC/Serasa'. Conte em um carrossel como isso funciona."
+    }
+  ],
+  "calendar": [
+    {
+      "date": "2026-12-02",
+      "format": "Reel",
+      "title": "Rafael apresenta os destinos de janeiro",
+      "brief": "Rafael fala 30 segundos para a câmera sobre 3 destinos de férias.",
+      "legenda": "Para onde você viaja em janeiro? Fale comigo."
+    },
+    {
+      "date": "2026-12-04",
+      "format": "Carrossel",
+      "title": "Destinos de férias",
+      "brief": "Um destino por quadro, com a foto e o que está incluído. Preço só depois que você confirmar."
+    },
+    {
+      "date": "2026-12-08",
+      "format": "Stories",
+      "title": "Como funciona o boleto pré-pago",
+      "brief": "Explique em 3 quadros, depois de você confirmar as regras."
+    },
+    {
+      "date": "2026-12-11",
+      "format": "Post",
+      "title": "Cliente que viajou",
+      "brief": "Foto de um cliente na viagem, com autorização, e o destino."
+    },
+    {
+      "date": "2026-12-15",
+      "format": "Reel",
+      "title": "Dê uma viagem de presente",
+      "brief": "Mostre um destino e como reservar para presentear alguém."
+    },
+    {
+      "date": "2026-12-18",
+      "format": "Carrossel",
+      "title": "Viagem de fim de ano",
+      "brief": "Mostre um destino para o fim de ano e como reservar. Preço só depois que você confirmar."
+    },
+    {
+      "date": "2026-12-22",
+      "format": "Stories",
+      "title": "Atendimento na semana do Natal",
+      "brief": "Avise o horário de atendimento até o Natal, depois de confirmar."
+    },
+    {
+      "date": "2026-12-30",
+      "format": "Stories",
+      "title": "Últimas vagas de janeiro",
+      "brief": "Mostre o que ainda dá para reservar, depois de confirmar."
+    }
+  ],
+  "achados": [
+    {
+      "titulo": "O que já funciona",
+      "itens": [
+        "O post do Rafael, \"Quem sou eu\" (12/07), teve 150 curtidas.",
+        "A bio diz \"Realize o seu sonho de viajar\", até 12x no boleto pré-pago e sem consulta SPC/Serasa.",
+        "Posta com frequência em novembro: 10, 11, 20, 23, 25 e 27."
+      ]
+    },
+    {
+      "titulo": "O que ajustar",
+      "itens": [
+        "As artes de oferta de 23 e 27/11 tiveram 3 e 7 curtidas.",
+        "O reel de 11/11 sobre suporte ao cliente teve 20 curtidas, mais do que as artes de oferta.",
+        "Não há post sobre férias de janeiro ou viagem de fim de ano entre os 10 posts lidos."
+      ]
+    },
+    {
+      "titulo": "A confirmar com você",
+      "itens": [
+        "Quais destinos e pacotes estão em venda para janeiro.",
+        "Horário de atendimento no Natal e no fim do ano."
+      ]
+    }
+  ],
+  "medir": "Conversas e pedidos de orçamento de viagem depois de cada post."
+}

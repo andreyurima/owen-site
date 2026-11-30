@@ -1,0 +1,98 @@
+{
+  "slug": "arts.dotear",
+  "name": "Art's do Tear",
+  "layout": "v2",
+  "snapshotDate": "2026-11-30",
+  "goal": "Vender tapete, beira cama e toalha de mesa como presente de Natal.",
+  "tres": [
+    {
+      "titulo": "Mostre a mesa de Natal",
+      "linha": "A toalha de mesa de 30/11 é a peça certa para o fim de ano. Mostre ela posta, com prato e copo."
+    },
+    {
+      "titulo": "Dê um nome e uma medida a cada peça",
+      "linha": "Legendas como 'linha luxo' e 'disponível em mais cores' não dizem o que é. Escreva peça, medida e cor."
+    },
+    {
+      "titulo": "Chame para o presente da casa",
+      "linha": "Tapete, beira cama e protetor de sofá servem de presente. Mostre um por vez e como pedir."
+    }
+  ],
+  "calendar": [
+    {
+      "date": "2026-12-02",
+      "format": "Reel",
+      "title": "Mesa posta de Natal",
+      "brief": "Mostre a toalha de mesa 100% algodão posta, com prato e copo.",
+      "legenda": "Sua mesa de Natal já está pronta? Chame no WhatsApp."
+    },
+    {
+      "date": "2026-12-04",
+      "format": "Carrossel",
+      "title": "Presente para a casa",
+      "brief": "Uma peça por quadro: tapete, beira cama, toalha. Preço só depois que você confirmar."
+    },
+    {
+      "date": "2026-12-08",
+      "format": "Reel",
+      "title": "Tapete de porta para receber visita",
+      "brief": "Mostre o tapete de porta na entrada, antes e depois."
+    },
+    {
+      "date": "2026-12-11",
+      "format": "Stories",
+      "title": "Como chegar na loja",
+      "brief": "Mostre o caminho até a Rua 02 de Outubro 452, com o horário de dezembro, depois de confirmar."
+    },
+    {
+      "date": "2026-12-15",
+      "format": "Post",
+      "title": "Linha luxo",
+      "brief": "Uma foto da peça com nome, medida e cor na legenda."
+    },
+    {
+      "date": "2026-12-18",
+      "format": "Carrossel",
+      "title": "Sofá pronto para as visitas",
+      "brief": "Mostre o protetor de sofá, as cores e como pedir."
+    },
+    {
+      "date": "2026-12-22",
+      "format": "Stories",
+      "title": "Última semana antes do Natal",
+      "brief": "Avise o que ainda tem em estoque e o horário, depois de confirmar."
+    },
+    {
+      "date": "2026-12-30",
+      "format": "Stories",
+      "title": "Horário da virada",
+      "brief": "Avise o horário de atendimento de fim de ano, depois de confirmar."
+    }
+  ],
+  "achados": [
+    {
+      "titulo": "O que já funciona",
+      "itens": [
+        "Posta quase todo dia: 10 posts entre 17 e 30/11.",
+        "O WhatsApp da bio é wa.me/5564981193201, com o 55 do Brasil.",
+        "Os posts mostram peças da loja: tapete, beira cama, toalha de mesa e protetor de sofá."
+      ]
+    },
+    {
+      "titulo": "O que ajustar",
+      "itens": [
+        "4 das 10 legendas repetem o mesmo texto de endereço e Zap.",
+        "Os 10 posts tiveram de 1 a 7 curtidas, para 3.489 seguidores.",
+        "Legendas como 'linha luxo' e 'disponível em mais cores' não dizem a peça."
+      ]
+    },
+    {
+      "titulo": "A confirmar com você",
+      "itens": [
+        "Horário de atendimento em dezembro.",
+        "Quais peças entram como presente de Natal."
+      ]
+    }
+  ],
+  "medir": "Conversas no WhatsApp depois de cada post e peças vendidas por categoria."
+}
