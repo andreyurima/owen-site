@@ -208,10 +208,10 @@ body{font-family:var(--ui);padding-block:20px;padding-left:max(16px,env(safe-are
       </ul>
 
       <h3>Calendário</h3>
-      <div class="step"><b class="when">até 30/11</b><span>Conversa no grupo e ok do Hiro. Ele manda 10 fotos ou vídeos de serviços recentes e o telefone e LINE da oficina.</span></div>
-      <div class="step"><b class="when">até 02/12</b><span>A Owen ajusta a ficha do Google e prepara a campanha de pesquisa em japonês, pra revisão do Hiro.</span></div>
-      <div class="step"><b class="when">01/12</b><span>Primeiro reel no ar.</span></div>
-      <div class="step"><b class="when">a partir de 03/12</b><span>Anúncios no ar, depois que o Hiro liberar a conta e o pagamento no Google Ads.</span></div>
+      <div class="step"><b class="when">até 05/12</b><span>Conversa no grupo e ok do Hiro. Ele manda 10 fotos ou vídeos de serviços recentes e o telefone e LINE da oficina.</span></div>
+      <div class="step"><b class="when">até 08/12</b><span>A Owen ajusta a ficha do Google e prepara a campanha de pesquisa em japonês, pra revisão do Hiro.</span></div>
+      <div class="step"><b class="when">09/12</b><span>Primeiro reel no ar.</span></div>
+      <div class="step"><b class="when">a partir de 10/12</b><span>Anúncios no ar, depois que o Hiro liberar a conta e o pagamento no Google Ads.</span></div>
       <div class="step"><b class="when">meados de janeiro</b><span>Primeira revisão: ligações, rotas, mensagens e o que o público do Brasil respondeu. Aí a gente decide o teste dos carros.</span></div>
 
       <h3>Próximo passo</h3>
@@ -253,7 +253,7 @@ body{font-family:var(--ui);padding-block:20px;padding-left:max(16px,env(safe-are
 
 <!-- DADOS: p = pilar (arte, reiza, processo, agenda); f = formato.-->
 <script type="application/json" id="dados">{
- "atualizado": "2026-11-26",
+ "atualizado": "2026-12-02",
  "perfil": {
   "handle": "murayama_motors1",
   "posts": 14,
@@ -277,7 +277,7 @@ body{font-family:var(--ui);padding-block:20px;padding-left:max(16px,env(safe-are
  ],
  "posts": [
   {
-   "d": "2026-12-01",
+   "d": "2026-12-09",
    "f": "Reels",
    "p": "reiza",
    "t": "De São Carlos pra uma oficina no Japão",
@@ -512,7 +512,7 @@ const grid=document.getElementById("p-grid");
 // Agenda por mês
 const all=[...D.posts,...stories].sort((a,b)=>a.d.localeCompare(b.d));
 const cal=document.getElementById("p-cal");
-let html=`<h3>Dezembro e janeiro</h3><p style="margin:0;color:var(--muted)">Reels às terças e post ou carrossel às sextas, de 01/12 a 08/01. Stories aos domingos. Postar às 20h de Brasília, que é de manhã no Japão. Tudo ajustável com você.</p>`, cur="";
+let html=`<h3>Dezembro e janeiro</h3><p style="margin:0;color:var(--muted)">Reels às terças e post ou carrossel às sextas, de 09/12 a 08/01. Stories aos domingos. Postar às 20h de Brasília, que é de manhã no Japão. Tudo ajustável com você.</p>`, cur="";
 all.forEach((p,i)=>{
   const m=p.d.slice(0,7);
   if(m!==cur){cur=m; const x=dt(p.d); html+=`<div class="month">${MESL[x.getUTCMonth()]} ${x.getUTCFullYear()}</div>`;}
