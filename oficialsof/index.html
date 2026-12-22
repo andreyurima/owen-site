@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Insta Editorial Sof · Owen</title>
+<meta name="description" content="Insta Editorial da Sof feito pela Owen: grade de posts, calendário de janeiro, leitura do perfil e a parceria com barbearias.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Manrope:wght@400;600;700&display=swap">
+<style>
+:root{--ground:#f3efe6;--phone:#fff;--ink:#1d1b16;--muted:#6c675c;--line:#e3ddd0;--soft:#f6f3ec;--green:#2f6b4f;--green-bg:#dcebdc;--orange:#b4542b;--orange-bg:#f8dfcf;--purple:#7a4bb3;--purple-bg:#e9dcf6;--gold:#9a7a12;--gold-bg:#f6ebc4;--blue:#2f7be0;--display:"Fraunces",Georgia,serif;--body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--ground:#14130f;--phone:#000;--ink:#f3efe6;--muted:#a59f92;--line:#2c2a24;--soft:#1c1b17;--green:#9fd6b5;--green-bg:#1d3327;--orange:#f2a57f;--orange-bg:#3a2216;--purple:#cdb0f2;--purple-bg:#2b2040;--gold:#ead27a;--gold-bg:#352d0f;--blue:#5aa0ff;color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--ground);color:var(--ink);margin:0}
+body{font-family:var(--body);padding:24px 16px;line-height:1.5}
+.wrap{display:flex;flex-direction:column;align-items:center;gap:14px}
+.note{max-width:420px;width:100%;font-size:13px;color:var(--muted);margin:0}
+.note b{color:var(--ink)}
+h1.kicker{font:800 28px/1.05 var(--display);margin:0;max-width:420px;width:100%}
+.phone{width:100%;max-width:420px;background:var(--phone);border:1px solid var(--line);border-radius:28px;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);font-weight:700}
+.prof{display:flex;gap:16px;align-items:center;padding:16px 18px 8px}
+.av{width:76px;height:76px;border-radius:50%;flex:none;display:grid;place-items:center;font:800 22px var(--display);background:var(--green-bg);color:var(--green);border:3px solid var(--phone);box-shadow:0 0 0 2px var(--green)}
+.stats{display:flex;gap:18px;text-align:center}
+.stats b{display:block;font-size:17px}
+.stats span{font-size:12px;color:var(--muted)}
+.bio{padding:4px 18px 12px;font-size:14px}
+.bio b{display:block}
+.bio small{color:var(--muted)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tabs button{border:0;background:none;color:var(--muted);font:700 13px var(--body);padding:12px 0;cursor:pointer;min-height:44px}
+.tabs button[aria-selected="true"]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+.tabs button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.panel{padding:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.tile{aspect-ratio:4/5;border-radius:6px;padding:8px;display:flex;flex-direction:column;justify-content:space-between;font-size:11px;font-weight:700}
+.tile p{margin:0;font:800 13px/1.15 var(--display)}
+.tile span{opacity:.8}
+.g{background:var(--green-bg);color:var(--green)}.o{background:var(--orange-bg);color:var(--orange)}.p{background:var(--purple-bg);color:var(--purple)}.y{background:var(--gold-bg);color:var(--gold)}
+.cal details{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--soft)}
+.cal summary{display:grid;grid-template-columns:70px 1fr auto;gap:8px;padding:10px 12px;cursor:pointer;font-size:14px;align-items:center}
+.cal summary .w{color:var(--muted);font-size:12px}
+.cal summary .f{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--phone);border:1px solid var(--line)}
+.cal details p{margin:0;padding:0 12px 12px;font-size:13px;color:var(--muted)}
+.card{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:var(--soft)}
+.card h3{margin:0 0 6px;font:800 16px var(--display)}
+.card ul,.card ol{margin:0;padding-left:18px;font-size:14px}
+.card li{margin:3px 0}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.kpi b{display:block;font:800 22px var(--display)}
+.kpi span{font-size:11px;color:var(--muted)}
+.src{font-size:12px;color:var(--muted);margin:0}
+.cta{display:block;text-align:center;max-width:420px;width:100%;background:var(--ink);color:var(--phone);text-decoration:none;font-weight:700;padding:14px;border-radius:999px}
+.cta:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1 class="kicker">Insta Editorial Sof</h1>
+<p class="note">Proposta da <b>Owen</b> para o Instagram da Sof e a parceria com barbearias. Os posts são <b>rascunhos</b>: nada é publicado sem o ok da Sof.</p>
+<div class="phone">
+<div class="top"><span>oficialsof</span><span aria-hidden="true">···</span></div>
+<div class="prof"><div class="av" aria-hidden="true">SOF</div><div class="stats"><div><b>9</b><span>posts</span></div><div><b>18</b><span>seguidores</span></div><div><b>0,5</b><span>post/semana</span></div></div></div>
+<div class="bio"><b>Sof · agenda no WhatsApp</b>Agendamento pelo WhatsApp para barbearias, salões, manicures e pet shops. Teste 7 dias grátis, sem cartão.<br><small>Números do perfil lidos em 22/12/2026.</small></div>
+<div class="tabs" role="tablist">
+<button role="tab" id="t-grade" aria-selected="true" aria-controls="grade">Grade</button>
+<button role="tab" id="t-cal" aria-selected="false" aria-controls="cal">Calendário</button>
+<button role="tab" id="t-ana" aria-selected="false" aria-controls="ana">Análise</button>
+<button role="tab" id="t-par" aria-selected="false" aria-controls="par">Parceria</button>
+</div>
+<section class="panel" id="grade" role="tabpanel" aria-labelledby="t-grade">
+<div class="grid">
+<div class="tile g"><span>Carrossel</span><p>Seu cliente marca às 23h. Você está dormindo.</p></div>
+<div class="tile o"><span>Reels</span><p>Falta na agenda é dinheiro que não volta</p></div>
+<div class="tile p"><span>Carrossel</span><p>Quanto custa organizar sua barbearia?</p></div>
+<div class="tile y"><span>Post</span><p>A agenda da equipe inteira num painel só</p></div>
+<div class="tile g"><span>Carrossel</span><p>Pomada, óleo, shampoo: venda pelo WhatsApp</p></div>
+<div class="tile o"><span>Stories</span><p>Quantos clientes faltaram essa semana?</p></div>
+<div class="tile p"><span>Reels</span><p>Um dia na barbearia com a Sof</p></div>
+<div class="tile y"><span>Post</span><p>O que mudou na agenda do barbeiro</p></div>
+<div class="tile g"><span>Fixado</span><p>O que é a Sof, em 30 segundos</p></div>
+</div>
+</section>
+<section class="panel cal" id="cal" role="tabpanel" aria-labelledby="t-cal" hidden>
+<details><summary><span class="w">04/01 seg</span><span>Seu cliente marca às 23h. Você está dormindo.</span><span class="f">Carrossel</span></summary><p>O robô da Sof no WhatsApp agenda serviço, profissional, dia e horário sozinho. Chamada: teste 7 dias grátis, sem cartão.</p></details>
+<details><summary><span class="w">06/01 qua</span><span>Falta na agenda é dinheiro que não volta</span><span class="f">Reels</span></summary><p>O lembrete automático no WhatsApp antes do horário.</p></details>
+<details><summary><span class="w">08/01 sex</span><span>Quanto custa organizar sua barbearia?</span><span class="f">Carrossel</span></summary><p>Planos Solo, Equipe e Rede, sem fidelidade, e o teste de 7 dias para começar.</p></details>
+<details><summary><span class="w">11/01 seg</span><span>A agenda da equipe inteira num painel só</span><span class="f">Post</span></summary><p>Agenda separada ou unificada, no celular e no computador.</p></details>
+<details><summary><span class="w">13/01 qua</span><span>Pomada, óleo, shampoo: venda pelo WhatsApp</span><span class="f">Carrossel</span></summary><p>Cadastro de produtos e pedidos direto no WhatsApp.</p></details>
+<details><summary><span class="w">15/01 sex</span><span>Quantos clientes faltaram essa semana?</span><span class="f">Stories</span></summary><p>Enquete que leva ao lembrete automático e ao link do teste.</p></details>
+<details><summary><span class="w">18/01 seg</span><span>Um dia na barbearia com a Sof</span><span class="f">Reels</span></summary><p>Bastidor gravado no teste com o barbeiro, com autorização. Só depois do teste.</p></details>
+<details><summary><span class="w">20/01 qua</span><span>O que mudou na agenda do barbeiro</span><span class="f">Post</span></summary><p>Depoimento do barbeiro do teste, com números reais. Só depois do teste.</p></details>
+</section>
+<section class="panel" id="ana" role="tabpanel" aria-labelledby="t-ana" hidden>
+<div class="kpis"><div class="kpi"><b>18</b><span>seguidores</span></div><div class="kpi"><b>9</b><span>posts</span></div><div class="kpi"><b>207</b><span>views no melhor reels</span></div></div>
+<div class="card"><h3>O que já funciona</h3><ul><li>O site explica bem a Sof: agendamento no WhatsApp, lembretes, agenda da equipe, pedidos e painel.</li><li>Preços públicos e teste de 7 dias sem cartão.</li><li>O reels “O que é a SOF” foi o de melhor alcance.</li></ul></div>
+<div class="card"><h3>O que ajustar</h3><ul><li>Ritmo baixo: cerca de 0,5 post por semana nas últimas 4 semanas.</li><li>Ainda faltam depoimentos, rosto e casos reais de barbearias.</li><li>Falta conteúdo falando direto com o dono de barbearia.</li></ul></div>
+<div class="card"><h3>Como medir</h3><ul><li>Testes grátis vindos do Instagram e da Owen, por mês.</li><li>Conversas no WhatsApp da Sof.</li><li>Testes que viram plano pago.</li></ul></div>
+<p class="src">Leitura do perfil @oficialsof e do site sof.solutions em 22/12/2026.</p>
+</section>
+<section class="panel" id="par" role="tabpanel" aria-labelledby="t-par" hidden>
+<div class="card"><h3>3 passos para começar</h3><ol><li><b>Teste com 1 ou 2 barbeiros</b>, com o Léo Gaspar como vitrine.</li><li><b>Primeira meta: 10 barbearias</b> com a Sof, vindas da Owen, em Ribeirão Preto e Catalão.</li><li><b>Instagram falando com o barbeiro</b>: 3 posts por semana, sempre levando ao teste grátis.</li></ol></div>
+<div class="card"><h3>A Owen entrega</h3><ul><li>Visita presencial às barbearias.</li><li>A Sof dentro do pacote Owen: site, placa NFC de avaliação e consultoria.</li><li>Vitrine com o Léo Gaspar e retorno de produto vindo do teste.</li></ul></div>
+<div class="card"><h3>A Sof entrega</h3><ul><li>Uma condição de entrada para as barbearias que vêm pela Owen.</li><li>O acordo da parceria por escrito.</li><li>Apoio no teste com os barbeiros.</li></ul></div>
+</section>
+</div>
+<a class="cta" href="https://ig.me/m/owenstrategy">Fale com a Owen no Instagram</a>
+</div>
+<script>
+{const tabs=[...document.querySelectorAll('[role=tab]')];
+tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>{x.setAttribute('aria-selected',x===t);document.getElementById(x.getAttribute('aria-controls')).hidden=x!==t})}));}
+</script>
+</body>
+</html>
