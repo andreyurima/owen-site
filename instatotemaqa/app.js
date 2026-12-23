@@ -39,10 +39,10 @@ function avatarHtml(){const a=PROFILES[perfil].avatar;return a==="logo"
 function phone(preview){return `<div class="ph"><div class="handle"><span class="chev">‹</span><span>${esc(CLIENT.handle)}</span><span class="dots">···</span></div>
 <div class="prow">${avatarHtml()}<div class="nums"><div class="nm">${esc(CLIENT.name)}</div><div class="row"><span><b>${CLIENT.posts??"—"}</b>posts</span><span><b>${CLIENT.followers??"—"}</b>followers</span><span><b>${CLIENT.following??"—"}</b>following</span></div></div></div>
 <div class="bio">${bioHtml()}</div>
-<div class="acts"><a href="https://www.instagram.com/${esc(CLIENT.handle)}/" target="_blank" rel="noopener">Following ▾</a><a href="https://wa.me/5516991883915" target="_blank" rel="noopener">WhatsApp</a><a href="${perfil==="gifts"?"https://www.instagram.com/instatotemgifts/":"https://linktr.ee/instatotem"}" target="_blank" rel="noopener">Contact</a></div>
+<div class="acts"><span>Following ▾</span><a href="https://wa.me/5516991883915" target="_blank" rel="noopener">Message</a><a href="https://wa.me/5516991883915" target="_blank" rel="noopener">Contact</a><span class="sq">＋</span></div>
 <div class="hl">${PROFILES[perfil].highlights.map(h=>`<div><i><b>${esc(h[0])}</b></i>${esc(h[1])}</div>`).join("")}</div></div>
 <div class="icons"><span class="on">▦</span><span>▷</span><span>⇄</span><span>◎</span></div>
-<div class="grid">${preview?byDate.filter(x=>x.date>=today).map(x=>cover(x,true)).join(""):""}${published.slice(0,12).map(tile).join("")}</div>`}
+<div class="grid">${preview?byDate.filter(x=>x.date>=today).reverse().map(x=>cover(x,true)).join(""):""}${published.slice(0,12).map(tile).join("")}</div>`}
 function render(){
 $("phone1").innerHTML=phone(false);$("phone2").innerHTML=phone(true);
 
@@ -55,18 +55,30 @@ $("appr").innerHTML=byDate.length?byDate.map(card).join(""):'<p class="note">Nen
 
 }
 // ---- tabs (the address can also carry the private key: #aprovar&k=CODE) ----
-let KEY="owen-approval-key:instatotem";
+// One client key for Totem+Gifts: same Gustavo link approves both accounts,
+// account scope stays in the backend endpoint, approvals never mix.
+const KEY="owen-approval-key:totem-client";
 const parts=location.hash.slice(1).split("&").filter(Boolean);
 const found=parts.find(p=>p.startsWith("k="));
 let key=found?decodeURIComponent(found.slice(2)):"";
 let tab=parts.find(p=>!p.includes("="))||(found?"plan":"board");if(tab==="aprovar")tab="plan"; // Para aprovar lives inside Planejamento
-setProfile(perfil);KEY="owen-approval-key:"+CLIENT.id;
-try{if(key)localStorage.setItem(KEY,key);else key=localStorage.getItem(KEY)||""}catch(e){}
+setProfile(perfil);
+
+// Token persistence: verify storage really kept the key; fall back to
+// sessionStorage; if neither persists (private mode), keep k= in the hash
+// so reload/sharing the current URL does not lose approval.
+let keyPersisted=false;
+function persistKey(k){keyPersisted=false;if(!k)return;
+ for(const s of [localStorage,sessionStorage]){try{s.setItem(KEY,k);if(s.getItem(KEY)===k){keyPersisted=true;return}}catch(e){}}}
+function storedKey(){for(const s of [localStorage,sessionStorage]){try{const v=s.getItem(KEY);if(v)return v}catch(e){}}return ""}
+
+if(!key){key=storedKey()||(()=>{for(const id of ["instatotem","instatotemgifts"]){try{const v=localStorage.getItem("owen-approval-key:"+id);if(v)return v}catch(e){}}return ""})()}
+persistKey(key);
 document.getElementById("perfil").value=perfil;const brandName=PROFILES[perfil].brand||PROFILES[perfil].label;document.title="Owen · "+brandName;
 // Bind tabs and honor the hash BEFORE render: a render error must never leave
 // Planejamento/Relatório clicks dead on Board (real-browser bug 23/12).
 function show(t){t=String(t||"").split("&")[0];if(t==="aprovar")t="plan";if(!["board","plan","rel"].includes(t))t="board";const b=document.querySelector(`.tab[data-t="${t}"]`);if(!b)return;
-  document.querySelectorAll(".tab,section").forEach(e=>e.classList.remove("on"));b.classList.add("on");$(t).classList.add("on");history.replaceState(null,"",location.pathname+location.search+"#"+t+(perfil!=="totem"?"&perfil="+perfil:""));scrollTo(0,0)}
+  document.querySelectorAll(".tab,section").forEach(e=>e.classList.remove("on"));b.classList.add("on");$(t).classList.add("on");history.replaceState(null,"",location.pathname+location.search+"#"+t+(perfil!=="totem"?"&perfil="+perfil:"")+((key&&!keyPersisted)?"&k="+encodeURIComponent(key):""));scrollTo(0,0)}
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>show(b.dataset.t)));
 addEventListener("hashchange",()=>{if(/(^#|&)(k|perfil)=/.test(location.hash))location.reload();else show(location.hash.slice(1))});
 show(tab); // also takes the private key out of the address bar
@@ -83,7 +95,7 @@ function paint(){
   $("note").textContent=state==="off"?"Aprovação ainda não está ligada: os botões não funcionam por enquanto."
     :state==="error"?"Não consegui falar com o servidor de aprovação. Recarregue a página."
     :state==="loading"?"Carregando respostas…"
-    :me?`Você está respondendo como ${me}.`:`Somente leitura. Para aprovar, abra o link privado. Nada sai sem o sim do ${CLIENT.approver||"responsável"}.`;
+    :me?`Você está respondendo como ${me}.${key&&!keyPersisted?" Guarde este link: neste navegador a chave não fica salva.":""}`:`Somente leitura. Para aprovar, abra o link privado. Nada sai sem o sim do ${CLIENT.approver||"responsável"}.`;
   document.querySelectorAll(".ap").forEach(el=>{
     if(el.contains(document.activeElement)&&document.activeElement.tagName==="TEXTAREA")return;
     const x=post(el.dataset.post), a=saved[x.id], stale=a&&a.version!==version(x), off=state!=="ok"||!me;
