@@ -23,7 +23,7 @@ function phone(preview){return `<div class="ph"><div class="handle">‹ ${esc(CL
 <div class="prow"><div class="av">IT</div><div class="nums"><span><b>${CLIENT.posts}</b>posts</span><span><b>${CLIENT.followers}</b>seguidores</span><span><b>${CLIENT.following}</b>seguindo</span></div></div>
 <div class="bio"><b>${esc(CLIENT.name)}</b>\n${esc(CLIENT.bio)}</div>
 <div class="hl"><div><i>📸</i>Eventos</div><div><i>💍</i>Casamentos</div><div><i>👑</i>XV</div><div><i>🥂</i>Corporativo</div></div></div>
-<div class="grid">${preview?byDate.filter(x=>x.date>=today).slice(0,6).reverse().map(x=>cover(x,"<small>"+dm(x.date)+"</small>")).join(""):""}${published.map(tile).join("")}</div>`}
+<div class="grid">${preview?byDate.filter(x=>x.date>=today).reverse().map(x=>cover(x,"<small>"+dm(x.date)+"</small>")).join(""):""}${published.map(tile).join("")}</div>`}
 $("phone1").innerHTML=phone(false);$("phone2").innerHTML=phone(true);
 
 const last=published[0];
@@ -55,7 +55,7 @@ const parts=location.hash.slice(1).split("&").filter(Boolean);
 const found=parts.find(p=>p.startsWith("k="));
 let key=found?decodeURIComponent(found.slice(2)):"";
 try{if(key)localStorage.setItem(KEY,key);else key=localStorage.getItem(KEY)||""}catch(e){}
-let tab=parts.find(p=>!p.includes("="))||(found?"aprovar":"board");
+let tab=parts.find(p=>!p.includes("="))||(found?"plan":"board");if(tab==="aprovar")tab="plan"; // Para aprovar lives inside Planejamento
 function show(t){const b=document.querySelector(`.tab[data-t="${CSS.escape(t)}"]`);if(!b)return;
   document.querySelectorAll(".tab,section").forEach(e=>e.classList.remove("on"));b.classList.add("on");$(t).classList.add("on");history.replaceState(null,"","#"+t);scrollTo(0,0)}
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>show(b.dataset.t));
@@ -109,4 +109,4 @@ document.addEventListener("click",e=>{
 $("editBtn").onclick=()=>{const on=document.body.classList.toggle("editing");document.querySelectorAll(".cap").forEach(p=>p.contentEditable=on);$("editBtn").textContent=on?"✓ Editando":"✎ André"};
 load();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&API)load()});
-addEventListener("hashchange",()=>{if(/(^#|&)k=/.test(location.hash))location.reload();else show(location.hash.slice(1))});
+addEventListener("hashchange",()=>{if(/(^#|&)k=/.test(location.hash))location.reload();else show(location.hash.slice(1)==="aprovar"?"plan":location.hash.slice(1))});

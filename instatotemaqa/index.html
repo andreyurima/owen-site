@@ -44,20 +44,19 @@ dialog{border:0;border-radius:16px;padding:12px;max-width:min(440px,94vw)}dialog
 @media(max-width:700px){header{position:static;gap:6px;padding:10px}header b{width:100%}.tab{padding:6px 11px;font-size:13px}.meta{width:100%;margin:0;justify-content:space-between}.board{grid-template-columns:repeat(6,170px)}}
 </style></head><body>
 <header><b>Marketing · Insta Totem</b>
-<button class="tab on" data-t="board">Board</button><button class="tab" data-t="plan">Planejamento</button><button class="tab" data-t="rel">Relatório</button><button class="tab" data-t="aprovar">Para aprovar</button>
-<div class="meta" id="meta"></div>
+<button class="tab on" data-t="board">Board</button><button class="tab" data-t="plan">Planejamento</button><button class="tab" data-t="rel">Relatório</button><div class="meta" id="meta"></div>
 <a class="edit" href="https://wa.me/5516991883915" target="_blank" rel="noopener" style="text-decoration:none;color:#04211C">WhatsApp</a>
 <button class="edit" id="editBtn">✎ André</button></header>
 <main>
 <section id="board" class="on"><div class="phone" id="phone1"></div></section>
 <section id="plan"><div class="phone" id="phone2"></div>
 <h2>Produção</h2><div class="board" id="cols"></div>
-<h2 id="month"></h2><div class="cal" id="cal"></div></section>
+<h2 id="month"></h2><div class="cal" id="cal"></div>
+<h2>Para aprovar</h2><p class="note" id="note"></p><div class="appr" id="appr"></div></section>
 <section id="rel">
 <div class="kpis" id="kpis"></div>
 <h2>Top posts · views</h2><div class="bars" id="bars"></div>
 <h2>Prova</h2><div class="top" id="prova"></div></section>
-<section id="aprovar"><h2>Para aprovar</h2><p class="note" id="note"></p><div class="appr" id="appr"></div></section>
 </main>
 <dialog id="slides"></dialog>
 <script src="data.js"></script>
