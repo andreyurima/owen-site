@@ -1,0 +1,143 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Owen · Owen</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,system-ui,Segoe UI,Roboto,sans-serif;background:#fff;color:#111}
+.wrap{max-width:470px;margin:0 auto;padding-bottom:40px}
+.bar{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);display:flex;gap:6px;align-items:center;padding:8px 10px;border-bottom:1px solid #eee;z-index:5;flex-wrap:wrap}
+.bar b{font-size:15px}.bar select,.bar button{font-size:12px;padding:5px 9px;border:1px solid #ddd;border-radius:999px;background:#fff}
+.bar button.on{background:#111;color:#fff}
+.prof{padding:14px 16px 6px}.handle{font-weight:700;font-size:17px}
+.row{display:flex;align-items:center;gap:18px;margin-top:10px}
+.ava{width:78px;height:78px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3a5f4a,#10231a);color:#e8f5d6;display:flex;align-items:center;justify-content:center;font-size:30px;flex:none}
+.stats{display:flex;gap:22px;text-align:center}.stats b{display:block;font-size:16px}.stats span{font-size:12px;color:#444}
+.name{font-weight:700;margin-top:10px}.bio{font-size:14px;margin-top:2px}
+.acts{display:flex;gap:6px;margin:12px 16px 4px}.acts a{flex:1;text-align:center;background:#efefef;color:#111;text-decoration:none;font-size:13px;font-weight:600;padding:8px;border-radius:9px}
+.hl{display:flex;gap:16px;padding:12px 16px}.hl div{text-align:center;font-size:11px}
+.hl i{display:flex;width:56px;height:56px;border-radius:50%;border:1px solid #ddd;background:#10231a;color:#e8f5d6;align-items:center;justify-content:center;font-style:normal;font-size:10px;font-weight:700;margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:6px}
+.tile{position:relative;aspect-ratio:1;border:0;padding:10px;text-align:left;color:#fff;font-weight:700;font-size:13px;cursor:pointer;display:flex;align-items:flex-end}
+.tile small{position:absolute;top:6px;left:6px;background:#fff;color:#111;border-radius:999px;padding:2px 7px;font-size:10px}
+.tile .sim{position:absolute;top:6px;right:6px;background:#fff;color:#111;border-radius:999px;padding:2px 8px;font-size:10px;font-weight:700}
+.sec{padding:14px 16px}.sec h3{margin:6px 0 10px;font-size:15px}
+.card{border:1px solid #eee;border-radius:12px;padding:12px;margin-bottom:8px;font-size:13px}
+.card b{font-size:14px}.muted{color:#666;font-size:12px}
+.price{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f2f2f2;font-size:14px}
+.sheet{position:fixed;inset:auto 0 0 0;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -8px 40px rgba(0,0,0,.25);padding:16px;max-width:470px;margin:0 auto;z-index:9;display:none;max-height:88vh;overflow:auto}
+.sheet.open{display:block}.sheet h3{margin:0 0 4px}
+.sheet label{font-size:11px;color:#666;display:block;margin-top:10px}
+.sheet input,.sheet textarea,.sheet select{width:100%;padding:9px;border:1px solid #ddd;border-radius:9px;font-size:14px}
+.btns{display:flex;gap:8px;margin-top:14px}.btns button{flex:1;padding:11px;border-radius:10px;border:1px solid #ddd;background:#fff;font-weight:700}
+.btns .go{background:#10231a;color:#e8f5d6;border-color:#10231a}
+.btns button:disabled{opacity:.45}
+table{width:100%;border-collapse:collapse;font-size:13px}td{padding:6px 4px;border-bottom:1px solid #f2f2f2}td:first-child{color:#666;width:34%}
+</style></head><body><div class="wrap">
+<div class="bar"><b>Owen · Owen</b>
+<select id="acc"><option>Owen</option></select>
+<select id="plat"><option>Instagram</option><option>LinkedIn</option><option>Facebook</option><option>TikTok</option><option>YouTube</option></select>
+<button data-tab="board">Board</button><button data-tab="plan">Planejamento</button><button data-tab="rel">Relatório</button>
+</div>
+<div class="prof"><div class="handle">‹ owenstrategy ···</div>
+<div class="row"><div class="ava">🦉</div><div class="stats">
+<div><b>80</b><span>posts</span></div><div><b>31</b><span>seguidores</span></div><div><b>68</b><span>seguindo</span></div>
+</div></div>
+<div class="name">owen</div>
+<div class="bio">fazendo pequenos, médios e grandes negócios voarem ainda mais alto.<br>
+Owen Studio: Planejamento, aprovação e publicação com o seu sim.<br>
+Presença R$900 · Studio a partir de R$990/mês</div></div>
+<div class="acts"><a href="https://www.instagram.com/owenstrategy" target="_blank" rel="noopener">Instagram</a>
+<a href="https://wa.me/5511927515032" target="_blank" rel="noopener">WhatsApp</a>
+<a href="#rel" onclick="show('rel')">Preços</a></div>
+<div class="hl"><div><i>STUDIO</i>Studio</div><div><i>PREÇOS</i>Preços</div><div><i>CLIENTES</i>Clientes</div><div><i>BASTIDOR</i>Bastidor</div></div>
+
+<div id="view-board"><div class="grid" id="boardGrid"></div>
+<p class="sec muted">Posts reais publicados em @owenstrategy, lidos em 23/12/2026. Toque abre no Instagram.</p></div>
+
+<div id="view-plan" hidden>
+<div class="sec"><h3>Planejamento · Janeiro 2027</h3>
+<p class="muted">Grade do futuro antes de publicar. Toque num post para abrir o <b>Owen Studio</b>: ajustar, aprovar e publicar com gate.</p></div>
+<div class="grid" id="planGrid"></div>
+<div class="sec"><h3>Para aprovar</h3><div id="approveList"></div>
+<button id="newPost" style="width:100%;padding:11px;border-radius:10px;border:1px dashed #bbb;background:#fff;font-weight:700">＋ Novo post</button></div>
+</div>
+
+<div id="view-rel" hidden><div class="sec">
+<h3>Preços Owen Studio</h3>
+<div class="price"><span><b>Owen Presença</b> · entrada 30 dias</span><b>R$900</b></div>
+<div class="price"><span><b>Studio Essencial</b> · 1 conta, 8 posts/mês</span><b>R$990/mês</b></div>
+<div class="price"><span><b>Studio Pro</b> · até 2 contas/plataformas, 12 posts</span><b>R$1.490/mês</b></div>
+<div class="price"><span><b>Studio Multi</b> · até 4 contas/plataformas, 20 posts</span><b>R$2.490/mês</b></div>
+<p class="muted">Serviço feito para você, não login de ferramenta. Sem promessa de venda. Publica só com aprovação. Auto-publicação só depois da aprovação Meta; antes, pacote aprovado + lembrete.</p>
+<h3>Meta desafiadora</h3>
+<div class="card"><b>5 entradas pagas</b> = R$4.500, payback do investimento em IA.<br>
+<span class="muted">31/01/2027: 3 pagantes · 31/03: 10 pagantes, MRR R$12.900 · 30/06: 15 pagantes, MRR R$20.350 · 31/12: 20–22 pagantes, rumo a R$1.000/dia.</span></div>
+<h3>Relatório simples</h3>
+<div class="card">Seguidores em 23/12: <b>31</b> · Posts: <b>80</b> · Pix provado hoje: <b>R$0</b><br>
+<span class="muted">Plataformas: Instagram conectado. LinkedIn/Facebook/TikTok/YouTube ainda não conectados, zero posts inventados.</span></div>
+</div></div>
+</div>
+
+<div class="sheet" id="sheet" role="dialog" aria-label="Owen Studio">
+<h3 id="shTitle">Owen Studio</h3><div class="muted" id="shSub"></div>
+<table><tr><td>Conta</td><td>@owenstrategy</td></tr>
+<tr><td>Canva</td><td id="shCanva">Sem link Canva provado ainda</td></tr>
+<tr><td>Status</td><td id="shStatus"></td></tr></table>
+<label>Título</label><input id="fTitle">
+<label>Data</label><input id="fDate" type="date">
+<label>Formato</label><select id="fFmt"><option>Carrossel</option><option>Reel</option><option>Foto</option><option>Stories</option></select>
+<label>Legenda</label><textarea id="fCap" rows="4"></textarea>
+<p class="muted">Editar legenda/data/arte invalida o sim anterior. Ajustes salvam neste aparelho por enquanto.</p>
+<div class="btns"><button id="bSave">Salvar ajustes</button><button id="bSim" class="go">Sim, aprovar</button></div>
+<div class="btns"><button id="bAdj">Pedir ajuste</button><button id="bPub" disabled>Publicar/agendar</button><button id="bClose">Fechar</button></div>
+<p class="muted">Gate de publicação: arte + legenda + data + sim do cliente + sim final do André + Meta conectado. Meta ainda não configurado, zero agendados.</p>
+</div>
+
+<script>
+const BOARD=[
+["Ritmo, não rajada","23/12","https://www.instagram.com/p/Dg8RHrWCdWk/"],
+["Antes de desenhar, ler","23/12","https://www.instagram.com/p/DhRj5V9DwG5/"],
+["Grid é orientação","23/12","https://www.instagram.com/p/DhRjvU3D01O/"],
+["Aprovação é o centro","23/12","https://www.instagram.com/p/DhRjqYxj8nC/"],
+["Janeiro pede presença","23/12","https://www.instagram.com/p/DhRjnvdj3Na/"],
+["Mapa do recesso","23/12","https://www.instagram.com/p/DhRjbgcD8TD/"],
+["Medir o que importa","22/12","https://www.instagram.com/p/DhRjYmsDzFh/"],
+["A Owen usa o que vende","22/12","https://www.instagram.com/p/DhRjV4Yj5v3/"],
+["Destaques são a porta","22/12","https://www.instagram.com/p/DhRjTNUD8fA/"],
+["Uma chamada por post","22/12","https://www.instagram.com/p/DhRjQK2j6f2/"]];
+const COLORS=["#10231a","#1d4a33","#0e3a4a","#3a2a10","#2a103a","#4a1d2e"];
+let PLAN=JSON.parse(localStorage.getItem("owen-own-plan")||"null")||[
+{id:"p1",title:"Owen Studio: clique e aprove",date:"2027-01-05",fmt:"Carrossel",status:"Em revisão",cap:"Planejamento igual ao Instagram. Toque no post, ajuste no Owen Studio, aprove com um sim. Nada sai sem o seu sim."},
+{id:"p2",title:"Presença R$900",date:"2027-01-07",fmt:"Carrossel",status:"Em revisão",cap:"Primeiro mês Owen: perfil arrumado, grade planejada, 8 posts, aprovação antes de publicar. R$900, caso a caso."},
+{id:"p3",title:"Preços sem mistério",date:"2027-01-12",fmt:"Carrossel",status:"Ideia",cap:"Essencial R$990/mês, Pro R$1.490, Multi R$2.490. Serviço feito para você, não login de ferramenta."},
+{id:"p4",title:"Bastidor: grade de janeiro",date:"2027-01-14",fmt:"Reel",status:"Ideia",cap:"Como a Owen monta a grade do mês antes de qualquer post ir ao ar."},
+{id:"p5",title:"Cliente aprova, Owen publica",date:"2027-01-19",fmt:"Carrossel",status:"Ideia",cap:"Arte, legenda e data na sua mão. Sim, ajuste, e só depois publica."},
+{id:"p6",title:"Relatório simples",date:"2027-01-21",fmt:"Foto",status:"Ideia",cap:"Quantos chamaram, quantos compraram, por onde vieram. Sem dashboard confuso."},
+{id:"p7",title:"Meta sem promessa falsa",date:"2027-01-26",fmt:"Carrossel",status:"Ideia",cap:"Auto-publicação só com acesso aprovado. Antes disso, pacote aprovado e lembrete, dito na frente."},
+{id:"p8",title:"Quer janeiro organizado?",date:"2027-01-28",fmt:"Reel",status:"Ideia",cap:"Chama no WhatsApp e a gente conversa em 15 minutos."}];
+let cur=null;
+function save(){localStorage.setItem("owen-own-plan",JSON.stringify(PLAN))}
+function tile(t,i,extra){return `<button class="tile" style="background:${COLORS[i%COLORS.length]}" ${extra}>${t}</button>`}
+function render(){
+document.getElementById("boardGrid").innerHTML=BOARD.map((p,i)=>tile(`<small>${p[1]}</small>${p[0]}`,i,`onclick="window.open('${p[2]}','_blank','noopener')"`)).join("");
+document.getElementById("planGrid").innerHTML=PLAN.map((p,i)=>tile(`<small>${p.date.slice(8,10)}/${p.date.slice(5,7)}</small>${p.sim?'<span class="sim">✓ Sim</span>':''}${p.title}`,i,`onclick="openStudio('${p.id}')"`)).join("");
+document.getElementById("approveList").innerHTML=PLAN.map(p=>`<div class="card" onclick="openStudio('${p.id}')"><b>${p.date.slice(8,10)}/${p.date.slice(5,7)} · ${p.title}</b><br><span class="muted">${p.status}${p.sim?" · ✓ Sim":""} · toque para Owen Studio</span></div>`).join("");
+}
+function show(tab){["board","plan","rel"].forEach(t=>{document.getElementById("view-"+t).hidden=t!==tab;
+document.querySelector(`[data-tab="${t}"]`).classList.toggle("on",t===tab)});location.hash=tab}
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>show(b.dataset.tab));
+document.getElementById("plat").onchange=e=>{if(e.target.value!=="Instagram")alert(e.target.value+" ainda não conectado. Zero posts inventados.");e.target.value="Instagram"};
+function openStudio(id){cur=PLAN.find(p=>p.id===id);if(!cur)return;
+shTitle.textContent="Owen Studio · Owen";shSub.textContent=cur.title+" · @owenstrategy";
+shStatus.textContent=cur.status+(cur.sim?" · ✓ Sim":"");
+fTitle.value=cur.title;fDate.value=cur.date;fFmt.value=cur.fmt;fCap.value=cur.cap;
+sheet.classList.add("open")}
+bClose.onclick=()=>sheet.classList.remove("open");
+bSave.onclick=()=>{const changed=fTitle.value!==cur.title||fDate.value!==cur.date||fCap.value!==cur.cap;
+cur.title=fTitle.value;cur.date=fDate.value;cur.fmt=fFmt.value;cur.cap=fCap.value;
+if(changed){cur.sim=false;cur.status="Em revisão"}save();render();openStudio(cur.id)};
+bSim.onclick=()=>{cur.sim=true;cur.status="Aprovado";save();render();openStudio(cur.id)};
+bAdj.onclick=()=>{cur.sim=false;cur.status="Ajuste pedido";save();render();openStudio(cur.id)};
+newPost.onclick=()=>{const p={id:"p"+Date.now(),title:"Novo post",date:"2027-01-29",fmt:"Carrossel",status:"Ideia",cap:""};PLAN.push(p);save();render();openStudio(p.id)};
+render();show((location.hash||"#plan").slice(1) in {board:1,plan:1,rel:1}?(location.hash||"#plan").slice(1):"plan");
+</script></body></html>
