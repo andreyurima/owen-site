@@ -1,0 +1,118 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Owen Studio · Semana · Quadro · Bancada</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#f6f6f4;color:#111}header{position:sticky;top:0;background:#07130f;color:#fff;padding:10px 14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;z-index:5}
+header b{color:#e4ee2d}.tabs button,.btn{border:1px solid #ccc;background:#fff;border-radius:999px;padding:7px 12px;cursor:pointer}.tabs button.on{background:#e4ee2d;font-weight:700}
+main{padding:14px;max-width:1400px;margin:auto}section{display:none}section.on{display:block}
+.week,.board{display:grid;grid-template-columns:repeat(7,minmax(150px,1fr));gap:10px;overflow-x:auto}.board{grid-template-columns:repeat(6,minmax(190px,1fr))}
+.col{background:#fff;border:1px solid #ddd;border-radius:14px;padding:10px;min-height:300px}.col.over{outline:3px solid #e4ee2d}.col h3{margin:2px 0 8px;font-size:14px}
+.card{background:#fafafa;border:1px solid #ddd;border-radius:12px;padding:10px;margin:8px 0;cursor:grab}.card:active{cursor:grabbing}.card small{color:#666}.chip{display:inline-block;background:#eef3c8;border-radius:999px;padding:2px 7px;font-size:11px;margin:2px}
+.bench{display:grid;grid-template-columns:260px 1fr 300px;gap:14px}@media(max-width:900px){.bench{grid-template-columns:1fr}}
+.list button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px;border-radius:10px;border:1px solid #ddd;background:#fff;cursor:pointer}.list button.on{border-color:#076653;background:#eef7f2}
+canvas{width:min(100%,420px);aspect-ratio:4/5;background:#07130f;border-radius:16px;display:block}
+label{display:block;font-size:12px;color:#555;margin:10px 0 4px}input,textarea,select{width:100%;padding:9px;border:1px solid #ccc;border-radius:9px}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.thumbs button{width:52px;height:65px;border-radius:8px;border:2px solid #ccc;background:#07130f;color:#e4ee2d;cursor:pointer}.thumbs button.on{border-color:#076653}
+.note{background:#fff8d6;border:1px solid #e6d67a;padding:10px;border-radius:12px}
+</style></head><body>
+<header><b>Owen Studio</b><span>Semana · Quadro · Bancada</span>
+<nav class="tabs"><button data-t="semana" class="on">Semana</button><button data-t="quadro">Quadro</button><button data-t="bancada">Bancada</button></nav>
+<input id="keyInput" type="password" placeholder="Chave privada Owen" style="width:190px"><button class="btn" id="login">Entrar</button>
+<button class="btn" id="newPost">+ Novo post</button></header>
+<main>
+<p class="note"><span id="apiStatus">Ligando na API Owen Studio…</span> Semana/Quadro/Bancada gravam no motor (banco + papéis + versão + histórico). Fluxo: IA cria → André feedback → IA edita → cliente aprova → IA/API publica.</p>
+<section id="semana" class="on"><h2>Semana · segunda a domingo</h2><div class="week" id="week"></div><h3>Sem data</h3><div id="nodate"></div></section>
+<section id="quadro"><h2>Quadro</h2><div class="board" id="board"></div></section>
+<section id="bancada"><h2>Bancada</h2><div class="bench">
+<div class="list" id="list"></div>
+<div><canvas id="cv" width="1080" height="1350"></canvas><div class="thumbs" id="thumbs"></div>
+<button class="btn" id="addSlide">+ Slide</button> <button class="btn" id="dupSlide">Duplicar</button> <button class="btn" id="delSlide">Apagar slide</button> <button class="btn" id="png">Baixar PNG</button></div>
+<div><label>Título</label><input id="fTitle"><label>Legenda</label><textarea id="fCaption" rows="5"></textarea>
+<label>Data</label><input id="fDate" type="date"><label>Hora</label><input id="fTime" type="time">
+<label>Status</label><select id="fStatus"></select><label>Texto do slide</label><textarea id="fSlide" rows="4"></textarea>
+<label>Tema</label><select id="fTheme"><option value="#07130f">Urbano</option><option value="#e4ee2d">Lima</option><option value="#076653">Atlântico</option><option value="#eef3c8">Gelo</option></select>
+<p><button class="btn" id="save">Salvar</button> <button class="btn" id="approve">Sim, aprovar</button> <button class="btn" id="adjust">Pedir ajuste</button></p>
+<p id="msg"></p><h3>Histórico</h3><ul id="hist"></ul></div></div></section>
+</main>
+<script>
+const COLS=[["ideia","Ideia"],["produzindo","Produzindo"],["revisao","Em revisão"],["pronta","Pronta"],["agendada","Agendada"],["no_ar","No ar"]];
+const ST=Object.fromEntries(COLS),DAYS=["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"];
+const CLIENT={"blackfinance":"Black Finance","instatotem":"InstaTotem","owen":"Owen"};
+const API="https://owen-studio.andreyurim2.workers.dev";let posts=[],cur=null,slide=0,contas=[];const frag=new URLSearchParams(location.hash.slice(1)),qs=new URLSearchParams(location.search);let KEY=frag.get("k")||qs.get("k")||localStorage.getItem("owen-studio-key")||"";if(KEY){localStorage.setItem("owen-studio-key",KEY);history.replaceState(null,"",location.pathname)}
+const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const key=()=>KEY;
+async function api(path,method="GET",body){
+ const r=await fetch(API+path,{method,headers:{"content-type":"application/json","authorization":"Bearer "+key(),"x-owen":"1"},body:body?JSON.stringify(body):undefined});
+ const j=await r.json().catch(()=>({})); if(!r.ok)throw new Error(j.erro||("HTTP "+r.status)); return j;
+}
+const norm=p=>({...p,client:CLIENT[p.client_id]||p.client_id,date:(p.scheduled_for||"").slice(0,10),time:(p.scheduled_for||"").slice(11,16)||"18:00",
+ slides:(p.slides||[]).map(s=>({t:s.dados?.titulo||s.dados?.t||"",bg:s.dados?.bg||"#07130f"})),hist:p._hist||[]});
+async function load(msg){
+ try{
+  if(!KEY)throw new Error("cole sua chave privada e clique Entrar");
+  const d=await api("/api/dados"); contas=d.contas||[]; posts=(d.posts||[]).map(norm);
+  if(!posts.find(p=>p.id===cur))cur=posts[0]?.id; slide=0;
+  $("apiStatus").textContent="API ligada · "+(d.usuario?.name||"")+" ("+(d.usuario?.role||"")+") · "+posts.length+" posts do banco.";
+  if(msg)$("msg").textContent=msg;
+ }catch(e){$("apiStatus").textContent="API live: "+e.message+" — abra pelo link privado Owen ou cole a chave."}
+ render();
+}
+const post=()=>posts.find(p=>p.id===cur);
+function card(p){return `<article class="card" draggable="true" data-id="${p.id}"><b>${esc(p.title)}</b><br><small>${esc(p.client)} · ${p.date||"sem data"} ${p.time} · ${p.format} · ${p.slides.length} slides</small><br><span class="chip">${ST[p.status]||p.status}</span><span class="chip">v${p.version}</span></article>`}
+function monday(){const d=new Date((post()?.date)||"2026-12-23");d.setDate(d.getDate()-((d.getDay()+6)%7));return d}
+const iso=d=>d.toISOString().slice(0,10);
+function render(){
+ if(!posts.length){$("week").innerHTML="<p>Sem posts (API).</p>";$("board").innerHTML="";$("list").innerHTML="";return}
+ const m=monday();$("week").innerHTML=DAYS.map((n,i)=>{const d=new Date(m);d.setDate(m.getDate()+i);const s=iso(d),list=posts.filter(p=>p.date===s);
+  return `<div class="col drop" data-date="${s}"><h3>${n}<br><small>${s} · ${list.filter(p=>["pronta","agendada","no_ar"].includes(p.status)).length} prontos</small></h3>${list.map(card).join("")}</div>`}).join("");
+ $("nodate").innerHTML=posts.filter(p=>!p.date&&p.status!=="no_ar").map(card).join("")||"<p>Nenhum.</p>";
+ $("board").innerHTML=COLS.map(([v,c])=>`<div class="col drop" data-status="${v}"><h3>${c}</h3>${posts.filter(p=>p.status===v).map(card).join("")}</div>`).join("");
+ $("list").innerHTML=posts.map(p=>`<button data-open="${p.id}" class="${p.id===cur?"on":""}"><b>${esc(p.title)}</b><br><small>${esc(p.client)} · ${ST[p.status]}</small></button>`).join("");
+ bindDrag();fill();draw();
+}
+function bindDrag(){
+ document.querySelectorAll(".card").forEach(c=>{c.ondragstart=e=>e.dataTransfer.setData("text/plain",c.dataset.id);c.onclick=()=>{cur=c.dataset.id;slide=0;show("bancada");render();loadHist()}});
+ document.querySelectorAll(".drop").forEach(z=>{z.ondragover=e=>{e.preventDefault();z.classList.add("over")};z.ondragleave=()=>z.classList.remove("over");
+  z.ondrop=async e=>{e.preventDefault();z.classList.remove("over");const p=posts.find(x=>x.id===e.dataTransfer.getData("text/plain"));if(!p)return;cur=p.id;
+   try{
+    if(z.dataset.date)await api("/api/posts/"+p.id,"POST",{version:p.version,scheduled_for:z.dataset.date+"T"+p.time});
+    if(z.dataset.status)await api("/api/posts/"+p.id+"/mover","POST",{status:z.dataset.status,scheduled_for:p.date?p.date+"T"+p.time:undefined,channels:p.channels?.length?p.channels:["instagram_feed"]});
+    await load("Gravado na API.");
+   }catch(err){alert("Motor recusou: "+err.message);await load()}}});
+}
+async function loadHist(){try{const h=await api("/api/posts/"+cur+"/historico");$("hist").innerHTML=(h.historico||[]).slice().reverse().map(x=>`<li>${esc(x.at)} · ${esc(x.actor)} · ${esc(x.action)}</li>`).join("")||"<li>Sem ações.</li>"}catch(e){}}
+function fill(){const p=post();if(!p)return;$("fTitle").value=p.title;$("fCaption").value=p.caption;$("fDate").value=p.date;$("fTime").value=p.time;
+ $("fStatus").innerHTML=COLS.map(([v,c])=>`<option value="${v}" ${v===p.status?"selected":""}>${c}</option>`).join("");
+ $("fSlide").value=p.slides[slide]?.t||"";$("fTheme").value=p.slides[slide]?.bg||"#07130f";
+ $("thumbs").innerHTML=p.slides.map((s,i)=>`<button data-slide="${i}" class="${i===slide?"on":""}">${i+1}</button>`).join("");
+ document.querySelectorAll("[data-slide]").forEach(b=>b.onclick=()=>{slide=+b.dataset.slide;render()})}
+function draw(){const p=post();if(!p)return;const s=p.slides[slide]||{t:"",bg:"#07130f"},x=$("cv").getContext("2d");
+ x.fillStyle=s.bg;x.fillRect(0,0,1080,1350);const light=s.bg==="#e4ee2d"||s.bg==="#eef3c8";
+ x.fillStyle=light?"#07130f":"#e4ee2d";x.font="700 54px system-ui";x.fillText("OWEN STUDIO",70,110);
+ x.fillStyle=light?"#07130f":"#fff";x.font="800 92px system-ui";const words=s.t.split(" ");let line="",y=430;
+ for(const w of words){if((line+" "+w).length>16){x.fillText(line,70,y);y+=110;line=w}else line=line?line+" "+w:w}x.fillText(line,70,y);
+ x.font="500 42px system-ui";x.fillText(p.client+" · "+(slide+1)+"/"+p.slides.length,70,1240)}
+function show(t){document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===t));document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t))}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>show(b.dataset.t));
+document.addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b){cur=b.dataset.open;slide=0;render();loadHist()}});
+$("login").onclick=()=>{KEY=$("keyInput").value.trim();localStorage.setItem("owen-studio-key",KEY);load().then(loadHist)};
+$("save").onclick=async()=>{const p=post();try{
+ let r=await api("/api/posts/"+p.id,"POST",{version:p.version,title:$("fTitle").value,caption:$("fCaption").value,
+  scheduled_for:$("fDate").value?$("fDate").value+"T"+($("fTime").value||"18:00"):null,channels:p.channels?.length?p.channels:["instagram_feed"]});
+ const slides=p.slides.map((s,i)=>i===slide?{titulo:$("fSlide").value,bg:$("fTheme").value}:{titulo:s.t,bg:s.bg});
+ r=await api("/api/posts/"+p.id+"/slides","POST",{version:r.version,slides});
+ if($("fStatus").value!==r.status)await api("/api/posts/"+p.id+"/mover","POST",{status:$("fStatus").value,scheduled_for:r.scheduled_for,channels:r.channels});
+ await load("Salvo na API. Versão nova no banco.");loadHist();
+}catch(e){alert("Motor recusou: "+e.message);await load()}};
+$("approve").onclick=async()=>{try{const r=await api("/api/posts/"+cur+"/revisar","POST",{decisao:"sim"});
+ await load("Sim gravado → "+(ST[r.status]||r.status)+(r.job?" · job agendado":""));loadHist()}catch(e){alert("Motor recusou: "+e.message)}};
+$("adjust").onclick=async()=>{const c=prompt("Ajuste (volta pra IA editar):","")||"";try{
+ await api("/api/posts/"+cur+"/revisar","POST",{decisao:"ajuste",comentario:c});await load("Ajuste gravado → Produzindo (IA edita).");loadHist()}catch(e){alert("Motor recusou: "+e.message)}};
+$("addSlide").onclick=()=>{post().slides.push({t:"Novo slide",bg:"#07130f"});slide=post().slides.length-1;render()};
+$("dupSlide").onclick=()=>{post().slides.splice(slide+1,0,{...post().slides[slide]});slide++;render()};
+$("delSlide").onclick=()=>{if(post().slides.length>1)post().slides.splice(slide,1);slide=0;render()};
+$("png").onclick=()=>{const a=document.createElement("a");a.download=post().id+"-"+(slide+1)+".png";a.href=$("cv").toDataURL("image/png");a.click()};
+$("newPost").onclick=async()=>{try{const acc=contas[0];const r=await api("/api/posts","POST",{account_id:acc.id,title:"Novo post",caption:"",channels:["instagram_feed"],via:"chat",slides:[{titulo:"Novo post",bg:"#07130f"}]});
+ cur=r.id;show("bancada");await load("Post criado na API.");loadHist()}catch(e){alert("Motor recusou: "+e.message+" (troque para Editor Owen)")}};
+$("fSlide").oninput=$("fTheme").onchange=()=>{post().slides[slide]={t:$("fSlide").value,bg:$("fTheme").value};draw()};
+load().then(loadHist);
+</script></body></html>
