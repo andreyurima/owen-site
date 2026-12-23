@@ -8,10 +8,11 @@ const COLS=["Ideia","Produzindo","Em revisão","Pronta","Agendada","No ar"];
 const hashParts0=location.hash.slice(1).split("&").filter(Boolean);
 const perfilParam=(hashParts0.find(p=>p.startsWith("perfil="))||"").slice(7);
 let perfil=PROFILES[perfilParam]?perfilParam:"totem";
-let CLIENT,PLAN,POSTS,byDate,published,next;
+let CLIENT,PLAN,POSTS,byDate,published,next,views;
 function setProfile(p){perfil=PROFILES[p]?p:"totem";const P=PROFILES[perfil];CLIENT=P.client;PLAN=P.plan;POSTS=P.posts;
  byDate=[...PLAN].sort((a,b)=>a.date.localeCompare(b.date));
  published=[...POSTS].sort((a,b)=>b.date.localeCompare(a.date));
+ views=published.filter(x=>x.icon==="▶"&&x.value!=null).sort((a,b)=>b.value-a.value);
  next=byDate.find(x=>x.date>=today);}
 const url=p=>`https://www.instagram.com/${p.type}/${p.code}/`;
 const metric=p=>p.value==null?p.icon:p.icon+" "+p.value;
@@ -56,7 +57,7 @@ setProfile(perfil);KEY="owen-approval-key:"+CLIENT.id;
 try{if(key)localStorage.setItem(KEY,key);else key=localStorage.getItem(KEY)||""}catch(e){}
 document.getElementById("perfil").value=perfil;const brandName=PROFILES[perfil].brand||PROFILES[perfil].label;document.title="Owen · "+brandName;
 render();
-function show(t){const b=document.querySelector(`.tab[data-t="${CSS.escape(t)}"]`);if(!b)return;
+function show(t){t=String(t||"").split("&")[0];if(t==="aprovar")t="plan";if(!["board","plan","rel"].includes(t))t="board";const b=document.querySelector(`.tab[data-t="${t}"]`);if(!b)return;
   document.querySelectorAll(".tab,section").forEach(e=>e.classList.remove("on"));b.classList.add("on");$(t).classList.add("on");history.replaceState(null,"","#"+t+(perfil!=="totem"?"&perfil="+perfil:""));scrollTo(0,0)}
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>show(b.dataset.t));
 history.replaceState(null,"",location.pathname+location.search); // take the key out of the address bar
