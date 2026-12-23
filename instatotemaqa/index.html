@@ -1,33 +1,81 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Editorial · Insta Totem</title><link href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@400;600;800&display=swap" rel="stylesheet"><style>*{box-sizing:border-box}html,body{margin:0;background:#ECEDEA;color:#06231D;font:15px/1.4 "Kumbh Sans",system-ui,sans-serif}
-@media(prefers-color-scheme:dark){html,body{background:#06231D;color:#ECEDEA}}
-a{color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:16px}
-.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}.kp div{border:1px solid #c9cdc4;border-radius:12px;padding:10px;background:#fff;color:#06231D}.kp b{display:block;font-size:24px}.kp span{font-size:12px;opacity:.65}
-.cover{aspect-ratio:4/5;border-radius:16px;display:flex;flex-direction:column;justify-content:space-between;padding:16px;color:#fff;position:relative;overflow:hidden}
-.cover .em{font-size:52px}.cover h3{margin:0;font-size:30px;line-height:1;text-transform:uppercase;letter-spacing:.5px}
-.cover .day{position:absolute;top:12px;right:12px;background:#E4EE2D;color:#04211C;font-weight:800;border-radius:99px;padding:3px 10px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
-.btn{border:0;border-radius:99px;padding:9px 18px;font:700 14px inherit;cursor:pointer}.sim{background:#04211C;color:#E4EE2D}.aj{background:transparent;border:1px solid #999;color:inherit}
-.embed{position:relative;aspect-ratio:3/4;overflow:hidden;background:#ddd}
-.embed iframe{position:absolute;inset:0;width:100%;height:135%;border:0;pointer-events:none;transform:translateY(-12%)}
-.embed a{position:absolute;inset:0;z-index:2}.embed .vw{position:absolute;left:6px;bottom:5px;z-index:3;color:#fff;font:700 11px sans-serif;text-shadow:0 0 3px #000}
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Board · Insta Totem</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ECEDEA;color:#04211C;font:15px/1.35 "Work Sans",system-ui,sans-serif}
+header{position:sticky;top:0;z-index:9;background:#ECEDEA;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid #d4d8cc}
+header b{font-size:18px;margin-right:6px}.tab{border:1px solid #b9beb0;background:#fff;border-radius:99px;padding:8px 18px;font:600 15px inherit;cursor:pointer}
+.tab.on{background:#04211C;color:#E4EE2D;border-color:#04211C}.meta{margin-left:auto;display:flex;gap:18px;font-size:13px}.meta b{display:block;font-size:16px}
+.edit{border:0;background:#E4EE2D;border-radius:99px;padding:8px 14px;font:800 13px inherit;cursor:pointer}
+main{max-width:1180px;margin:0 auto;padding:20px 16px 60px}section{display:none}section.on{display:block}
+.phone{width:min(430px,100%);margin:0 auto;background:#fff;border:3px solid #111;border-radius:38px;overflow:hidden;box-shadow:0 18px 50px #0003}
+.ph{padding:14px 16px}.handle{font-weight:800;font-size:17px}.prow{display:flex;align-items:center;gap:22px;margin:12px 0}
+.av{width:76px;height:76px;border-radius:50%;background:conic-gradient(#E4EE2D,#076653,#04211C,#E4EE2D);display:grid;place-items:center;color:#fff;font:32px Anton}
+.nums{display:flex;gap:26px;text-align:center}.nums b{display:block;font-size:17px}.nums span{font-size:12px}
+.bio{font-size:14px;white-space:pre-line}.hl{display:flex;gap:16px;margin:14px 0 4px}.hl div{text-align:center;font-size:11px}.hl i{display:grid;place-items:center;width:56px;height:56px;border:1px solid #ccc;border-radius:50%;font-style:normal;font-size:24px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}.tile{position:relative;aspect-ratio:3/4;overflow:hidden;background:#ddd}
+.tile iframe{position:absolute;inset:0;width:100%;height:140%;border:0;pointer-events:none;transform:translateY(-13%)}
+.tile a{position:absolute;inset:0;z-index:2}.tile em{position:absolute;left:6px;bottom:5px;z-index:3;color:#fff;font:700 11px sans-serif;text-shadow:0 0 4px #000}
+.plan{aspect-ratio:3/4;border-radius:4px;color:#fff;padding:10px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.plan .em{font-size:38px}.plan h3{margin:0;font:24px/1 Anton;text-transform:uppercase}.plan small{background:#E4EE2D;color:#04211C;font-weight:800;border-radius:99px;padding:2px 8px;align-self:flex-start}
+h2{font:26px Anton;text-transform:uppercase;letter-spacing:.5px;margin:34px 0 14px}
+.board{display:grid;grid-template-columns:repeat(6,minmax(175px,1fr));gap:12px;overflow-x:auto;padding-bottom:8px}
+.col{background:#f7f8f2;border:1px solid #d4d8cc;border-radius:16px;padding:10px;min-height:180px}.col>h3{margin:2px 4px 10px;font-size:13px;text-transform:uppercase}
+.card{background:#fff;border-radius:14px;overflow:hidden;margin-bottom:10px;box-shadow:0 2px 10px #0001}.card .plan{border-radius:0}
+.card p{margin:8px 10px;font-size:13px}.card .row{display:flex;justify-content:space-between;align-items:center;padding:0 10px 10px;font-size:12px}
+.sim,.aj{border-radius:99px;padding:6px 14px;font:800 13px inherit;cursor:pointer}.sim{border:0;background:#04211C;color:#E4EE2D}.aj{background:#fff;border:1px solid #999}
+.sim.done{background:#076653;color:#fff}.aj.done{background:#ffe1e1}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.cal div{aspect-ratio:1;border-radius:10px;background:#f7f8f2;border:1px solid #dde1d2;padding:6px;font-size:12px;position:relative;overflow:hidden}
+.cal .has{color:#fff;border:0}.cal .has b{position:absolute;bottom:6px;left:8px;font:16px Anton;text-transform:uppercase}
+.bars{display:grid;gap:12px;max-width:760px}.bar{display:grid;grid-template-columns:130px 1fr 60px;align-items:center;gap:10px}
+.bar i{display:block;height:26px;border-radius:99px;background:linear-gradient(90deg,#076653,#E4EE2D)}
+.top{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}.top .tile{border-radius:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:28px}
+.kpis div{background:#fff;border-radius:16px;padding:16px}.kpis b{display:block;font-size:34px}.kpis span{opacity:.65;font-size:13px}
+body.editing [contenteditable]{outline:2px dashed #076653;border-radius:6px}
+@media(max-width:700px){.meta{display:none}.board{grid-template-columns:repeat(6,170px)}}
 </style></head><body>
-<style>body{display:flex;flex-direction:column;height:100vh}header{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid #c9cdc4}h1{margin:0;font-size:18px}
-[role=tablist]{display:flex;gap:6px;flex-wrap:wrap}[role=tab]{font:600 14px inherit;border:1px solid #c9cdc4;background:transparent;color:inherit;border-radius:999px;padding:6px 14px;cursor:pointer}
-[role=tab][aria-selected=true]{background:#04211C;color:#E4EE2D}main{flex:1;min-height:0}iframe{display:block;width:100%;height:100%;border:0}[hidden]{display:none!important}.real{font-size:12.5px;opacity:.65}</style>
-<header><h1>Marketing · Insta Totem</h1><div role="tablist">
-<button role="tab" id="t-rs" aria-selected="true">Redes Sociais</button>
-<button role="tab" id="t-pl" aria-selected="false">Planejamento</button>
-<button role="tab" id="t-an" aria-selected="false">Status e análise</button>
-<button role="tab" id="t-ap" aria-selected="false">Para aprovar · jan/2027</button>
-<button role="tab" id="t-pr" aria-selected="false">Produção</button></div>
-<span class="real">747 seguidores · 98 posts</span></header>
+<header><b>Marketing · Insta Totem</b>
+<button class="tab on" data-t="board">Board</button><button class="tab" data-t="plan">Planejamento</button><button class="tab" data-t="rel">Relatório</button>
+<div class="meta"><span>Last Post<b>Feedback ♥ 11</b></span><span>Next Post<b>XV 👑</b></span><span>Followers<b>747</b></span></div>
+<button class="edit" id="editBtn">✎ André</button></header>
 <main>
-<iframe id="p-rs" src="redes.html" title="Redes Sociais"></iframe>
-<iframe id="p-pl" src="planejamento.html" title="Planejamento" hidden></iframe>
-<iframe id="p-an" src="analysis.html" title="Status e análise" hidden></iframe>
-<iframe id="p-ap" src="aprovar.html" title="Para aprovar" hidden></iframe>
-<iframe id="p-pr" src="producao.html" title="Produção" hidden></iframe></main>
-<script>const T=['rs','pl','an','ap','pr'];
-function go(k){T.forEach(x=>{document.getElementById('p-'+x).hidden=x!==k;document.getElementById('t-'+x).ariaSelected=x===k});history.replaceState(null,'','#'+k)}
-T.forEach(k=>document.getElementById('t-'+k).onclick=()=>go(k));
-if(T.includes(location.hash.slice(1)))go(location.hash.slice(1));</script></body></html>
+<section id="board" class="on"><div class="phone" id="phone1"></div></section>
+<section id="plan"><div class="phone" id="phone2"></div>
+<h2>Produção</h2><div class="board" id="cols"></div>
+<h2>Janeiro</h2><div class="cal" id="cal"></div></section>
+<section id="rel">
+<div class="kpis"><div><b>747</b><span>seguidores</span></div><div><b>98</b><span>posts</span></div><div><b>743</b><span>top views</span></div><div><b>♥ 11</b><span>mediana likes</span></div></div>
+<h2>Top posts · views</h2><div class="bars" id="bars"></div>
+<h2>Prova</h2><div class="top" id="top"></div></section>
+</main>
+<script>
+const POSTS=[["DhQUGJPm-eP","p","♥ 11"],["DhGsBcroXxC","reel","▶ 155"],["DhBqTM3odsu","reel","▶ 284"],["DgyLAkCE41B","p","♥ 13"],["Dgdk_yQoSIM","reel","▶ 698"],["DgQq-wBm6pU","p","♥ 13"],["DgI80jPIPxW","reel","▶ 263"],["Df8Bnkjop0G","reel","▶ 177"],["DfpzkjboVBI","reel","▶ 119"],["DfXg4DDoOrB","reel","▶ 143"],["DfF-5QJo1WY","reel","▶ 237"],["Dezv5o7I79v","reel","▶ 743"]];
+const PLAN=[{d:6,t:"XV",e:"👑",c:"Em revisão",bg:"linear-gradient(150deg,#04211C,#0a5c46 55%,#E4EE2D)",cap:"Seu XV com totem, plataforma 360° e arcos LED ✨ Chama no WhatsApp 📲"},
+{d:8,t:"Casamento",e:"💍",c:"Produzindo",bg:"linear-gradient(150deg,#1a1a2e,#7b2d5b 55%,#ffb3c8)",cap:"Casamento inesquecível, memória que vai pra casa 💍"},
+{d:13,t:"Corporativo",e:"🥂",c:"Produzindo",bg:"linear-gradient(150deg,#04211C,#104238 55%,#E4EE2D)",cap:"Confraternização da empresa com experiência completa 🥂"},
+{d:15,t:"Formatura",e:"🎓",c:"Ideia",bg:"linear-gradient(150deg,#0d1b4c,#2456a6 55%,#9fd8ff)",cap:"Formatura merece registro à altura 🎓"},
+{d:20,t:"Feedback",e:"💚",c:"Ideia",bg:"linear-gradient(150deg,#2d4a00,#6a9a00 55%,#E4EE2D)",cap:"Quem viveu, recomenda 💚"},
+{d:22,t:"Adicionais",e:"🎁",c:"Ideia",bg:"linear-gradient(150deg,#4a1a00,#c25e00 55%,#ffd23f)",cap:"Polaroides, botões e kits pra levar pra casa 🎁"},
+{d:27,t:"Bastidores",e:"📸",c:"Ideia",bg:"linear-gradient(150deg,#111,#3a3a3a 55%,#E4EE2D)",cap:"Bastidores de um evento Insta Totem 📸"},
+{d:29,t:"Orçamento",e:"📲",c:"Ideia",bg:"linear-gradient(150deg,#04211C,#076653 55%,#E4EE2D)",cap:"Data aberta? Pede orçamento no WhatsApp 📲"}];
+const COLS=["Ideia","Produzindo","Em revisão","Pronta","Agendada","No ar"];
+const tile=p=>`<div class="tile"><iframe loading="lazy" src="https://www.instagram.com/${p[1]}/${p[0]}/embed/"></iframe><a href="https://www.instagram.com/${p[1]}/${p[0]}/" target="_blank" rel="noopener"></a><em>${p[2]}</em></div>`;
+const cover=(x,tag="")=>`<div class="plan" style="background:${x.bg}"><span class="em">${x.e}</span>${tag}<h3>${x.t}</h3></div>`;
+function phone(preview){return `<div class="ph"><div class="handle">‹ instatotemaqa</div>
+<div class="prow"><div class="av">IT</div><div class="nums"><span><b>98</b>posts</span><span><b>747</b>seguidores</span><span><b>529</b>seguindo</span></div></div>
+<div class="bio"><b>Insta Totem</b>\n📸 Totem Fotográfico | Plataforma 360° | Arcos LED\n📍 Araraquara - SP e Região\n🔗 linktr.ee/instatotem</div>
+<div class="hl"><div><i>📸</i>Eventos</div><div><i>💍</i>Casamentos</div><div><i>👑</i>XV</div><div><i>🥂</i>Corporativo</div></div></div>
+<div class="grid">${preview?PLAN.slice(0,6).map(x=>cover(x,"<small>próximo</small>")).join(""):""}${POSTS.map(tile).join("")}</div>`}
+phone1.innerHTML=phone(false);phone2.innerHTML=phone(true);
+cols.innerHTML=COLS.map(c=>`<div class="col"><h3>${c}</h3>${PLAN.filter(x=>x.c===c).map(x=>`<div class="card">${cover(x)}<p class="cap">${x.cap}</p><div class="row"><span>👤 Gustavo</span><span><button class="sim">Sim</button> <button class="aj">Ajuste</button></span></div></div>`).join("")}</div>`).join("");
+let calHtml=["D","S","T","Q","Q","S","S"].map(d=>`<div><b>${d}</b></div>`).join("")+"<div></div>".repeat(5);
+for(let d=1;d<=31;d++){const x=PLAN.find(p=>p.d===d);calHtml+=x?`<div class="has" style="background:${x.bg}">${d}<b>${x.t}</b></div>`:`<div>${d}</div>`}
+cal.innerHTML=calHtml;
+const TOP=[["Casamento",743],["XV Lara",698],["XV Lívia",284],["Evento",263],["Evento",237]];
+bars.innerHTML=TOP.map(t=>`<div class="bar"><span>${t[0]}</span><i style="width:${t[1]/743*100}%"></i><b>▶ ${t[1]}</b></div>`).join("");
+top.innerHTML=[POSTS[11],POSTS[4],POSTS[2],POSTS[6]].map(tile).join("");
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab,section").forEach(e=>e.classList.remove("on"));b.classList.add("on");document.getElementById(b.dataset.t).classList.add("on");location.hash=b.dataset.t});
+if(location.hash){const b=document.querySelector(`[data-t="${location.hash.slice(1)}"]`);if(b)b.click()}
+document.addEventListener("click",e=>{if(e.target.matches(".sim,.aj")){e.target.parentElement.querySelectorAll("button").forEach(x=>x.classList.remove("done"));e.target.classList.add("done")}});
+editBtn.onclick=()=>{const on=document.body.classList.toggle("editing");document.querySelectorAll(".cap").forEach(p=>p.contentEditable=on);editBtn.textContent=on?"✓ Editando":"✎ André"};
+</script></body></html>
