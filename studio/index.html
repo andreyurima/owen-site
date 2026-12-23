@@ -109,7 +109,7 @@ function drawSlide(x,p,s,i,total){
 function draw(){const p=post();if(!p)return;drawSlide($("cv").getContext("2d"),p,p.slides[slide]||{t:"",bg:"#07130f"},slide,p.slides.length)}
 // PNG automatico: renderiza cada slide fora da tela e devolve pronto pro banco
 function renderPngs(p,slides){const cv=document.createElement("canvas");cv.width=1080;cv.height=1350;const x=cv.getContext("2d");
- return slides.map((s,i)=>{drawSlide(x,p,{t:s.titulo,bg:s.bg},i,slides.length);return{...s,png:cv.toDataURL("image/png")}})}
+ return slides.map((s,i)=>{drawSlide(x,p,{t:s.titulo,bg:s.bg},i,slides.length);return{...s,png:cv.toDataURL("image/png"),jpg:cv.toDataURL("image/jpeg",0.92)}})}
 function show(t){document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===t));document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t))}
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>show(b.dataset.t));
 document.addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b){cur=b.dataset.open;slide=0;render();loadHist()}});
@@ -120,10 +120,10 @@ $("save").onclick=async()=>{const p=post();try{
  const slides=renderPngs(p,p.slides.map((s,i)=>i===slide?{titulo:$("fSlide").value,bg:$("fTheme").value}:{titulo:s.t,bg:s.bg}));
  r=await api("/api/posts/"+p.id+"/slides","POST",{version:r.version,slides});
  if($("fStatus").value!==r.status)await api("/api/posts/"+p.id+"/mover","POST",{status:$("fStatus").value,scheduled_for:r.scheduled_for,channels:r.channels});
- await load("Salvo. PNG de "+slides.length+" slide(s) guardado no banco automaticamente.");loadHist();
+ await load("Salvo. PNG+JPEG de "+slides.length+" slide(s) guardados no banco automaticamente.");loadHist();
 }catch(e){alert("Motor recusou: "+e.message);await load()}};
 $("approve").onclick=async()=>{try{
- if(post().slides.some(s=>!s.png)){$("msg").textContent="Renderizando e salvando PNG no banco antes de aprovar…";await $("save").onclick()}
+ if(post().slides.some(s=>!s.png||!s.jpg)){$("msg").textContent="Renderizando e salvando PNG+JPEG no banco antes de aprovar…";await $("save").onclick()}
  const r=await api("/api/posts/"+cur+"/revisar","POST",{decisao:"sim"});
  await load("Sim do cliente gravado → "+(ST[r.status]||r.status)+(r.job?" · agendado automático":""));loadHist()}catch(e){alert("Motor recusou: "+e.message)}};
 $("adjust").onclick=async()=>{const c=(prompt("Não aprovou? Escreve ou marca o ajuste pra IA corrigir:","")||"").trim();if(c.length<3){alert("Escreve ou marca o ajuste pra IA corrigir.");return}try{
