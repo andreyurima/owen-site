@@ -44,7 +44,7 @@ header input{width:190px;background:#fff}
 <div class="panel"><label>Título</label><input id="fTitle"><label>Legenda</label><textarea id="fCaption" rows="5"></textarea>
 <label>Data</label><input id="fDate" type="date"><label>Hora</label><input id="fTime" type="time">
 <label>Status</label><select id="fStatus"></select><label>Texto do slide</label><textarea id="fSlide" rows="4"></textarea>
-<label>Tema</label><select id="fTheme"><option value="#07130f">Noite Owen</option><option value="#e4ee2d">Sinal</option><option value="#076653">Verde Owen</option><option value="#eef3c8">Névoa</option></select>
+<label>Tema</label><select id="fTheme"><option value="#07130f">Noite Owen</option><option value="#e4ee2d">Sinal</option><option value="#f4f4ef">Papel</option><option value="#eef3c8">Névoa</option></select>
 <p><button class="btn primary" id="save">Salvar</button> <button class="btn" id="approve">Sim, aprovar</button> <button class="btn" id="adjust">Pedir ajuste</button></p>
 <p id="msg"></p><h3>Histórico</h3><ul id="hist"></ul></div></div></section>
 </main>
@@ -101,7 +101,7 @@ function fill(){const p=post();if(!p)return;$("fTitle").value=p.title;$("fCaptio
  $("thumbs").innerHTML=p.slides.map((s,i)=>`<button data-slide="${i}" class="${i===slide?"on":""}">${i+1}</button>`).join("");
  document.querySelectorAll("[data-slide]").forEach(b=>b.onclick=()=>{slide=+b.dataset.slide;render()})}
 function draw(){const p=post();if(!p)return;const s=p.slides[slide]||{t:"",bg:"#07130f"},x=$("cv").getContext("2d");
- x.fillStyle=s.bg;x.fillRect(0,0,1080,1350);const light=s.bg==="#e4ee2d"||s.bg==="#eef3c8";
+ x.fillStyle=s.bg;x.fillRect(0,0,1080,1350);const light=["#e4ee2d","#eef3c8","#f4f4ef"].includes(s.bg);
  x.fillStyle=light?"#07130f":"#e4ee2d";x.font="700 54px system-ui";x.fillText("OWEN STUDIO",70,110);
  x.fillStyle=light?"#07130f":"#fff";x.font="800 92px system-ui";const words=s.t.split(" ");let line="",y=430;
  for(const w of words){if((line+" "+w).length>16){x.fillText(line,70,y);y+=110;line=w}else line=line?line+" "+w:w}x.fillText(line,70,y);
