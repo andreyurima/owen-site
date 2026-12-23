@@ -39,10 +39,10 @@ function avatarHtml(){const a=PROFILES[perfil].avatar;return a==="logo"
 function phone(preview){return `<div class="ph"><div class="handle"><span class="chev">‹</span><span>${esc(CLIENT.handle)}</span><span class="dots">···</span></div>
 <div class="prow">${avatarHtml()}<div class="nums"><div class="nm">${esc(CLIENT.name)}</div><div class="row"><span><b>${CLIENT.posts??"—"}</b>posts</span><span><b>${CLIENT.followers??"—"}</b>followers</span><span><b>${CLIENT.following??"—"}</b>following</span></div></div></div>
 <div class="bio">${bioHtml()}</div>
-<div class="acts"><span>Following ▾</span><a href="https://wa.me/5516991883915" target="_blank" rel="noopener">Message</a><a href="https://wa.me/5516991883915" target="_blank" rel="noopener">Contact</a><span class="sq">＋</span></div>
+<div class="acts"><a href="https://www.instagram.com/${esc(CLIENT.handle)}/" target="_blank" rel="noopener">Following ▾</a><a href="https://wa.me/5516991883915" target="_blank" rel="noopener">WhatsApp</a><a href="${perfil==="gifts"?"https://www.instagram.com/instatotemgifts/":"https://linktr.ee/instatotem"}" target="_blank" rel="noopener">Contact</a></div>
 <div class="hl">${PROFILES[perfil].highlights.map(h=>`<div><i><b>${esc(h[0])}</b></i>${esc(h[1])}</div>`).join("")}</div></div>
 <div class="icons"><span class="on">▦</span><span>▷</span><span>⇄</span><span>◎</span></div>
-<div class="grid">${preview?byDate.filter(x=>x.date>=today).reverse().map(x=>cover(x,true)).join(""):""}${published.slice(0,12).map(tile).join("")}</div>`}
+<div class="grid">${preview?byDate.filter(x=>x.date>=today).map(x=>cover(x,true)).join(""):""}${published.slice(0,12).map(tile).join("")}</div>`}
 function render(){
 $("phone1").innerHTML=phone(false);$("phone2").innerHTML=phone(true);
 
