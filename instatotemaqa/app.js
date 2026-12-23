@@ -107,8 +107,8 @@ async function answer(id,status,note){
   try{const d=await call("POST",{post:id,status,note,version:version(x)});saved[id]=d.item;paint()}
   catch(e){alert("Não salvou. Sua resposta NÃO foi registrada. Tente de novo.")}
 }
-// ---- Ratoeira-style post sheet: click a Planejamento post to adjust, manage,
-// approve and see the publish gate. Brand design, Canva link, in-app edits. ----
+// ---- Owen Studio: click a Planejamento post to adjust, manage, approve and
+// see the publish gate. Ratoeira template pattern, Owen/client brand, Canva link. ----
 let sheetId="";
 function gateRows(x){
   const a=saved[x.id],stale=a&&a.version!==version(x);
@@ -142,7 +142,7 @@ function openSheet(id){
   const d=$("sheet"),brand=PROFILES[perfil].brand||PROFILES[perfil].label;
   const fmt=x.format||"Carrossel";
   d.innerHTML=`
-<div class="sh-head"><div class="brand">OWEN<br><em>${esc(brand.toUpperCase())}</em></div>
+<div class="sh-head"><div class="brand">OWEN STUDIO<br><em>${esc(brand.toUpperCase())}</em></div>
 <div class="ttl"><b>${esc(x.title)}</b><span>${dm(x.date)} · ${esc(x.col||"Ideia")} · @${esc(CLIENT.handle)}</span></div>
 <button type="button" class="sh-x" data-sheet-close aria-label="Fechar">✕</button></div>
 <div class="sh-cover" style="background:${esc(x.bg)}">${x.cover?`<img src="${esc(x.cover)}" alt="${esc(x.title)}">`:""}<span class="pill">${dm(x.date)} · ${esc(x.col||"Ideia")}</span></div>
@@ -158,6 +158,7 @@ ${x.slides.length?`<button type="button" class="btn ghost" data-slides="${esc(x.
 <div class="row"><label>Status</label><div class="v"><select id="sh-col">${COLS.map(c=>`<option${c===(x.col||"Ideia")?" selected":""}>${c}</option>`).join("")}</select></div></div>
 <div class="row"><label>Legenda</label><div class="v"><textarea id="sh-caption">${esc(x.caption)}</textarea></div></div>
 <div class="row"><label>Canva</label><div class="v"><input id="sh-canva" value="${esc(x.canva||"")}" placeholder="Link do design no Canva"></div></div>
+<div class="row"><label>Assets</label><div class="v"><span class="chip">${x.cover?"Capa pronta":"Sem capa"}</span><span class="chip">${x.slides.length} tela${x.slides.length===1?"":"s"}</span>${x.canva?'<span class="chip">Canva ligado</span>':""}</div></div>
 <div class="row"><label>Conta</label><div class="v"><span class="chip">@${esc(CLIENT.handle)}</span><span class="chip">Instagram</span></div></div>
 </div></div>
 <div class="sh-actions"><button type="button" class="btn save" data-sheet-save>Salvar ajustes</button>
