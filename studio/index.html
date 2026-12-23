@@ -1,5 +1,5 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Owen Studio · Semana · Quadro · Bancada</title>
+<title>Owen Studio · Agenda · Fluxo · Criação</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#f6f6f4;color:#111}header{position:sticky;top:0;background:#07130f;color:#fff;padding:10px 14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;z-index:5}
 header b{color:#e4ee2d}.tabs button,.btn{border:1px solid #ccc;background:#fff;border-radius:999px;padding:7px 12px;cursor:pointer}.tabs button.on{background:#e4ee2d;font-weight:700}
@@ -14,22 +14,22 @@ label{display:block;font-size:12px;color:#555;margin:10px 0 4px}input,textarea,s
 .thumbs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.thumbs button{width:52px;height:65px;border-radius:8px;border:2px solid #ccc;background:#07130f;color:#e4ee2d;cursor:pointer}.thumbs button.on{border-color:#076653}
 .note{background:#fff8d6;border:1px solid #e6d67a;padding:10px;border-radius:12px}
 </style></head><body>
-<header><b>Owen Studio</b><span>Semana · Quadro · Bancada</span>
-<nav class="tabs"><button data-t="semana" class="on">Semana</button><button data-t="quadro">Quadro</button><button data-t="bancada">Bancada</button></nav>
+<header><b>Owen Studio</b><span>Agenda · Fluxo · Criação</span>
+<nav class="tabs"><button data-t="semana" class="on">Agenda</button><button data-t="quadro">Fluxo</button><button data-t="bancada">Criação</button></nav>
 <input id="keyInput" type="password" placeholder="Chave privada Owen" style="width:190px"><button class="btn" id="login">Entrar</button>
 <button class="btn" id="newPost">+ Novo post</button></header>
 <main>
-<p class="note"><span id="apiStatus">Ligando na API Owen Studio…</span> Semana/Quadro/Bancada gravam no motor (banco + papéis + versão + histórico). Fluxo: IA cria → André feedback → IA edita → cliente aprova → IA/API publica.</p>
-<section id="semana" class="on"><h2>Semana · segunda a domingo</h2><div class="week" id="week"></div><h3>Sem data</h3><div id="nodate"></div></section>
-<section id="quadro"><h2>Quadro</h2><div class="board" id="board"></div></section>
-<section id="bancada"><h2>Bancada</h2><div class="bench">
+<p class="note"><span id="apiStatus">Ligando na API Owen Studio…</span> Agenda/Fluxo/Criação gravam no motor (banco + papéis + versão + histórico). Fluxo: IA cria → André feedback → IA edita → cliente aprova → IA/API publica.</p>
+<section id="semana" class="on"><h2>Agenda · segunda a domingo</h2><div class="week" id="week"></div><h3>Sem data</h3><div id="nodate"></div></section>
+<section id="quadro"><h2>Fluxo</h2><div class="board" id="board"></div></section>
+<section id="bancada"><h2>Criação</h2><div class="bench">
 <div class="list" id="list"></div>
 <div><canvas id="cv" width="1080" height="1350"></canvas><div class="thumbs" id="thumbs"></div>
 <button class="btn" id="addSlide">+ Slide</button> <button class="btn" id="dupSlide">Duplicar</button> <button class="btn" id="delSlide">Apagar slide</button> <button class="btn" id="png">Baixar PNG</button></div>
 <div><label>Título</label><input id="fTitle"><label>Legenda</label><textarea id="fCaption" rows="5"></textarea>
 <label>Data</label><input id="fDate" type="date"><label>Hora</label><input id="fTime" type="time">
 <label>Status</label><select id="fStatus"></select><label>Texto do slide</label><textarea id="fSlide" rows="4"></textarea>
-<label>Tema</label><select id="fTheme"><option value="#07130f">Urbano</option><option value="#e4ee2d">Lima</option><option value="#076653">Atlântico</option><option value="#eef3c8">Gelo</option></select>
+<label>Tema</label><select id="fTheme"><option value="#07130f">Noite Owen</option><option value="#e4ee2d">Sinal</option><option value="#076653">Verde Owen</option><option value="#eef3c8">Névoa</option></select>
 <p><button class="btn" id="save">Salvar</button> <button class="btn" id="approve">Sim, aprovar</button> <button class="btn" id="adjust">Pedir ajuste</button></p>
 <p id="msg"></p><h3>Histórico</h3><ul id="hist"></ul></div></div></section>
 </main>
