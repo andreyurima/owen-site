@@ -9,20 +9,27 @@ const hashParts0=location.hash.slice(1).split("&").filter(Boolean);
 const perfilParam=(hashParts0.find(p=>p.startsWith("perfil="))||"").slice(7);
 let perfil=PROFILES[perfilParam]?perfilParam:"totem";
 let CLIENT,PLAN,POSTS,byDate,published,next,views;
-function setProfile(p){perfil=PROFILES[p]?p:"totem";const P=PROFILES[perfil];CLIENT=P.client;PLAN=P.plan;POSTS=P.posts;
- byDate=[...PLAN].sort((a,b)=>a.date.localeCompare(b.date));
+const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+function refreshPlan(){byDate=[...PLAN].sort((a,b)=>a.date.localeCompare(b.date));next=byDate.find(x=>x.date>=today)}
+function setProfile(p){perfil=PROFILES[p]?p:"totem";const P=PROFILES[perfil];CLIENT=P.client;POSTS=P.posts;
+ // In-app adjustments + locally created drafts (this device/link for now).
+ const fresh=lsGet("owen-new:"+CLIENT.id)||[];
+ PLAN=[...P.plan.map(x=>({...x})),...fresh];
+ const edits=lsGet("owen-edits:"+CLIENT.id)||{};
+ PLAN.forEach(x=>{if(edits[x.id])Object.assign(x,edits[x.id])});
+ refreshPlan();
  published=[...POSTS].sort((a,b)=>b.date.localeCompare(a.date));
- views=published.filter(x=>x.icon==="▶"&&x.value!=null).sort((a,b)=>b.value-a.value);
- next=byDate.find(x=>x.date>=today);}
+ views=published.filter(x=>x.icon==="▶"&&x.value!=null).sort((a,b)=>b.value-a.value);}
 const url=p=>`https://www.instagram.com/${p.type}/${p.code}/`;
 const metric=p=>p.value==null?p.icon:p.icon+" "+p.value;
 
 // ---- cards ----
 const tile=p=>`<div class="tile">${p.cover?`<img src="${esc(p.cover)}" alt="${esc(p.title)}" loading="lazy">`:`<iframe loading="lazy" title="${esc(p.title)}" src="${url(p)}embed/"></iframe>`}<a href="${url(p)}" target="_blank" rel="noopener" aria-label="${esc(p.title)}"></a><em>${metric(p)}</em></div>`;
-const cover=(x,approve=false)=>`<div class="plan" style="background:${esc(x.bg)}">${x.cover?`<img src="${esc(x.cover)}" alt="${esc(x.title)}" loading="lazy">`:""}<small>${dm(x.date)}</small>${approve?`<button class="simTile" data-simtile="${esc(x.id)}">Sim</button>`:""}</div>`;
+const cover=(x,approve=false)=>`<div class="plan" data-open="${esc(x.id)}" role="button" tabindex="0" aria-label="Abrir ${esc(x.title)}" style="background:${esc(x.bg)}">${x.cover?`<img src="${esc(x.cover)}" alt="${esc(x.title)}" loading="lazy">`:""}<small>${dm(x.date)}</small>${approve?`<button class="simTile" data-simtile="${esc(x.id)}">Sim</button>`:""}</div>`;
 const links=x=>{const a=[];if(x.slides.length)a.push(`<button data-slides="${esc(x.id)}">Ver ${x.slides.length} telas</button>`);
   if(x.canva)a.push(`<a href="${esc(x.canva)}" target="_blank" rel="noopener">Abrir no Canva</a>`);return a.length?`<div class="links">${a.join("")}</div>`:""};
-const card=x=>`<div class="card"><div class="thumb">${cover(x)}</div><div class="mid"><div class="dt">${dm(x.date)} · ${esc(x.title)}</div><p class="cap">${esc(x.caption)}</p>${links(x)}</div><div class="ap" data-post="${esc(x.id)}"></div></div>`;
+const card=x=>`<div class="card"><div class="thumb">${cover(x)}</div><div class="mid"><div class="dt" data-open="${esc(x.id)}">${dm(x.date)} · ${esc(x.title)}</div><p class="cap">${esc(x.caption)}</p>${links(x)}</div><div class="ap" data-post="${esc(x.id)}"></div></div>`;
 
 // ---- page ----
 function bioHtml(){return esc(CLIENT.bio).replace("@instatotemgifts",'<a href="https://www.instagram.com/instatotemgifts/" target="_blank" rel="noopener">@instatotemgifts</a>').replace("linktr.ee/instatotem",'<a href="https://linktr.ee/instatotem" target="_blank" rel="noopener">linktr.ee/instatotem</a>')}
@@ -87,6 +94,7 @@ function paint(){
   });
   document.querySelectorAll("[data-simtile]").forEach(b=>{const x=post(b.dataset.simtile),a=saved[x.id],stale=a&&a.version!==version(x);
     const done=a&&!stale&&a.status==="sim";b.textContent=done?"✓ Sim":"Sim";b.classList.toggle("done",!!done);b.disabled=state!=="ok"||!me;});
+  if(typeof paintSheet==="function")paintSheet();
 }
 async function call(method,body){
   const r=await fetch(`${API}/v1/${CLIENT.id}`,{method,cache:"no-store",headers:{...(key?{Authorization:"Bearer "+key}:{}),...(body?{"Content-Type":"application/json"}:{})},body:body&&JSON.stringify(body)});
@@ -99,8 +107,112 @@ async function answer(id,status,note){
   try{const d=await call("POST",{post:id,status,note,version:version(x)});saved[id]=d.item;paint()}
   catch(e){alert("Não salvou. Sua resposta NÃO foi registrada. Tente de novo.")}
 }
+// ---- Ratoeira-style post sheet: click a Planejamento post to adjust, manage,
+// approve and see the publish gate. Brand design, Canva link, in-app edits. ----
+let sheetId="";
+function gateRows(x){
+  const a=saved[x.id],stale=a&&a.version!==version(x);
+  const sim=!!(a&&!stale&&a.status==="sim");
+  const rows=[
+    [!!(x.cover||x.canva),"Arte pronta (capa ou Canva)"],
+    [!!x.caption.trim(),"Legenda escrita"],
+    [x.date>=today,"Data futura · "+dm(x.date)],
+    [sim,`Sim do ${CLIENT.approver||"responsável"} nesta versão`],
+    [false,"Sim final do André (Owen)"],
+    [false,"Meta conectado para publicar/agendar"]];
+  return {sim,html:rows.map(r=>`<div><span class="${r[0]?"ok":"no"}">${r[0]?"✓":"✕"}</span><span>${esc(r[1])}</span></div>`).join("")};
+}
+function sheetApprovalHtml(x){
+  const a=saved[x.id],stale=a&&a.version!==version(x),off=state!=="ok"||!me;
+  const text=state==="off"?"Aprovação ainda não está ligada."
+    :state==="error"?"Não consegui falar com o servidor de aprovação."
+    :state==="loading"?"Carregando respostas…"
+    :!me?`Somente leitura. Para aprovar, abra o link privado. Nada sai sem o sim do ${CLIENT.approver||"responsável"}.`
+    :!a?`Sem resposta ainda. Você responde como ${me}.`
+    :stale?`Mudou depois da resposta de ${a.by}. Aprovar de novo.`
+    :`${a.status==="sim"?"✓ Aprovado":"✎ Ajuste pedido"} por ${a.by} · ${when(a.at)}${a.note?` · “${a.note}”`:""}`;
+  return `<p class="sh-note" style="margin-top:0">${esc(text)}</p>
+<div class="sh-actions" style="padding-top:0">
+<button type="button" class="btn simB" data-sheet-sim${off?" disabled":""}>${a&&!stale&&a.status==="sim"?"✓ Sim":"Sim, aprovar"}</button>
+<button type="button" class="btn ajB" data-sheet-aj${off?" disabled":""}>Pedir ajuste</button></div>
+<div id="sheetAj"></div>`;
+}
+function openSheet(id){
+  const x=post(id);if(!x)return;sheetId=id;
+  const d=$("sheet"),brand=PROFILES[perfil].brand||PROFILES[perfil].label;
+  const fmt=x.format||"Carrossel";
+  d.innerHTML=`
+<div class="sh-head"><div class="brand">OWEN<br><em>${esc(brand.toUpperCase())}</em></div>
+<div class="ttl"><b>${esc(x.title)}</b><span>${dm(x.date)} · ${esc(x.col||"Ideia")} · @${esc(CLIENT.handle)}</span></div>
+<button type="button" class="sh-x" data-sheet-close aria-label="Fechar">✕</button></div>
+<div class="sh-cover" style="background:${esc(x.bg)}">${x.cover?`<img src="${esc(x.cover)}" alt="${esc(x.title)}">`:""}<span class="pill">${dm(x.date)} · ${esc(x.col||"Ideia")}</span></div>
+<div class="sh-actions">
+${x.canva?`<a class="btn canva" href="${esc(x.canva)}" target="_blank" rel="noopener">Abrir no Canva</a>`:""}
+${x.slides.length?`<button type="button" class="btn ghost" data-slides="${esc(x.id)}">Ver ${x.slides.length} telas</button>`:""}
+</div>
+<div class="sh-sec"><h3>Gerenciar · tabela do post</h3><div class="tbl">
+<div class="row"><label>Título</label><div class="v"><input id="sh-title" value="${esc(x.title)}"></div></div>
+<div class="row"><label>Data</label><div class="v"><input id="sh-date" type="date" value="${esc(x.date)}"></div></div>
+<div class="row"><label>Horário</label><div class="v"><input id="sh-time" type="time" value="${esc(x.time||"")}" placeholder="18:00"></div></div>
+<div class="row"><label>Formato</label><div class="v"><select id="sh-format">${["Carrossel","Reel","Foto","Story"].map(f=>`<option${f===fmt?" selected":""}>${f}</option>`).join("")}</select></div></div>
+<div class="row"><label>Status</label><div class="v"><select id="sh-col">${COLS.map(c=>`<option${c===(x.col||"Ideia")?" selected":""}>${c}</option>`).join("")}</select></div></div>
+<div class="row"><label>Legenda</label><div class="v"><textarea id="sh-caption">${esc(x.caption)}</textarea></div></div>
+<div class="row"><label>Canva</label><div class="v"><input id="sh-canva" value="${esc(x.canva||"")}" placeholder="Link do design no Canva"></div></div>
+<div class="row"><label>Conta</label><div class="v"><span class="chip">@${esc(CLIENT.handle)}</span><span class="chip">Instagram</span></div></div>
+</div></div>
+<div class="sh-actions"><button type="button" class="btn save" data-sheet-save>Salvar ajustes</button>
+<button type="button" class="btn ghost" data-sheet-reset>Desfazer ajustes</button></div>
+<p class="sh-note">Ajustes salvos aqui neste aparelho/link por enquanto. Se legenda, data ou arte mudarem, o sim anterior deixa de valer e precisa aprovar de novo.</p>
+<div class="sh-sec"><h3>Aprovação</h3><div id="sheetAppr">${sheetApprovalHtml(x)}</div></div>
+<div class="sh-sec"><h3>Publicação</h3><div class="gate" id="sheetGate">${gateRows(x).html}</div></div>
+<div class="sh-actions"><button type="button" class="btn pub" disabled>Publicar / agendar</button></div>
+<p class="sh-note">Meta ainda não conectado nesta conta: zero agendado, nada publica sozinho. Publica só com sim do ${esc(CLIENT.approver||"responsável")}, sim final do André e Meta conectado.</p>`;
+  if(!d.open)d.showModal();
+}
+function paintSheet(){const d=$("sheet");if(!d.open||!sheetId)return;const x=post(sheetId);if(!x)return;
+  const ap=$("sheetAppr");if(ap)ap.innerHTML=sheetApprovalHtml(x);
+  const g=$("sheetGate");if(g)g.innerHTML=gateRows(x).html;}
+function saveSheet(){
+  const x=post(sheetId);if(!x)return;
+  const v={title:$("sh-title").value.trim()||x.title,date:$("sh-date").value||x.date,
+    time:$("sh-time").value,format:$("sh-format").value,col:$("sh-col").value,
+    caption:$("sh-caption").value,canva:$("sh-canva").value.trim()};
+  Object.assign(x,v);
+  if(String(x.id).startsWith("local-")){
+    const fresh=PLAN.filter(p=>String(p.id).startsWith("local-"));
+    lsSet("owen-new:"+CLIENT.id,fresh);
+  }else{
+    const edits=lsGet("owen-edits:"+CLIENT.id)||{};edits[x.id]=v;lsSet("owen-edits:"+CLIENT.id,edits);
+  }
+  refreshPlan();render();paint();openSheet(x.id);
+}
+function resetSheet(){
+  const x=post(sheetId);if(!x)return;
+  if(String(x.id).startsWith("local-"))return;
+  const edits=lsGet("owen-edits:"+CLIENT.id)||{};delete edits[x.id];lsSet("owen-edits:"+CLIENT.id,edits);
+  setProfile(perfil);render();paint();openSheet(x.id);
+}
+$("newPost").onclick=()=>{
+  const d=new Date(today+"T12:00:00");d.setDate(d.getDate()+7);
+  const iso=d.toISOString().slice(0,10);
+  const x={id:"local-"+Date.now(),date:iso,title:"Novo post",emoji:"✨",col:"Ideia",
+    bg:"linear-gradient(150deg,#04211C,#0a5c46 55%,#E4EE2D)",caption:"",cover:"",slides:[],canva:"",format:"Carrossel",time:""};
+  PLAN.push(x);lsSet("owen-new:"+CLIENT.id,PLAN.filter(p=>String(p.id).startsWith("local-")));
+  refreshPlan();render();paint();openSheet(x.id);
+};
 document.addEventListener("click",e=>{
+  const opener=e.target.closest("[data-open]");
+  if(opener&&!e.target.closest("[data-simtile]")){openSheet(opener.dataset.open);return}
   const b=e.target.closest("button");if(!b)return;
+  if("sheetClose" in b.dataset){$("sheet").close();sheetId="";return}
+  if("sheetSave" in b.dataset){saveSheet();return}
+  if("sheetReset" in b.dataset){resetSheet();return}
+  if("sheetSim" in b.dataset){answer(sheetId,"sim","");return}
+  if("sheetAj" in b.dataset){const box=$("sheetAj");
+    if(box&&!box.querySelector("textarea")){box.innerHTML='<textarea class="ajNote" rows="3" maxlength="500" placeholder="O que ajustar?"></textarea><div class="sh-actions"><button type="button" class="btn ajB" data-sheet-aj-send>Enviar ajuste</button></div>';
+      box.querySelector("textarea").focus()}return}
+  if("sheetAjSend" in b.dataset){const t=$("sheetAj").querySelector("textarea").value.trim();
+    document.activeElement.blur();answer(sheetId,"ajuste",t);return}
   if(b.dataset.slides){const x=post(b.dataset.slides),d=$("slides");
     d.innerHTML=x.slides.map((s,i)=>`<img src="${esc(s)}" alt="Tela ${i+1}">`).join("")+'<button data-close>Fechar</button>';d.showModal();return}
   if("close" in b.dataset){$("slides").close();return}
@@ -112,6 +224,11 @@ document.addEventListener("click",e=>{
     box.insertAdjacentHTML("beforeend",'<textarea rows="3" maxlength="500" placeholder="O que ajustar?"></textarea><button class="aj" data-send>Enviar ajuste</button>');box.querySelector("textarea").focus()}
   if("send" in b.dataset){const t=box.querySelector("textarea").value.trim();document.activeElement.blur();answer(id,"ajuste",t)}
 });
+document.addEventListener("keydown",e=>{
+  const opener=e.target.closest&&e.target.closest("[data-open]");
+  if(opener&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openSheet(opener.dataset.open)}
+});
+$("sheet").addEventListener("close",()=>{sheetId=""});
 $("editBtn").onclick=()=>{const on=document.body.classList.toggle("editing");document.querySelectorAll(".cap").forEach(p=>p.contentEditable=on);$("editBtn").textContent=on?"✓":"✎"};
 document.getElementById("perfil").onchange=e=>{const p=e.target.value;const t=document.querySelector(".tab.on").dataset.t;
  location.hash="#"+t+(p!=="totem"?"&perfil="+p:"")+(key?"&k="+encodeURIComponent(key):"");location.reload()};

@@ -56,6 +56,39 @@ h2{font-size:15px;font-weight:700;margin:22px 16px 8px}
 body.editing [contenteditable]{outline:2px dashed #0095f6;border-radius:4px}
 dialog{border:0;border-radius:14px;padding:12px;max-width:min(440px,94vw)}dialog img{width:100%;display:block;margin-bottom:8px;border-radius:8px}
 button:disabled{opacity:.45;cursor:default}
+.plan[data-open]{cursor:pointer}.card .thumb,.card .dt{cursor:pointer}
+#newPost{margin:14px 16px 0;border:0;background:#111;color:#E4EE2D;font:700 13px inherit;border-radius:99px;padding:8px 16px;cursor:pointer}
+/* Ratoeira-style post sheet: table where you adjust, brand design, approval + publish gate */
+#sheet{border:0;padding:0;width:min(470px,100vw);max-width:470px;max-height:94dvh;margin:auto auto 0;border-radius:20px 20px 0 0;overflow:auto;background:#fff;color:#000}
+#sheet::backdrop{background:rgba(0,0,0,.55)}
+.sh-head{position:sticky;top:0;z-index:2;background:#0b0f0c;color:#fff;padding:14px 16px 12px;display:flex;align-items:center;gap:10px}
+.sh-head .brand{font-weight:800;font-size:13px;letter-spacing:.4px}.sh-head .brand em{color:#9be15d;font-style:normal}
+.sh-head .ttl{flex:1;min-width:0}.sh-head .ttl b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh-head .ttl span{font-size:12px;color:#c9c9c9}
+.sh-x{border:0;background:#222;color:#fff;width:32px;height:32px;border-radius:50%;font-size:16px;cursor:pointer;flex:0 0 32px}
+.sh-cover{position:relative;background:#111}.sh-cover img{width:100%;display:block;aspect-ratio:4/5;object-fit:cover;margin:0;border-radius:0}
+.sh-cover .pill{position:absolute;left:12px;bottom:12px;background:#E4EE2D;color:#000;font:800 12px inherit;border-radius:99px;padding:4px 10px}
+.sh-sec{padding:14px 16px 4px}.sh-sec h3{margin:0 0 8px;font-size:13px;letter-spacing:.6px;text-transform:uppercase;color:#737373}
+.tbl{border:1px solid #e6e6e6;border-radius:12px;overflow:hidden}
+.row{display:grid;grid-template-columns:104px 1fr;border-bottom:1px solid #efefef}
+.row:last-child{border-bottom:0}
+.row label{padding:10px 12px;font:700 12px inherit;color:#737373;background:#fafafa;display:flex;align-items:center}
+.row .v{padding:6px 10px;display:flex;align-items:center;gap:8px;min-width:0}
+.row input,.row select,.row textarea{width:100%;border:0;background:transparent;font:14px inherit;color:#000;padding:5px 2px;outline:none}
+.row textarea{resize:vertical;min-height:64px;line-height:1.4}
+.row input:focus,.row select:focus,.row textarea:focus{background:#f5fbe9;border-radius:6px}
+.chip{display:inline-block;background:#111;color:#E4EE2D;font:700 11px inherit;border-radius:99px;padding:3px 9px}
+.sh-actions{display:flex;gap:8px;padding:12px 16px 4px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:10px 16px;font:700 14px inherit;cursor:pointer;text-decoration:none;text-align:center}
+.btn.canva{background:#7d2ae8;color:#fff;flex:1}
+.btn.save{background:#111;color:#E4EE2D;flex:1}
+.btn.ghost{background:#efefef;color:#000}
+.btn.simB{background:#0095f6;color:#fff;flex:1}.btn.ajB{background:#efefef;color:#000;flex:1}
+.btn.pub{background:#076653;color:#fff;width:100%}
+.gate{margin:8px 16px 0;border:1px solid #e6e6e6;border-radius:12px;padding:10px 12px}
+.gate div{display:flex;gap:8px;padding:5px 0;font-size:13px}.gate .ok{color:#076653;font-weight:800}.gate .no{color:#c00;font-weight:800}
+.sh-note{font-size:12px;color:#737373;margin:8px 16px 18px}
+#sheet textarea.ajNote{width:calc(100% - 32px);margin:8px 16px 0;border:1px solid #dbdbdb;border-radius:10px;padding:9px;font:14px inherit}
 </style></head><body>
 <header><b>Owen</b><select id="perfil" aria-label="Conta"><option value="totem">InstaTotem</option><option value="gifts">InstaGifts</option></select><span class="sp"></span>
 <button type="button" class="tab on" data-t="board">Board</button><button type="button" class="tab" data-t="plan">Planejamento</button><button type="button" class="tab" data-t="rel">Relatório</button>
@@ -63,12 +96,14 @@ button:disabled{opacity:.45;cursor:default}
 <main>
 <section id="board" class="on"><div id="phone1"></div></section>
 <section id="plan"><div id="phone2"></div>
+<button type="button" id="newPost">＋ Novo post</button>
 <p class="note" id="note"></p><h2>Para aprovar</h2><div class="appr" id="appr"></div></section>
 <section id="rel"><div class="kpis" id="kpis"></div>
 <h2>Top posts · views</h2><div class="bars" id="bars"></div>
 <h2>Prova</h2><div class="top" id="prova"></div></section>
 </main>
 <dialog id="slides"></dialog>
-<script src="data.js?v=20261223c"></script>
-<script src="config.js?v=20261223c"></script>
-<script src="app.js?v=20261223c"></script></body></html>
+<dialog id="sheet" aria-label="Editar post"></dialog>
+<script src="data.js?v=20261223d"></script>
+<script src="config.js?v=20261223d"></script>
+<script src="app.js?v=20261223d"></script></body></html>
