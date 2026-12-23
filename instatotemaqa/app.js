@@ -25,7 +25,7 @@ const card=x=>`<div class="card">${cover(x)}<p class="cap">${esc(x.caption)}</p>
 
 // ---- page ----
 function phone(preview){return `<div class="ph"><div class="handle">‹ ${esc(CLIENT.handle)}</div>
-<div class="prow"><div class="av">${esc(PROFILES[perfil].avatar)}</div><div class="nums"><span><b>${CLIENT.posts}</b>posts</span><span><b>${CLIENT.followers}</b>seguidores</span><span><b>${CLIENT.following}</b>seguindo</span></div></div>
+<div class="prow"><div class="av">${esc(PROFILES[perfil].avatar)}</div><div class="nums"><span><b>${CLIENT.posts??"—"}</b>posts</span><span><b>${CLIENT.followers??"—"}</b>seguidores</span><span><b>${CLIENT.following??"—"}</b>seguindo</span></div></div>
 <div class="bio"><b>${esc(CLIENT.name)}</b>\n${esc(CLIENT.bio)}</div>
 <div class="hl">${PROFILES[perfil].highlights.map(h=>`<div><i>${h[0]}</i>${esc(h[1])}</div>`).join("")}</div></div>
 <div class="grid">${preview?byDate.filter(x=>x.date>=today).reverse().map(x=>cover(x,"<small>"+dm(x.date)+"</small>")).join(""):""}${published.slice(0,12).map(tile).join("")}</div>`}
@@ -33,14 +33,14 @@ function render(){
 $("phone1").innerHTML=phone(false);$("phone2").innerHTML=phone(true);
 
 const last=published[0];
-$("meta").innerHTML=`<span>Último post<b>${last?esc(last.title)+" · "+dm(last.date):"—"}</b></span><span>Próximo post<b>${next?esc(next.title)+" · "+dm(next.date):"sem data"}</b></span><span>Seguidores em ${dm(CLIENT.asOf)}<b>${CLIENT.followers}</b></span>`;
+$("meta").innerHTML=`<span>Último post<b>${last?esc(last.title)+" · "+dm(last.date):"—"}</b></span><span>Próximo post<b>${next?esc(next.title)+" · "+dm(next.date):"sem data"}</b></span><span>Seguidores em ${dm(CLIENT.asOf)}<b>${CLIENT.followers??"—"}</b></span>`;
 
 $("cols").innerHTML=COLS.map(c=>`<div class="col"><h3>${c}</h3>${c==="No ar"
   ?published.slice(0,3).map(tile).join("")
   :byDate.filter(x=>x.col===c).map(card).join("")}</div>`).join("");
 
 // calendar: month of the next planned post (or of the last one)
-const ref=(next||byDate[byDate.length-1]).date, Y=+ref.slice(0,4), M=+ref.slice(5,7);
+const ref=((next||byDate[byDate.length-1]||{}).date||today), Y=+ref.slice(0,4), M=+ref.slice(5,7);
 $("month").textContent=MONTHS[M-1]+" "+Y;
 let cal=["D","S","T","Q","Q","S","S"].map(d=>`<div><b>${d}</b></div>`).join("")+"<div></div>".repeat(new Date(Date.UTC(Y,M-1,1)).getUTCDay());
 for(let d=1,n=new Date(Date.UTC(Y,M,0)).getUTCDate();d<=n;d++){
@@ -50,10 +50,10 @@ for(let d=1,n=new Date(Date.UTC(Y,M,0)).getUTCDate();d<=n;d++){
 $("cal").innerHTML=cal;
 
 const views=published.filter(p=>p.icon==="▶"&&p.value!=null).sort((a,b)=>b.value-a.value);
-$("kpis").innerHTML=[[CLIENT.followers,"seguidores em "+dm(CLIENT.asOf)],[CLIENT.posts,"posts"],[views[0]?views[0].value:"—","top views"],["♥ "+CLIENT.medianLikes,"mediana likes"]].map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
-$("bars").innerHTML=views.slice(0,5).map(p=>`<div class="bar"><span>${esc(p.title)}</span><i style="width:${p.value/views[0].value*100}%"></i><b>▶ ${p.value}</b></div>`).join("");
+$("kpis").innerHTML=[[CLIENT.followers??"—","seguidores em "+dm(CLIENT.asOf)],[CLIENT.posts??"—","posts"],[views[0]?views[0].value:"—","top views"],[CLIENT.medianLikes==null?"—":"♥ "+CLIENT.medianLikes,"mediana likes"]].map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
+$("bars").innerHTML=views.length?views.slice(0,5).map(p=>`<div class="bar"><span>${esc(p.title)}</span><i style="width:${p.value/views[0].value*100}%"></i><b>▶ ${p.value}</b></div>`).join(""):'<p class="note">Sem métricas ainda.</p>';
 $("prova").innerHTML=views.slice(0,4).map(tile).join("");
-$("appr").innerHTML=byDate.map(card).join("");
+$("appr").innerHTML=byDate.length?byDate.map(card).join(""):'<p class="note">Nenhum rascunho ainda.</p>';
 
 }
 // ---- tabs (the address can also carry the private key: #aprovar&k=CODE) ----
@@ -64,7 +64,7 @@ let key=found?decodeURIComponent(found.slice(2)):"";
 let tab=parts.find(p=>!p.includes("="))||(found?"plan":"board");if(tab==="aprovar")tab="plan"; // Para aprovar lives inside Planejamento
 setProfile(perfil);KEY="owen-approval-key:"+CLIENT.id;
 try{if(key)localStorage.setItem(KEY,key);else key=localStorage.getItem(KEY)||""}catch(e){}
-document.getElementById("perfil").value=perfil;const brandName=perfil==="gifts"?"InstaGifts":"Insta Totem";$("brand").textContent="Marketing · "+brandName;document.title="Board · "+brandName;
+document.getElementById("perfil").value=perfil;const brandName=PROFILES[perfil].brand||PROFILES[perfil].label;$("brand").textContent="Owen · "+brandName;document.title="Owen · "+brandName;
 render();
 function show(t){const b=document.querySelector(`.tab[data-t="${CSS.escape(t)}"]`);if(!b)return;
   document.querySelectorAll(".tab,section").forEach(e=>e.classList.remove("on"));b.classList.add("on");$(t).classList.add("on");history.replaceState(null,"","#"+t+(perfil!=="totem"?"&perfil="+perfil:""));scrollTo(0,0)}
@@ -83,13 +83,13 @@ function paint(){
   $("note").textContent=state==="off"?"Aprovação ainda não está ligada: os botões não funcionam por enquanto."
     :state==="error"?"Não consegui falar com o servidor de aprovação. Recarregue a página."
     :state==="loading"?"Carregando respostas…"
-    :me?`Você está respondendo como ${me}.`:`Somente leitura. Para aprovar, abra o link privado. Nada sai sem o sim do ${CLIENT.approver}.`;
+    :me?`Você está respondendo como ${me}.`:`Somente leitura. Para aprovar, abra o link privado. Nada sai sem o sim do ${CLIENT.approver||"responsável"}.`;
   document.querySelectorAll(".ap").forEach(el=>{
     if(el.contains(document.activeElement)&&document.activeElement.tagName==="TEXTAREA")return;
     const x=post(el.dataset.post), a=saved[x.id], stale=a&&a.version!==version(x), off=state!=="ok"||!me;
     const text=!a?"Sem resposta":stale?`Mudou depois da resposta de ${a.by}. Aprovar de novo.`
       :`${a.status==="sim"?"✓ Aprovado":"✎ Ajuste pedido"} por ${a.by} · ${when(a.at)}`;
-    el.innerHTML=`<div class="who"><span>👤 ${esc(CLIENT.approver)}</span><span><button class="sim${a&&!stale&&a.status==="sim"?" done":""}" data-answer="sim"${off?" disabled":""}>Sim</button> <button class="aj${a&&!stale&&a.status==="ajuste"?" done":""}" data-answer="ajuste"${off?" disabled":""}>Ajuste</button></span></div>
+    el.innerHTML=`<div class="who"><span>👤 ${esc(CLIENT.approver||"a nomear")}</span><span><button class="sim${a&&!stale&&a.status==="sim"?" done":""}" data-answer="sim"${off?" disabled":""}>Sim</button> <button class="aj${a&&!stale&&a.status==="ajuste"?" done":""}" data-answer="ajuste"${off?" disabled":""}>Ajuste</button></span></div>
 <p class="st">${esc(text)}</p>${a&&a.note&&!stale?`<p>“${esc(a.note)}”</p>`:""}`;
   });
 }

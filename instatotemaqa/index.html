@@ -1,13 +1,13 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Board · Insta Totem</title>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Owen · InstaTotem</title>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#ECEDEA;color:#04211C;font:15px/1.35 "Work Sans",system-ui,sans-serif}
-header{position:sticky;top:0;z-index:9;background:#ECEDEA;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid #d4d8cc}
-header b{font-size:18px;margin-right:6px}.tab{border:1px solid #b9beb0;background:#fff;border-radius:99px;padding:8px 18px;font:600 15px inherit;cursor:pointer}
-.tab.on{background:#04211C;color:#E4EE2D;border-color:#04211C}.meta{margin-left:auto;display:flex;gap:18px;font-size:13px}.meta b{display:block;font-size:16px}
-.edit{border:0;background:#E4EE2D;border-radius:99px;padding:8px 14px;font:800 13px inherit;cursor:pointer}
-main{max-width:1180px;margin:0 auto;padding:20px 16px 60px}section{display:none}section.on{display:block}
-.phone{width:min(430px,100%);margin:0 auto;background:#fff;border:3px solid #111;border-radius:38px;overflow:hidden;box-shadow:0 18px 50px #0003}
+*{box-sizing:border-box}body{margin:0;background:#ECEDEA;color:#04211C;font:14px/1.4 "Work Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+header{position:sticky;top:0;z-index:9;background:rgba(236,237,234,.92);backdrop-filter:blur(10px);display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 14px;border-bottom:1px solid #d4d8cc}
+header b{font-size:15px;font-weight:800;letter-spacing:-.2px;margin-right:4px;white-space:nowrap}.tab{border:1px solid #b9beb0;background:#fff;border-radius:99px;padding:5px 13px;font:600 13px inherit;cursor:pointer;transition:all .18s ease}.tab:hover{border-color:#04211C}
+.tab.on{background:#04211C;color:#E4EE2D;border-color:#04211C}.meta{margin-left:auto;display:flex;gap:16px;font-size:11px;color:#43514b}.meta b{display:block;font-size:13px;color:#04211C}
+.edit{border:0;background:#E4EE2D;border-radius:99px;padding:5px 12px;font:800 12px inherit;cursor:pointer;transition:all .18s ease}.edit:hover{filter:brightness(.96)}
+main{max-width:1120px;margin:0 auto;padding:16px 14px 56px}section{display:none}section.on{display:block;animation:fade .22s ease}@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.phone{width:min(390px,100%);margin:0 auto;background:#fff;border:3px solid #111;border-radius:38px;overflow:hidden;box-shadow:0 18px 50px #0003}
 .ph{padding:14px 16px}.handle{font-weight:800;font-size:17px}.prow{display:flex;align-items:center;gap:22px;margin:12px 0}
 .av{width:76px;height:76px;border-radius:50%;background:conic-gradient(#E4EE2D,#076653,#04211C,#E4EE2D);display:grid;place-items:center;color:#fff;font:32px Anton}
 .nums{display:flex;gap:26px;text-align:center}.nums b{display:block;font-size:17px}.nums span{font-size:12px}
@@ -17,7 +17,7 @@ main{max-width:1180px;margin:0 auto;padding:20px 16px 60px}section{display:none}
 .tile a{position:absolute;inset:0;z-index:2}.tile em{position:absolute;left:6px;bottom:5px;z-index:3;color:#fff;font:700 11px sans-serif;text-shadow:0 0 4px #000}
 .plan{aspect-ratio:3/4;border-radius:4px;color:#fff;padding:10px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
 .plan .em{font-size:38px}.plan h3{margin:0;font:24px/1 Anton;text-transform:uppercase}.plan small{background:#E4EE2D;color:#04211C;font-weight:800;border-radius:99px;padding:2px 8px;align-self:flex-start}
-h2{font:26px Anton;text-transform:uppercase;letter-spacing:.5px;margin:34px 0 14px}
+h2{font:21px Anton;text-transform:uppercase;letter-spacing:.5px;margin:34px 0 14px}
 .board{display:grid;grid-template-columns:repeat(6,minmax(175px,1fr));gap:12px;overflow-x:auto;padding-bottom:8px}
 .col{background:#f7f8f2;border:1px solid #d4d8cc;border-radius:16px;padding:10px;min-height:180px}.col>h3{margin:2px 4px 10px;font-size:13px;text-transform:uppercase}
 .card{background:#fff;border-radius:14px;overflow:hidden;margin-bottom:10px;box-shadow:0 2px 10px #0001}.card .plan{border-radius:0}
@@ -41,9 +41,9 @@ body.editing [contenteditable]{outline:2px dashed #076653;border-radius:6px}
 button:disabled{opacity:.45;cursor:default}
 dialog{border:0;border-radius:16px;padding:12px;max-width:min(440px,94vw)}dialog img{width:100%;display:block;margin-bottom:8px;border-radius:8px}
 .note{font-size:13px;margin:0 0 14px}
-@media(max-width:700px){header{position:static;gap:6px;padding:10px}header b{width:100%}.tab{padding:6px 11px;font-size:13px}.meta{width:100%;margin:0;justify-content:space-between}.board{grid-template-columns:repeat(6,170px)}}
+@media(max-width:700px){header{gap:5px;padding:8px 10px}header b{font-size:14px}.tab{padding:4px 10px;font-size:12px}.meta{width:100%;margin:2px 0 0;justify-content:space-between;gap:10px}.board{grid-template-columns:repeat(6,170px)}}
 </style></head><body>
-<header><b id="brand">Marketing · Insta Totem</b><select id="perfil" aria-label="Perfil" style="border:1px solid #b9beb0;background:#fff;border-radius:99px;padding:8px 14px;font:600 15px inherit;cursor:pointer"><option value="totem">Insta Totem · eventos</option><option value="gifts">InstaGifts · presentes</option></select>
+<header><b id="brand">Owen · InstaTotem</b><select id="perfil" aria-label="Conta" style="border:1px solid #b9beb0;background:#fff;border-radius:99px;padding:5px 10px;font:600 13px inherit;cursor:pointer;transition:border-color .18s ease"><option value="totem">InstaTotem</option><option value="gifts">InstaGifts</option><option value="fued">Fued Psi</option><option value="sysmap">SysMap</option><option value="triggo">Triggo</option><option value="paze">Paze</option><option value="oabat">OABat</option><option value="blackfinance">Black Finance</option></select>
 <button class="tab on" data-t="board">Board</button><button class="tab" data-t="plan">Planejamento</button><button class="tab" data-t="rel">Relatório</button><div class="meta" id="meta"></div>
 <a class="edit" href="https://wa.me/5516991883915" target="_blank" rel="noopener" style="text-decoration:none;color:#04211C">WhatsApp</a>
 <button class="edit" id="editBtn">✎ André</button></header>
