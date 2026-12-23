@@ -24,27 +24,22 @@ const links=x=>{const a=[];if(x.slides.length)a.push(`<button data-slides="${esc
 const card=x=>`<div class="card"><div class="thumb">${cover(x)}</div><div class="mid"><div class="dt">${dm(x.date)} · ${esc(x.title)}</div><p class="cap">${esc(x.caption)}</p>${links(x)}</div><div class="ap" data-post="${esc(x.id)}"></div></div>`;
 
 // ---- page ----
-function phone(preview){return `<div class="ph"><div class="handle">‹ ${esc(CLIENT.handle)}</div>
-<div class="prow"><div class="av">${esc(PROFILES[perfil].avatar)}</div><div class="nums"><span><b>${CLIENT.posts??"—"}</b>posts</span><span><b>${CLIENT.followers??"—"}</b>seguidores</span><span><b>${CLIENT.following??"—"}</b>seguindo</span></div></div>
-<div class="bio"><b>${esc(CLIENT.name)}</b>\n${esc(CLIENT.bio)}</div>
-<div class="hl">${PROFILES[perfil].highlights.map(h=>`<div><i>${h[0]}</i>${esc(h[1])}</div>`).join("")}</div></div>
-<div class="grid">${preview?byDate.filter(x=>x.date>=today).reverse().map(x=>cover(x,"<small>"+dm(x.date)+"</small>")).join(""):""}${published.slice(0,12).map(tile).join("")}</div>`}
+function bioHtml(){return esc(CLIENT.bio).replace("@instatotemgifts",'<a href="https://www.instagram.com/instatotemgifts/" target="_blank" rel="noopener">@instatotemgifts</a>').replace("linktr.ee/instatotem",'<a href="https://linktr.ee/instatotem" target="_blank" rel="noopener">linktr.ee/instatotem</a>')}
+function avatarHtml(){const a=PROFILES[perfil].avatar;return a==="logo"
+ ?`<div class="av"><div class="lg">INSTA<br><em>TOTEM</em><small>FOTOGRÁFICO</small></div></div>`
+ :`<div class="av plain">${esc(a)}</div>`}
+function phone(preview){return `<div class="ph"><div class="handle"><span class="chev">‹</span><span>${esc(CLIENT.handle)}</span><span class="dots">···</span></div>
+<div class="prow">${avatarHtml()}<div class="nums"><div class="nm">${esc(CLIENT.name)}</div><div class="row"><span><b>${CLIENT.posts??"—"}</b>posts</span><span><b>${CLIENT.followers??"—"}</b>followers</span><span><b>${CLIENT.following??"—"}</b>following</span></div></div></div>
+<div class="bio">${bioHtml()}</div>
+<div class="acts"><span>Following ▾</span><a href="https://wa.me/5516991883915" target="_blank" rel="noopener">Message</a><a href="https://wa.me/5516991883915" target="_blank" rel="noopener">Contact</a><span class="sq">＋</span></div>
+<div class="hl">${PROFILES[perfil].highlights.map(h=>`<div><i><b>${esc(h[0])}</b></i>${esc(h[1])}</div>`).join("")}</div></div>
+<div class="icons"><span class="on">▦</span><span>▷</span><span>⇄</span><span>◎</span></div>
+<div class="grid">${preview?byDate.filter(x=>x.date>=today).reverse().map(x=>cover(x,true)).join(""):""}${published.slice(0,12).map(tile).join("")}</div>`}
 function render(){
 $("phone1").innerHTML=phone(false);$("phone2").innerHTML=phone(true);
 
 
 
-// calendar: month of the next planned post (or of the last one)
-const ref=((next||byDate[byDate.length-1]||{}).date||today), Y=+ref.slice(0,4), M=+ref.slice(5,7);
-$("month").textContent=MONTHS[M-1]+" "+Y;
-let cal=["D","S","T","Q","Q","S","S"].map(d=>`<div><b>${d}</b></div>`).join("")+"<div></div>".repeat(new Date(Date.UTC(Y,M-1,1)).getUTCDay());
-for(let d=1,n=new Date(Date.UTC(Y,M,0)).getUTCDate();d<=n;d++){
-  const iso=`${ref.slice(0,7)}-${String(d).padStart(2,"0")}`, x=byDate.find(p=>p.date===iso), t=iso===today?" today":"";
-  cal+=x?`<div class="has${t}" style="background:${x.bg}">${d}<b>${esc(x.title)}</b></div>`:`<div class="${t.trim()}">${d}</div>`;
-}
-$("cal").innerHTML=cal;
-
-const views=published.filter(p=>p.icon==="▶"&&p.value!=null).sort((a,b)=>b.value-a.value);
 $("kpis").innerHTML=[[CLIENT.followers??"—","seguidores em "+dm(CLIENT.asOf)],[CLIENT.posts??"—","posts"],[views[0]?views[0].value:"—","top views"],[CLIENT.medianLikes==null?"—":"♥ "+CLIENT.medianLikes,"mediana likes"]].map(k=>`<div><span>${k[1]}</span><b>${k[0]}</b></div>`).join("");
 $("bars").innerHTML=views.length?views.slice(0,5).map(p=>`<div class="bar"><span>${esc(p.title)}</span><b>▶ ${p.value}</b></div>`).join(""):'<p class="note">Sem métricas ainda.</p>';
 $("prova").innerHTML=views.slice(0,4).map(tile).join("");
