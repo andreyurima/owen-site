@@ -45,7 +45,7 @@ function bioLinkHtml(){const l=CLIENT.bioLink;if(!l)return"";
 function avatarHtml(){const a=PROFILES[perfil].avatar;return a==="logo"
  ?`<div class="av"><div class="lg">INSTA<br><em>TOTEM</em><small>FOTOGRÁFICO</small></div></div>`
  :`<div class="av plain">${esc(a)}</div>`}
-function phone(preview){const P=PROFILES[perfil];if(plataforma!=="instagram")return `<div class="ph"><div class="handle"><span class="chev">‹</span><span>${esc(platLabel())}</span><span class="dots">···</span></div><div class="platEmpty"><b>${esc(platLabel())} ainda não conectado</b><p>Studio Multi Premium pronto para até 4 contas/plataformas. Zero posts, métricas ou seguidores inventados nesta plataforma.</p><p>Planejamento desta plataforma aparece aqui depois da conexão e do sim.</p></div></div>`;return `<div class="ph"><div class="handle"><span class="chev">‹</span><span>${esc(CLIENT.handle)}</span><span class="dots">···</span></div>
+function phone(preview){const P=PROFILES[perfil];if(plataforma!=="instagram")return `<div class="ph"><div class="handle"><span class="chev">‹</span><span>${esc(platLabel())}</span><span class="dots">···</span></div><div class="platEmpty"><b>${esc(platLabel())} ainda não conectado</b><p>Pacote Multi: até 4 contas/plataformas. Zero posts, métricas ou seguidores inventados nesta plataforma.</p><p>Planejamento desta plataforma aparece aqui depois da conexão e do sim.</p></div></div>`;return `<div class="ph"><div class="handle"><span class="chev">‹</span><span>${esc(CLIENT.handle)}</span><span class="dots">···</span></div>
 <div class="prow">${avatarHtml()}<div class="nums"><div class="nm">${esc(CLIENT.name)}</div><div class="row"><span><b>${num(CLIENT.posts)}</b>publicações</span><span><b>${num(CLIENT.followers)}</b>seguidores</span><span><b>${num(CLIENT.following)}</b>seguindo</span></div></div></div>
 <div class="bio">${bioHtml()}</div>${bioLinkHtml()}
 <div class="acts"><a href="https://www.instagram.com/${esc(CLIENT.handle)}/" target="_blank" rel="noopener">Following ▾</a><a href="${esc(CLIENT.messageUrl)}" target="_blank" rel="noopener">Message</a>${CLIENT.contactUrl?`<a href="${esc(CLIENT.contactUrl)}" target="_blank" rel="noopener">Contact</a>`:""}</div>
@@ -62,7 +62,7 @@ $("kpis").innerHTML=[[num(CLIENT.followers),"seguidores em "+dm(CLIENT.asOf)],[n
 $("relExtra").innerHTML=CLIENT.relHtml||"";
 $("bars").innerHTML=views.length?views.slice(0,5).map(p=>`<div class="bar"><span>${esc(p.author?"@"+p.author+" · ":"")}${dm(p.date)} · ${esc((p.caption||p.title||"").split("\n")[0].slice(0,60))}</span><b>▶ ${num(p.views)}</b></div>`).join(""):'<p class="note">Sem views próprias retornadas pelo Instagram nesta leitura.</p>';
 $("prova").innerHTML=views.slice(0,3).map(tile).join("");
-const platPlan=byDate.filter(x=>planPlat(x)===plataforma);$("appr").innerHTML=platPlan.length?platPlan.map(card).join(""):'<p class="note">Nenhum rascunho nesta plataforma ainda. Toque em Novo post para criar no Owen Studio.</p>';const nt=$("note");if(nt)nt.textContent="Studio Multi Premium · "+platLabel()+" · toque num post do Planejamento para abrir o Owen Studio: ajustar, Canva, aprovar e publicar com gate.";
+const platPlan=byDate.filter(x=>planPlat(x)===plataforma);$("appr").innerHTML=platPlan.length?platPlan.map(card).join(""):'<p class="note">Nenhum rascunho nesta plataforma ainda. Toque em Novo post para criar no Owen Studio.</p>';const nt=$("note");if(nt)nt.textContent="Pacote Multi · "+platLabel()+" · toque num post do Planejamento para abrir o Owen Studio: ajustar, Canva, aprovar e publicar com gate.";
 }
 // ---- in-page post view (exact caption/data, link out only via Ver no Instagram) ----
 function openPost(code){const p=published.find(x=>x.code===code);if(!p)return;
@@ -90,7 +90,7 @@ function persistKey(k){keyPersisted=false;if(!k)return;
 function storedKey(){for(const s of [localStorage,sessionStorage]){try{const v=s.getItem(keyName);if(v)return v}catch(e){}}return ""}
 if(!key)key=storedKey();
 persistKey(key);
-document.getElementById("perfil").value=perfil;document.getElementById("plataforma").value=plataforma;document.title="Owen Studio Multi Premium · @"+CLIENT.handle;
+document.getElementById("perfil").value=perfil;document.getElementById("plataforma").value=plataforma;document.title="Owen Studio · @"+CLIENT.handle;
 function show(t){t=String(t||"").split("&")[0];if(t==="aprovar")t="plan";if(!["board","plan","rel"].includes(t))t="board";const b=document.querySelector(`.tab[data-t="${t}"]`);if(!b)return;
   document.querySelectorAll(".tab,section").forEach(e=>e.classList.remove("on"));b.classList.add("on");$(t).classList.add("on");history.replaceState(null,"",location.pathname+location.search+"#"+t+(perfil!==DEFAULT_PERFIL?"&perfil="+perfil:"")+(plataforma!=="instagram"?"&plataforma="+plataforma:"")+((key&&!keyPersisted)?"&k="+encodeURIComponent(key):""));scrollTo(0,0)}
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>show(b.dataset.t)));
@@ -187,7 +187,7 @@ ${x.slides&&x.slides.length?`<button type="button" class="btn ghost" data-slides
 <div class="row"><label>Legenda</label><div class="v"><textarea id="sh-caption" placeholder="Legenda pendente">${esc(x.caption||"")}</textarea></div></div>
 <div class="row"><label>Canva</label><div class="v"><input id="sh-canva" value="${esc(x.canva||"")}" placeholder="Link do design no Canva"></div></div>
 <div class="row"><label>Assets</label><div class="v"><span class="chip">${x.cover?"Capa pronta":"Sem capa"}</span><span class="chip">${(x.slides||[]).length} tela${(x.slides||[]).length===1?"":"s"}</span>${x.canva?'<span class="chip">Canva ligado</span>':""}</div></div>
-<div class="row"><label>Conta</label><div class="v"><span class="chip">@${esc(CLIENT.handle)}</span><span class="chip">${esc((PLATFORMS.find(p=>p[0]===(x.platform||"instagram"))||[])[1]||"Instagram")}</span><span class="chip">Multi Premium</span></div></div>
+<div class="row"><label>Conta</label><div class="v"><span class="chip">@${esc(CLIENT.handle)}</span><span class="chip">${esc((PLATFORMS.find(p=>p[0]===(x.platform||"instagram"))||[])[1]||"Instagram")}</span><span class="chip">Multi</span></div></div>
 </div></div>
 <div class="sh-actions"><button type="button" class="btn save" data-sheet-save>Salvar ajustes</button>
 <button type="button" class="btn ghost" data-sheet-reset>Desfazer ajustes</button></div>

@@ -14,13 +14,13 @@ window.PROFILES={
    "medianLikes": null,
    "asOf": "2026-12-23",
    "approver": "André",
-   "planTier": "Studio Multi Premium",
+   "planTier": "Studio Multi",
    "platforms": [{"id":"instagram","label":"Instagram","connected":true,"handle":"@owenstrategy"},{"id":"linkedin","label":"LinkedIn","connected":false},{"id":"facebook","label":"Facebook","connected":false},{"id":"tiktok","label":"TikTok","connected":false},{"id":"youtube","label":"YouTube","connected":false}],
    "bio": "fazendo pequenos, médios e grandes negócios voarem ainda mais alto.",
    "bioLink": null,
    "messageUrl": "https://www.instagram.com/owenstrategy/",
    "contactUrl": null,
-   "relHtml": "<div class=\"relSec\"><h3>Preços Owen Studio</h3>\n<div class=\"price\"><span><b>Owen Presença</b> · entrada 30 dias</span><b>R$900</b></div>\n<div class=\"price\"><span><b>Studio Essencial</b> · 1 conta, 8 posts/mês</span><b>R$990/mês</b></div>\n<div class=\"price\"><span><b>Studio Pro</b> · até 2 contas/plataformas, 12 posts</span><b>R$1.490/mês</b></div>\n<div class=\"price multi\"><span><b>Studio Multi Premium</b> · até 4 contas/plataformas, 20 posts/mês, relatório semanal, prioridade</span><b>R$2.490/mês</b></div>\n<p class=\"note\" style=\"margin-left:0\">Serviço feito para você, não login de ferramenta. Sem promessa de venda. Publica só com aprovação. Auto-publicação só depois da aprovação Meta; antes, pacote aprovado + lembrete.</p>\n<h3>Meta desafiadora</h3>\n<p><b>5 entradas pagas</b> = R$4.500, payback do investimento em IA.<br>\n<span style=\"color:#737373\">31/01/2027: 3 pagantes · 31/03: 10 pagantes, MRR R$12.900 · 30/06: 15 pagantes, MRR R$20.350 · 31/12: 20–22 pagantes, rumo a R$1.000/dia.</span></p>\n<p>Pix provado hoje: <b>R$0</b> · Plano desta conta: <b>Studio Multi Premium</b>. Plataformas: Instagram conectado (@owenstrategy, posts e legendas exatos). LinkedIn/Facebook/TikTok/YouTube ainda não conectados, zero posts inventados.</p></div>"
+   "relHtml": "<div class=\"relSec\"><h3>Preços Owen Studio</h3>\n<div class=\"price\"><span><b>Owen Presença</b> · entrada 30 dias</span><b>R$900</b></div>\n<div class=\"price\"><span><b>Studio Essencial</b> · 1 conta, 8 posts/mês</span><b>R$990/mês</b></div>\n<div class=\"price\"><span><b>Studio Pro</b> · até 2 contas/plataformas, 12 posts</span><b>R$1.490/mês</b></div>\n<div class=\"price multi\"><span><b>Studio Multi</b> · até 4 contas/plataformas, 20 posts/mês, relatório semanal, prioridade</span><b>R$2.490/mês</b></div>\n<p class=\"note\" style=\"margin-left:0\">Serviço feito para você, não login de ferramenta. Sem promessa de venda. Publica só com aprovação. Auto-publicação só depois da aprovação Meta; antes, pacote aprovado + lembrete.</p>\n<h3>Meta desafiadora</h3>\n<p><b>5 entradas pagas</b> = R$4.500, payback do investimento em IA.<br>\n<span style=\"color:#737373\">31/01/2027: 3 pagantes · 31/03: 10 pagantes, MRR R$12.900 · 30/06: 15 pagantes, MRR R$20.350 · 31/12: 20–22 pagantes, rumo a R$1.000/dia.</span></p>\n<p>Pix provado hoje: <b>R$0</b> · Plano desta conta: <b>Studio Multi</b>. Plataformas: Instagram conectado (@owenstrategy, posts e legendas exatos). LinkedIn/Facebook/TikTok/YouTube ainda não conectados, zero posts inventados.</p></div>"
   },
   "plan": [
    {
@@ -60,7 +60,7 @@ window.PROFILES={
     "col": "Ideia",
     "emoji": "🦉",
     "bg": "linear-gradient(150deg,#0e3a4a,#1d4a33)",
-    "caption": "Essencial R$990/mês, Pro R$1.490, Multi Premium R$2.490. Serviço feito para você, não login de ferramenta.",
+    "caption": "Essencial R$990/mês, Pro R$1.490, Multi R$2.490. Serviço feito para você, não login de ferramenta.",
     "cover": "",
     "slides": [],
     "canva": ""

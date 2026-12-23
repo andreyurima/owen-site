@@ -257,7 +257,7 @@ document.getElementById("perfil").onchange=e=>{const p=e.target.value;const t=do
 load();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&API&&!LOCAL_APPR)load()});
 
-// Owen Multi premium: platform switcher, honest not-connected
+// Owen Multi: platform switcher, honest not-connected
 (function(){var s=document.getElementById('plataforma');if(!s)return;var q=new URLSearchParams(location.hash.slice(1));var p=q.get('plataforma');if(p&&[...s.options].some(o=>o.value===p))s.value=p;
 function paintPlat(){var v=s.value,n=document.getElementById('platNote');if(v==='instagram'){n.innerHTML='';return}
 n.innerHTML='<div class="platNote"><b>'+s.options[s.selectedIndex].text+' · ainda não conectado</b>Plano Multi inclui até 4 contas/plataformas. Conectar esta plataforma no onboarding libera Planejamento, Owen Studio e Relatório dela aqui. Nenhum post ou métrica inventado.</div>'}

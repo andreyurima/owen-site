@@ -254,7 +254,7 @@ $("sheet").addEventListener("close",()=>{sheetId=""});
 $("editBtn").onclick=()=>{const on=document.body.classList.toggle("editing");document.querySelectorAll(".cap").forEach(p=>p.contentEditable=on);$("editBtn").textContent=on?"✓":"✎"};
 document.getElementById("perfil").onchange=e=>{const p=e.target.value;const t=document.querySelector(".tab.on").dataset.t;
  location.hash="#"+t+(p!==DEFAULT_PERFIL?"&perfil="+p:"")+(key?"&k="+encodeURIComponent(key):"");location.reload()};
-// ---- Premium Multi: platform switch, honest not-connected shells ----
+// ---- Multi: platform switch, honest not-connected shells ----
 const PLATS={instagram:"Instagram",linkedin:"LinkedIn",facebook:"Facebook",tiktok:"TikTok",youtube:"YouTube"};
 const platParam=(hashParts0.find(p=>p.startsWith("plataforma="))||"").slice(11);
 const PLAT=PLATS[platParam]?platParam:"instagram";
