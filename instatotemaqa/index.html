@@ -32,50 +32,33 @@ h2{font:26px Anton;text-transform:uppercase;letter-spacing:.5px;margin:34px 0 14
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:28px}
 .kpis div{background:#fff;border-radius:16px;padding:16px}.kpis b{display:block;font-size:34px}.kpis span{opacity:.65;font-size:13px}
 body.editing [contenteditable]{outline:2px dashed #076653;border-radius:6px}
-@media(max-width:700px){.meta{display:none}.board{grid-template-columns:repeat(6,170px)}}
+.tile img,.plan img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.plan img~*{position:relative;z-index:1}
+.cal .today{outline:3px solid #076653;outline-offset:-3px}
+.appr{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.ap{padding:0 10px 10px;font-size:12px}.ap .who{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.ap .st{margin:6px 0 0;font-weight:600}.ap textarea{width:100%;margin-top:6px;border:1px solid #999;border-radius:8px;padding:6px;font:13px inherit}
+.links{display:flex;gap:8px;padding:0 10px 10px;flex-wrap:wrap}.links a,.links button{border:1px solid #999;background:#fff;color:#04211C;border-radius:99px;padding:5px 12px;font:600 12px inherit;text-decoration:none;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+dialog{border:0;border-radius:16px;padding:12px;max-width:min(440px,94vw)}dialog img{width:100%;display:block;margin-bottom:8px;border-radius:8px}
+.note{font-size:13px;margin:0 0 14px}
+@media(max-width:700px){header{position:static;gap:6px;padding:10px}header b{width:100%}.tab{padding:6px 11px;font-size:13px}.meta{width:100%;margin:0;justify-content:space-between}.board{grid-template-columns:repeat(6,170px)}}
 </style></head><body>
 <header><b>Marketing · Insta Totem</b>
-<button class="tab on" data-t="board">Board</button><button class="tab" data-t="plan">Planejamento</button><button class="tab" data-t="rel">Relatório</button>
-<div class="meta"><span>Last Post<b>Feedback ♥ 11</b></span><span>Next Post<b>XV 👑</b></span><span>Followers<b>747</b></span></div>
+<button class="tab on" data-t="board">Board</button><button class="tab" data-t="plan">Planejamento</button><button class="tab" data-t="rel">Relatório</button><button class="tab" data-t="aprovar">Para aprovar</button>
+<div class="meta" id="meta"></div>
 <button class="edit" id="editBtn">✎ André</button></header>
 <main>
 <section id="board" class="on"><div class="phone" id="phone1"></div></section>
 <section id="plan"><div class="phone" id="phone2"></div>
 <h2>Produção</h2><div class="board" id="cols"></div>
-<h2>Janeiro</h2><div class="cal" id="cal"></div></section>
+<h2 id="month"></h2><div class="cal" id="cal"></div></section>
 <section id="rel">
-<div class="kpis"><div><b>747</b><span>seguidores</span></div><div><b>98</b><span>posts</span></div><div><b>743</b><span>top views</span></div><div><b>♥ 11</b><span>mediana likes</span></div></div>
+<div class="kpis" id="kpis"></div>
 <h2>Top posts · views</h2><div class="bars" id="bars"></div>
-<h2>Prova</h2><div class="top" id="top"></div></section>
+<h2>Prova</h2><div class="top" id="prova"></div></section>
+<section id="aprovar"><h2>Para aprovar</h2><p class="note" id="note"></p><div class="appr" id="appr"></div></section>
 </main>
-<script>
-const POSTS=[["DhQUGJPm-eP","p","♥ 11"],["DhGsBcroXxC","reel","▶ 155"],["DhBqTM3odsu","reel","▶ 284"],["DgyLAkCE41B","p","♥ 13"],["Dgdk_yQoSIM","reel","▶ 698"],["DgQq-wBm6pU","p","♥ 13"],["DgI80jPIPxW","reel","▶ 263"],["Df8Bnkjop0G","reel","▶ 177"],["DfpzkjboVBI","reel","▶ 119"],["DfXg4DDoOrB","reel","▶ 143"],["DfF-5QJo1WY","reel","▶ 237"],["Dezv5o7I79v","reel","▶ 743"]];
-const PLAN=[{d:6,t:"XV",e:"👑",c:"Em revisão",bg:"linear-gradient(150deg,#04211C,#0a5c46 55%,#E4EE2D)",cap:"Seu XV com totem, plataforma 360° e arcos LED ✨ Chama no WhatsApp 📲"},
-{d:8,t:"Casamento",e:"💍",c:"Produzindo",bg:"linear-gradient(150deg,#1a1a2e,#7b2d5b 55%,#ffb3c8)",cap:"Casamento inesquecível, memória que vai pra casa 💍"},
-{d:13,t:"Corporativo",e:"🥂",c:"Produzindo",bg:"linear-gradient(150deg,#04211C,#104238 55%,#E4EE2D)",cap:"Confraternização da empresa com experiência completa 🥂"},
-{d:15,t:"Formatura",e:"🎓",c:"Ideia",bg:"linear-gradient(150deg,#0d1b4c,#2456a6 55%,#9fd8ff)",cap:"Formatura merece registro à altura 🎓"},
-{d:20,t:"Feedback",e:"💚",c:"Ideia",bg:"linear-gradient(150deg,#2d4a00,#6a9a00 55%,#E4EE2D)",cap:"Quem viveu, recomenda 💚"},
-{d:22,t:"Adicionais",e:"🎁",c:"Ideia",bg:"linear-gradient(150deg,#4a1a00,#c25e00 55%,#ffd23f)",cap:"Polaroides, botões e kits pra levar pra casa 🎁"},
-{d:27,t:"Bastidores",e:"📸",c:"Ideia",bg:"linear-gradient(150deg,#111,#3a3a3a 55%,#E4EE2D)",cap:"Bastidores de um evento Insta Totem 📸"},
-{d:29,t:"Orçamento",e:"📲",c:"Ideia",bg:"linear-gradient(150deg,#04211C,#076653 55%,#E4EE2D)",cap:"Data aberta? Pede orçamento no WhatsApp 📲"}];
-const COLS=["Ideia","Produzindo","Em revisão","Pronta","Agendada","No ar"];
-const tile=p=>`<div class="tile"><iframe loading="lazy" src="https://www.instagram.com/${p[1]}/${p[0]}/embed/"></iframe><a href="https://www.instagram.com/${p[1]}/${p[0]}/" target="_blank" rel="noopener"></a><em>${p[2]}</em></div>`;
-const cover=(x,tag="")=>`<div class="plan" style="background:${x.bg}"><span class="em">${x.e}</span>${tag}<h3>${x.t}</h3></div>`;
-function phone(preview){return `<div class="ph"><div class="handle">‹ instatotemaqa</div>
-<div class="prow"><div class="av">IT</div><div class="nums"><span><b>98</b>posts</span><span><b>747</b>seguidores</span><span><b>529</b>seguindo</span></div></div>
-<div class="bio"><b>Insta Totem</b>\n📸 Totem Fotográfico | Plataforma 360° | Arcos LED\n📍 Araraquara - SP e Região\n🔗 linktr.ee/instatotem</div>
-<div class="hl"><div><i>📸</i>Eventos</div><div><i>💍</i>Casamentos</div><div><i>👑</i>XV</div><div><i>🥂</i>Corporativo</div></div></div>
-<div class="grid">${preview?PLAN.slice(0,6).map(x=>cover(x,"<small>próximo</small>")).join(""):""}${POSTS.map(tile).join("")}</div>`}
-phone1.innerHTML=phone(false);phone2.innerHTML=phone(true);
-cols.innerHTML=COLS.map(c=>`<div class="col"><h3>${c}</h3>${PLAN.filter(x=>x.c===c).map(x=>`<div class="card">${cover(x)}<p class="cap">${x.cap}</p><div class="row"><span>👤 Gustavo</span><span><button class="sim">Sim</button> <button class="aj">Ajuste</button></span></div></div>`).join("")}</div>`).join("");
-let calHtml=["D","S","T","Q","Q","S","S"].map(d=>`<div><b>${d}</b></div>`).join("")+"<div></div>".repeat(5);
-for(let d=1;d<=31;d++){const x=PLAN.find(p=>p.d===d);calHtml+=x?`<div class="has" style="background:${x.bg}">${d}<b>${x.t}</b></div>`:`<div>${d}</div>`}
-cal.innerHTML=calHtml;
-const TOP=[["Casamento",743],["XV Lara",698],["XV Lívia",284],["Evento",263],["Evento",237]];
-bars.innerHTML=TOP.map(t=>`<div class="bar"><span>${t[0]}</span><i style="width:${t[1]/743*100}%"></i><b>▶ ${t[1]}</b></div>`).join("");
-top.innerHTML=[POSTS[11],POSTS[4],POSTS[2],POSTS[6]].map(tile).join("");
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab,section").forEach(e=>e.classList.remove("on"));b.classList.add("on");document.getElementById(b.dataset.t).classList.add("on");location.hash=b.dataset.t});
-if(location.hash){const b=document.querySelector(`[data-t="${location.hash.slice(1)}"]`);if(b)b.click()}
-document.addEventListener("click",e=>{if(e.target.matches(".sim,.aj")){e.target.parentElement.querySelectorAll("button").forEach(x=>x.classList.remove("done"));e.target.classList.add("done")}});
-editBtn.onclick=()=>{const on=document.body.classList.toggle("editing");document.querySelectorAll(".cap").forEach(p=>p.contentEditable=on);editBtn.textContent=on?"✓ Editando":"✎ André"};
-</script></body></html>
+<dialog id="slides"></dialog>
+<script src="data.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script></body></html>

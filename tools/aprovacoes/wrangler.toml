@@ -1,0 +1,11 @@
+name = "owen-aprovacoes"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+
+[vars]
+ORIGIN = "https://andreyurima.github.io"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "owen-aprovacoes"
+database_id = "FILL_AFTER_CREATE"
