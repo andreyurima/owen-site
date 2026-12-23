@@ -3,7 +3,7 @@
 *{box-sizing:border-box}body{margin:0;background:#fff;color:#000;font:14px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 header{position:sticky;top:0;z-index:9;min-height:44px;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);display:flex;align-items:center;gap:2px;padding:0 12px;border-bottom:1px solid #dbdbdb;max-width:470px;margin:0 auto}
 header b{font-size:13px;font-weight:700;letter-spacing:-.2px}
-#perfil{border:0;background:transparent;font:600 13px inherit;color:#737373;cursor:pointer;padding:4px 2px;max-width:104px}
+#perfil,#plataforma{border:0;background:transparent;font:600 13px inherit;color:#737373;cursor:pointer;padding:4px 2px;max-width:104px}
 .tab{border:0;background:transparent;border-radius:8px;padding:5px 7px;font:600 12px inherit;color:#737373;cursor:pointer}
 .tab.on{background:#efefef;color:#000}.sp{flex:1}
 #editBtn{border:0;background:transparent;font-size:13px;color:#737373;cursor:pointer;padding:5px}
@@ -109,11 +109,11 @@ header>*{min-width:0}select{flex:0 1 auto;text-overflow:ellipsis}
 .pv-link{margin:12px 14px 16px}.pv-link a{color:#00376b;font-weight:600;text-decoration:none}
 .relSec{padding:0 16px}.relSec h3{font-size:15px;margin:20px 0 8px}
 .price{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #efefef;font-size:14px}
-</style></head><body>
-<header><b>Owen</b><select id="perfil" aria-label="Conta"><option value="sysmap">@sysmapsolutions</option></select><span class="sp"></span>
+.platNote{margin:14px 16px;padding:14px;border:1px solid #dbdbdb;border-radius:12px;color:#262626}.platNote b{display:block;margin-bottom:4px}</style></head><body>
+<header><b>Owen</b><select id="perfil" aria-label="Conta"><option value="sysmap">@sysmapsolutions</option></select><select id="plataforma" aria-label="Plataforma"><option value="instagram">Instagram</option><option value="linkedin">LinkedIn</option><option value="facebook">Facebook</option><option value="tiktok">TikTok</option><option value="youtube">YouTube</option></select><span class="sp"></span>
 <button type="button" class="tab on" data-t="board">Board</button><button type="button" class="tab" data-t="plan">Planejamento</button><button type="button" class="tab" data-t="rel">Relatório</button>
 <button type="button" id="editBtn" title="Editar legendas">✎</button></header>
-<main>
+<main><div id="platNote"></div>
 <section id="board" class="on"><div id="phone1"></div></section>
 <section id="plan"><div id="phone2"></div>
 <button type="button" id="newPost">＋ Novo post</button>
@@ -125,6 +125,6 @@ header>*{min-width:0}select{flex:0 1 auto;text-overflow:ellipsis}
 <dialog id="slides"></dialog>
 <dialog id="postview" aria-label="Post"></dialog>
 <dialog id="sheet" aria-label="Editar post"></dialog>
-<script src="data.js?v=20261223f"></script>
-<script src="config.js?v=20261223f"></script>
-<script src="app.js?v=20261223f"></script></body></html>
+<script src="data.js?v=20261223multi"></script>
+<script src="config.js?v=20261223multi"></script>
+<script src="app.js?v=20261223multi"></script></body></html>

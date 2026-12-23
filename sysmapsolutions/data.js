@@ -10,7 +10,7 @@ window.PROFILES={
    "posts": 14,
    "followers": 2060,
    "following": 656,
-   "medianLikes": null,
+   "medianLikes": 32.5,
    "asOf": "2026-12-23",
    "approver": "responsável SysMap [a nomear]",
    "bio": "Liderando a transformação digital e revolucionando os negócios dos nossos clientes.",
@@ -20,7 +20,7 @@ window.PROFILES={
    },
    "messageUrl": "https://www.instagram.com/sysmapsolutions/",
    "contactUrl": "https://content.sysmap.com.br/bio",
-   "relHtml": "<div class=\"relSec\"><h3>Notas</h3>\n<p>Aprovador a nomear · 3 rascunhos de janeiro em Ideia, 0 aprovados, legenda e capa pendentes — nada inventado, nada publicado/enviado.</p></div>"
+   "relHtml": "<div class=\"relSec\"><h3>Owen Studio · Multi premium</h3><div class=\"price\"><span>Studio Multi · até 4 contas/plataformas · 20 posts/mês · Relatório semanal</span><b>R$ 2.490/mês</b></div><div class=\"price\"><span>Presença entry · primeiros 30 dias</span><b>R$ 900</b></div><p>Instagram @sysmapsolutions conectado neste app com posts e legendas exatos. LinkedIn, Facebook, TikTok e YouTube: ainda não conectado — sem posts ou métricas inventados. Cliente cria nada: sem conta de IA, Muse ou Canva; Owen produz, cliente aprova no Owen Studio.</p><h3>Notas</h3><p>Aprovador a nomear · 3 rascunhos de janeiro em Ideia, 0 aprovados, legenda e capa pendentes — nada inventado, nada publicado/enviado. Meta não configurado, zero agendado.</p></div>"
   },
   "plan": [
    {
