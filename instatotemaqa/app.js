@@ -5,11 +5,16 @@ const dm=iso=>+iso.slice(8,10)+"/"+iso.slice(5,7);
 const today=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo"}).format(new Date()); // YYYY-MM-DD
 const MONTHS=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
 const COLS=["Ideia","Produzindo","Em revisão","Pronta","Agendada","No ar"];
-const byDate=[...PLAN].sort((a,b)=>a.date.localeCompare(b.date));
-const published=[...POSTS].sort((a,b)=>b.date.localeCompare(a.date));
-const next=byDate.find(x=>x.date>=today);
+const hashParts0=location.hash.slice(1).split("&").filter(Boolean);
+const perfilParam=(hashParts0.find(p=>p.startsWith("perfil="))||"").slice(7);
+let perfil=PROFILES[perfilParam]?perfilParam:"totem";
+let CLIENT,PLAN,POSTS,byDate,published,next;
+function setProfile(p){perfil=PROFILES[p]?p:"totem";const P=PROFILES[perfil];CLIENT=P.client;PLAN=P.plan;POSTS=P.posts;
+ byDate=[...PLAN].sort((a,b)=>a.date.localeCompare(b.date));
+ published=[...POSTS].sort((a,b)=>b.date.localeCompare(a.date));
+ next=byDate.find(x=>x.date>=today);}
 const url=p=>`https://www.instagram.com/${p.type}/${p.code}/`;
-const metric=p=>p.icon+" "+p.value;
+const metric=p=>p.value==null?p.icon:p.icon+" "+p.value;
 
 // ---- cards ----
 const tile=p=>`<div class="tile">${p.cover?`<img src="${esc(p.cover)}" alt="${esc(p.title)}" loading="lazy">`:`<iframe loading="lazy" title="${esc(p.title)}" src="${url(p)}embed/"></iframe>`}<a href="${url(p)}" target="_blank" rel="noopener" aria-label="${esc(p.title)}"></a><em>${metric(p)}</em></div>`;
@@ -20,10 +25,11 @@ const card=x=>`<div class="card">${cover(x)}<p class="cap">${esc(x.caption)}</p>
 
 // ---- page ----
 function phone(preview){return `<div class="ph"><div class="handle">‹ ${esc(CLIENT.handle)}</div>
-<div class="prow"><div class="av">IT</div><div class="nums"><span><b>${CLIENT.posts}</b>posts</span><span><b>${CLIENT.followers}</b>seguidores</span><span><b>${CLIENT.following}</b>seguindo</span></div></div>
+<div class="prow"><div class="av">${esc(PROFILES[perfil].avatar)}</div><div class="nums"><span><b>${CLIENT.posts}</b>posts</span><span><b>${CLIENT.followers}</b>seguidores</span><span><b>${CLIENT.following}</b>seguindo</span></div></div>
 <div class="bio"><b>${esc(CLIENT.name)}</b>\n${esc(CLIENT.bio)}</div>
-<div class="hl"><div><i>📸</i>Eventos</div><div><i>💍</i>Casamentos</div><div><i>👑</i>XV</div><div><i>🥂</i>Corporativo</div></div></div>
-<div class="grid">${preview?byDate.filter(x=>x.date>=today).reverse().map(x=>cover(x,"<small>"+dm(x.date)+"</small>")).join(""):""}${published.map(tile).join("")}</div>`}
+<div class="hl">${PROFILES[perfil].highlights.map(h=>`<div><i>${h[0]}</i>${esc(h[1])}</div>`).join("")}</div></div>
+<div class="grid">${preview?byDate.filter(x=>x.date>=today).reverse().map(x=>cover(x,"<small>"+dm(x.date)+"</small>")).join(""):""}${published.slice(0,12).map(tile).join("")}</div>`}
+function render(){
 $("phone1").innerHTML=phone(false);$("phone2").innerHTML=phone(true);
 
 const last=published[0];
@@ -43,21 +49,25 @@ for(let d=1,n=new Date(Date.UTC(Y,M,0)).getUTCDate();d<=n;d++){
 }
 $("cal").innerHTML=cal;
 
-const views=published.filter(p=>p.icon==="▶").sort((a,b)=>b.value-a.value);
-$("kpis").innerHTML=[[CLIENT.followers,"seguidores em "+dm(CLIENT.asOf)],[CLIENT.posts,"posts"],[views[0].value,"top views"],["♥ "+CLIENT.medianLikes,"mediana likes"]].map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
+const views=published.filter(p=>p.icon==="▶"&&p.value!=null).sort((a,b)=>b.value-a.value);
+$("kpis").innerHTML=[[CLIENT.followers,"seguidores em "+dm(CLIENT.asOf)],[CLIENT.posts,"posts"],[views[0]?views[0].value:"—","top views"],["♥ "+CLIENT.medianLikes,"mediana likes"]].map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
 $("bars").innerHTML=views.slice(0,5).map(p=>`<div class="bar"><span>${esc(p.title)}</span><i style="width:${p.value/views[0].value*100}%"></i><b>▶ ${p.value}</b></div>`).join("");
 $("prova").innerHTML=views.slice(0,4).map(tile).join("");
 $("appr").innerHTML=byDate.map(card).join("");
 
+}
 // ---- tabs (the address can also carry the private key: #aprovar&k=CODE) ----
-const KEY="owen-approval-key:"+CLIENT.id;
+let KEY="owen-approval-key:instatotem";
 const parts=location.hash.slice(1).split("&").filter(Boolean);
 const found=parts.find(p=>p.startsWith("k="));
 let key=found?decodeURIComponent(found.slice(2)):"";
-try{if(key)localStorage.setItem(KEY,key);else key=localStorage.getItem(KEY)||""}catch(e){}
 let tab=parts.find(p=>!p.includes("="))||(found?"plan":"board");if(tab==="aprovar")tab="plan"; // Para aprovar lives inside Planejamento
+setProfile(perfil);KEY="owen-approval-key:"+CLIENT.id;
+try{if(key)localStorage.setItem(KEY,key);else key=localStorage.getItem(KEY)||""}catch(e){}
+document.getElementById("perfil").value=perfil;const brandName=perfil==="gifts"?"InstaGifts":"Insta Totem";$("brand").textContent="Marketing · "+brandName;document.title="Board · "+brandName;
+render();
 function show(t){const b=document.querySelector(`.tab[data-t="${CSS.escape(t)}"]`);if(!b)return;
-  document.querySelectorAll(".tab,section").forEach(e=>e.classList.remove("on"));b.classList.add("on");$(t).classList.add("on");history.replaceState(null,"","#"+t);scrollTo(0,0)}
+  document.querySelectorAll(".tab,section").forEach(e=>e.classList.remove("on"));b.classList.add("on");$(t).classList.add("on");history.replaceState(null,"","#"+t+(perfil!=="totem"?"&perfil="+perfil:""));scrollTo(0,0)}
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>show(b.dataset.t));
 history.replaceState(null,"",location.pathname+location.search); // take the key out of the address bar
 show(tab);
@@ -107,6 +117,8 @@ document.addEventListener("click",e=>{
   if("send" in b.dataset){const t=box.querySelector("textarea").value.trim();document.activeElement.blur();answer(id,"ajuste",t)}
 });
 $("editBtn").onclick=()=>{const on=document.body.classList.toggle("editing");document.querySelectorAll(".cap").forEach(p=>p.contentEditable=on);$("editBtn").textContent=on?"✓ Editando":"✎ André"};
+document.getElementById("perfil").onchange=e=>{const p=e.target.value;const t=document.querySelector(".tab.on").dataset.t;
+ location.hash="#"+t+(p!=="totem"?"&perfil="+p:"")+(key?"&k="+encodeURIComponent(key):"");location.reload()};
 load();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&API)load()});
-addEventListener("hashchange",()=>{if(/(^#|&)k=/.test(location.hash))location.reload();else show(location.hash.slice(1)==="aprovar"?"plan":location.hash.slice(1))});
+addEventListener("hashchange",()=>{if(/(^#|&)(k|perfil)=/.test(location.hash))location.reload();else show(location.hash.slice(1)==="aprovar"?"plan":location.hash.slice(1))});
