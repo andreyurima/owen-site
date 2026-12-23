@@ -9,13 +9,18 @@ const hashParts0=location.hash.slice(1).split("&").filter(Boolean);
 const perfilParam=(hashParts0.find(p=>p.startsWith("perfil="))||"").slice(7);
 const DEFAULT_PERFIL=Object.keys(PROFILES)[0];
 let perfil=PROFILES[perfilParam]?perfilParam:DEFAULT_PERFIL;
+const PLATFORMS=[["instagram","Instagram"],["linkedin","LinkedIn"],["facebook","Facebook"],["tiktok","TikTok"],["youtube","YouTube"]];
+const platParam=(hashParts0.find(p=>p.startsWith("plataforma="))||"").slice(11);
+let plataforma=PLATFORMS.some(p=>p[0]===platParam)?platParam:"instagram";
+const platLabel=()=>PLATFORMS.find(p=>p[0]===plataforma)[1];
+const planPlat=x=>x.platform||"instagram";
 let CLIENT,PLAN,POSTS,byDate,published,next,views;
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 function refreshPlan(){byDate=[...PLAN].sort((a,b)=>a.date.localeCompare(b.date));next=byDate.find(x=>x.date>=today)}
 function setProfile(p){perfil=PROFILES[p]?p:DEFAULT_PERFIL;const P=PROFILES[perfil];CLIENT=P.client;POSTS=P.posts;
  const fresh=lsGet("owen-new:"+CLIENT.id)||[];
- PLAN=[...P.plan.map(x=>({slides:[],canva:"",cover:"",caption:"",...x})),...fresh];
+ PLAN=[...P.plan.map(x=>({slides:[],canva:"",cover:"",caption:"",platform:"instagram",...x})),...fresh];
  const edits=lsGet("owen-edits:"+CLIENT.id)||{};
  PLAN.forEach(x=>{if(edits[x.id])Object.assign(x,edits[x.id])});
  refreshPlan();
@@ -30,7 +35,7 @@ const tile=p=>`<div class="tile"><iframe loading="lazy" title="@${esc(CLIENT.han
 const cover=(x,approve=false)=>`<div class="plan" data-open="${esc(x.id)}" role="button" tabindex="0" aria-label="Abrir ${esc(x.title)}" style="background:${esc(x.bg||"#111")}">${x.cover?`<img src="${esc(x.cover)}" alt="${esc(x.title)}" loading="lazy">`:`<span class="planT">${esc(x.emoji||"")} ${esc(x.title)}</span>`}<small>${dm(x.date)}</small>${approve?`<button class="simTile" data-simtile="${esc(x.id)}">Sim</button>`:""}</div>`;
 const links=x=>{const a=[];if(x.slides&&x.slides.length)a.push(`<button data-slides="${esc(x.id)}">Ver ${x.slides.length} telas</button>`);
   if(x.canva)a.push(`<a href="${esc(x.canva)}" target="_blank" rel="noopener">Abrir no Canva</a>`);return a.length?`<div class="links">${a.join("")}</div>`:""};
-const card=x=>`<div class="card"><div class="thumb">${cover(x)}</div><div class="mid"><div class="dt" data-open="${esc(x.id)}">${dm(x.date)} · ${esc(x.title)}</div><p class="cap">${esc(x.caption||"Legenda pendente")}</p>${links(x)}</div><div class="ap" data-post="${esc(x.id)}"></div></div>`;
+const card=x=>`<div class="card"><div class="thumb">${cover(x)}</div><div class="mid"><div class="dt" data-open="${esc(x.id)}">${dm(x.date)} · ${esc(x.title)} · ${esc((PLATFORMS.find(p=>p[0]===planPlat(x))||[])[1]||"Instagram")}</div><p class="cap">${esc(x.caption||"Legenda pendente")}</p>${links(x)}</div><div class="ap" data-post="${esc(x.id)}"></div></div>`;
 
 function bioHtml(){let h=esc(CLIENT.bio);
   h=h.replace(/@([a-z0-9_.]+)/g,'<a href="https://www.instagram.com/$1/" target="_blank" rel="noopener">@$1</a>');
@@ -40,13 +45,13 @@ function bioLinkHtml(){const l=CLIENT.bioLink;if(!l)return"";
 function avatarHtml(){const a=PROFILES[perfil].avatar;return a==="logo"
  ?`<div class="av"><div class="lg">INSTA<br><em>TOTEM</em><small>FOTOGRÁFICO</small></div></div>`
  :`<div class="av plain">${esc(a)}</div>`}
-function phone(preview){const P=PROFILES[perfil];return `<div class="ph"><div class="handle"><span class="chev">‹</span><span>${esc(CLIENT.handle)}</span><span class="dots">···</span></div>
+function phone(preview){const P=PROFILES[perfil];if(plataforma!=="instagram")return `<div class="ph"><div class="handle"><span class="chev">‹</span><span>${esc(platLabel())}</span><span class="dots">···</span></div><div class="platEmpty"><b>${esc(platLabel())} ainda não conectado</b><p>Studio Multi Premium pronto para até 4 contas/plataformas. Zero posts, métricas ou seguidores inventados nesta plataforma.</p><p>Planejamento desta plataforma aparece aqui depois da conexão e do sim.</p></div></div>`;return `<div class="ph"><div class="handle"><span class="chev">‹</span><span>${esc(CLIENT.handle)}</span><span class="dots">···</span></div>
 <div class="prow">${avatarHtml()}<div class="nums"><div class="nm">${esc(CLIENT.name)}</div><div class="row"><span><b>${num(CLIENT.posts)}</b>publicações</span><span><b>${num(CLIENT.followers)}</b>seguidores</span><span><b>${num(CLIENT.following)}</b>seguindo</span></div></div></div>
 <div class="bio">${bioHtml()}</div>${bioLinkHtml()}
 <div class="acts"><a href="https://www.instagram.com/${esc(CLIENT.handle)}/" target="_blank" rel="noopener">Following ▾</a><a href="${esc(CLIENT.messageUrl)}" target="_blank" rel="noopener">Message</a>${CLIENT.contactUrl?`<a href="${esc(CLIENT.contactUrl)}" target="_blank" rel="noopener">Contact</a>`:""}</div>
 ${P.highlights&&P.highlights.length?`<div class="hl">${P.highlights.map(h=>`<div><i><b>${esc(h[0])}</b></i>${esc(h[1])}</div>`).join("")}</div>`:""}</div>
 <div class="icons"><span class="on">▦</span><span>▷</span><span>⇄</span><span>◎</span></div>
-<div class="grid">${preview?byDate.filter(x=>x.date>=today).map(x=>cover(x,true)).join(""):""}${published.slice(0,12).map(tile).join("")}</div>`}
+<div class="grid">${preview?byDate.filter(x=>x.date>=today&&planPlat(x)===plataforma).map(x=>cover(x,true)).join(""):""}${preview?"":published.slice(0,12).map(tile).join("")}</div>`}
 function render(){
 $("phone1").innerHTML=phone(false);$("phone2").innerHTML=phone(true);
 const topViews=views[0];
@@ -57,7 +62,7 @@ $("kpis").innerHTML=[[num(CLIENT.followers),"seguidores em "+dm(CLIENT.asOf)],[n
 $("relExtra").innerHTML=CLIENT.relHtml||"";
 $("bars").innerHTML=views.length?views.slice(0,5).map(p=>`<div class="bar"><span>${esc(p.author?"@"+p.author+" · ":"")}${dm(p.date)} · ${esc((p.caption||p.title||"").split("\n")[0].slice(0,60))}</span><b>▶ ${num(p.views)}</b></div>`).join(""):'<p class="note">Sem views próprias retornadas pelo Instagram nesta leitura.</p>';
 $("prova").innerHTML=views.slice(0,3).map(tile).join("");
-$("appr").innerHTML=byDate.length?byDate.map(card).join(""):'<p class="note">Nenhum rascunho ainda.</p>';
+const platPlan=byDate.filter(x=>planPlat(x)===plataforma);$("appr").innerHTML=platPlan.length?platPlan.map(card).join(""):'<p class="note">Nenhum rascunho nesta plataforma ainda. Toque em Novo post para criar no Owen Studio.</p>';const nt=$("note");if(nt)nt.textContent="Studio Multi Premium · "+platLabel()+" · toque num post do Planejamento para abrir o Owen Studio: ajustar, Canva, aprovar e publicar com gate.";
 }
 // ---- in-page post view (exact caption/data, link out only via Ver no Instagram) ----
 function openPost(code){const p=published.find(x=>x.code===code);if(!p)return;
@@ -85,11 +90,11 @@ function persistKey(k){keyPersisted=false;if(!k)return;
 function storedKey(){for(const s of [localStorage,sessionStorage]){try{const v=s.getItem(keyName);if(v)return v}catch(e){}}return ""}
 if(!key)key=storedKey();
 persistKey(key);
-document.getElementById("perfil").value=perfil;document.title="Owen · @"+CLIENT.handle;
+document.getElementById("perfil").value=perfil;document.getElementById("plataforma").value=plataforma;document.title="Owen Studio Multi Premium · @"+CLIENT.handle;
 function show(t){t=String(t||"").split("&")[0];if(t==="aprovar")t="plan";if(!["board","plan","rel"].includes(t))t="board";const b=document.querySelector(`.tab[data-t="${t}"]`);if(!b)return;
-  document.querySelectorAll(".tab,section").forEach(e=>e.classList.remove("on"));b.classList.add("on");$(t).classList.add("on");history.replaceState(null,"",location.pathname+location.search+"#"+t+(perfil!==DEFAULT_PERFIL?"&perfil="+perfil:"")+((key&&!keyPersisted)?"&k="+encodeURIComponent(key):""));scrollTo(0,0)}
+  document.querySelectorAll(".tab,section").forEach(e=>e.classList.remove("on"));b.classList.add("on");$(t).classList.add("on");history.replaceState(null,"",location.pathname+location.search+"#"+t+(perfil!==DEFAULT_PERFIL?"&perfil="+perfil:"")+(plataforma!=="instagram"?"&plataforma="+plataforma:"")+((key&&!keyPersisted)?"&k="+encodeURIComponent(key):""));scrollTo(0,0)}
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>show(b.dataset.t)));
-addEventListener("hashchange",()=>{if(/(^#|&)(k|perfil)=/.test(location.hash))location.reload();else show(location.hash.slice(1))});
+addEventListener("hashchange",()=>{if(/(^#|&)(k|perfil|plataforma)=/.test(location.hash))location.reload();else show(location.hash.slice(1))});
 show(tab);
 try{render()}catch(e){console.error("render",e)}
 
@@ -97,7 +102,7 @@ try{render()}catch(e){console.error("render",e)}
 const API=(window.APPROVAL_URL||"").replace(/\/$/,"");
 const LOCAL_APPR=CLIENT.approval==="local";
 let saved=LOCAL_APPR?(lsGet("owen-local-appr:"+CLIENT.id)||{}):{}, me=LOCAL_APPR?"André":"", state=LOCAL_APPR?"ok":API?"loading":"off";
-const version=x=>{let h=5381;for(const c of [x.date,x.caption,x.cover,x.canva,...(x.slides||[])].join("|"))h=(h*33^c.codePointAt(0))>>>0;return h.toString(36)};
+const version=x=>{let h=5381;for(const c of [x.date,x.caption,x.cover,x.canva,x.platform||"instagram",...(x.slides||[])].join("|"))h=(h*33^c.codePointAt(0))>>>0;return h.toString(36)};
 const post=id=>PLAN.find(x=>x.id===id);
 const when=iso=>new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Sao_Paulo",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}).format(new Date(iso));
 function paint(){
@@ -140,7 +145,8 @@ function gateRows(x){
     [x.date>=today,"Data futura · "+dm(x.date)],
     [sim,`Sim do ${CLIENT.approver||"responsável"} nesta versão`],
     [false,"Sim final do André (Owen)"],
-    [false,"Meta conectado para publicar/agendar"]];
+    [(x.platform||"instagram")==="instagram","Plataforma do post: "+((PLATFORMS.find(p=>p[0]===(x.platform||"instagram"))||[])[1]||"Instagram")],
+    [false,"Meta/plataforma conectado para publicar/agendar"]];
   return {sim,html:rows.map(r=>`<div><span class="${r[0]?"ok":"no"}">${r[0]?"✓":"✕"}</span><span>${esc(r[1])}</span></div>`).join("")};
 }
 function sheetApprovalHtml(x){
@@ -175,12 +181,13 @@ ${x.slides&&x.slides.length?`<button type="button" class="btn ghost" data-slides
 <div class="row"><label>Título</label><div class="v"><input id="sh-title" value="${esc(x.title)}"></div></div>
 <div class="row"><label>Data</label><div class="v"><input id="sh-date" type="date" value="${esc(x.date)}"></div></div>
 <div class="row"><label>Horário</label><div class="v"><input id="sh-time" type="time" value="${esc(x.time||"")}" placeholder="18:00"></div></div>
+<div class="row"><label>Plataforma</label><div class="v"><select id="sh-platform">${PLATFORMS.map(p=>`<option value="${p[0]}"${p[0]===(x.platform||"instagram")?" selected":""}>${p[1]}</option>`).join("")}</select></div></div>
 <div class="row"><label>Formato</label><div class="v"><select id="sh-format">${["Carrossel","Reel","Foto","Story"].map(f=>`<option${f===fmt?" selected":""}>${f}</option>`).join("")}</select></div></div>
 <div class="row"><label>Status</label><div class="v"><select id="sh-col">${COLS.map(c=>`<option${c===(x.col||"Ideia")?" selected":""}>${c}</option>`).join("")}</select></div></div>
 <div class="row"><label>Legenda</label><div class="v"><textarea id="sh-caption" placeholder="Legenda pendente">${esc(x.caption||"")}</textarea></div></div>
 <div class="row"><label>Canva</label><div class="v"><input id="sh-canva" value="${esc(x.canva||"")}" placeholder="Link do design no Canva"></div></div>
 <div class="row"><label>Assets</label><div class="v"><span class="chip">${x.cover?"Capa pronta":"Sem capa"}</span><span class="chip">${(x.slides||[]).length} tela${(x.slides||[]).length===1?"":"s"}</span>${x.canva?'<span class="chip">Canva ligado</span>':""}</div></div>
-<div class="row"><label>Conta</label><div class="v"><span class="chip">@${esc(CLIENT.handle)}</span><span class="chip">Instagram</span></div></div>
+<div class="row"><label>Conta</label><div class="v"><span class="chip">@${esc(CLIENT.handle)}</span><span class="chip">${esc((PLATFORMS.find(p=>p[0]===(x.platform||"instagram"))||[])[1]||"Instagram")}</span><span class="chip">Multi Premium</span></div></div>
 </div></div>
 <div class="sh-actions"><button type="button" class="btn save" data-sheet-save>Salvar ajustes</button>
 <button type="button" class="btn ghost" data-sheet-reset>Desfazer ajustes</button></div>
@@ -198,7 +205,7 @@ function saveSheet(){
   const x=post(sheetId);if(!x)return;
   const v={title:$("sh-title").value.trim()||x.title,date:$("sh-date").value||x.date,
     time:$("sh-time").value,format:$("sh-format").value,col:$("sh-col").value,
-    caption:$("sh-caption").value,canva:$("sh-canva").value.trim()};
+    caption:$("sh-caption").value,canva:$("sh-canva").value.trim(),platform:$("sh-platform").value};
   Object.assign(x,v);
   if(String(x.id).startsWith("local-")){
     lsSet("owen-new:"+CLIENT.id,PLAN.filter(p=>String(p.id).startsWith("local-")));
@@ -215,7 +222,7 @@ function resetSheet(){
 $("newPost").onclick=()=>{
   const d=new Date(today+"T12:00:00");d.setDate(d.getDate()+7);
   const x={id:"local-"+Date.now(),date:d.toISOString().slice(0,10),title:"Novo post",emoji:"✨",col:"Ideia",
-    bg:"linear-gradient(150deg,#04211C,#0a5c46 55%,#E4EE2D)",caption:"",cover:"",slides:[],canva:"",format:"Carrossel",time:""};
+    bg:"linear-gradient(150deg,#04211C,#0a5c46 55%,#E4EE2D)",caption:"",cover:"",slides:[],canva:"",format:"Carrossel",time:"",platform:plataforma};
   PLAN.push(x);lsSet("owen-new:"+CLIENT.id,PLAN.filter(p=>String(p.id).startsWith("local-")));
   refreshPlan();render();paint();openSheet(x.id);
 };
@@ -253,6 +260,7 @@ document.addEventListener("keydown",e=>{
 $("sheet").addEventListener("close",()=>{sheetId=""});
 $("editBtn").onclick=()=>{const on=document.body.classList.toggle("editing");document.querySelectorAll(".cap").forEach(p=>p.contentEditable=on);$("editBtn").textContent=on?"✓":"✎"};
 document.getElementById("perfil").onchange=e=>{const p=e.target.value;const t=document.querySelector(".tab.on").dataset.t;
- location.hash="#"+t+(p!==DEFAULT_PERFIL?"&perfil="+p:"")+(key?"&k="+encodeURIComponent(key):"");location.reload()};
+ location.hash="#"+t+(p!==DEFAULT_PERFIL?"&perfil="+p:"")+(plataforma!=="instagram"?"&plataforma="+plataforma:"")+(key?"&k="+encodeURIComponent(key):"");location.reload()};
+document.getElementById("plataforma").onchange=e=>{const t=document.querySelector(".tab.on").dataset.t;location.hash="#"+t+(perfil!==DEFAULT_PERFIL?"&perfil="+perfil:"")+(e.target.value!=="instagram"?"&plataforma="+e.target.value:"")+(key?"&k="+encodeURIComponent(key):"");location.reload()};
 load();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&API&&!LOCAL_APPR)load()});
