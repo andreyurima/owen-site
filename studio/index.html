@@ -1,36 +1,51 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Owen Studio · Agenda · Fluxo · Criação</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#f6f6f4;color:#111}header{position:sticky;top:0;background:#07130f;color:#fff;padding:10px 14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;z-index:5}
-header b{color:#e4ee2d}.tabs button,.btn{border:1px solid #ccc;background:#fff;border-radius:999px;padding:7px 12px;cursor:pointer}.tabs button.on{background:#e4ee2d;font-weight:700}
-main{padding:14px;max-width:1400px;margin:auto}section{display:none}section.on{display:block}
-.week,.board{display:grid;grid-template-columns:repeat(7,minmax(150px,1fr));gap:10px;overflow-x:auto}.board{grid-template-columns:repeat(6,minmax(190px,1fr))}
-.col{background:#fff;border:1px solid #ddd;border-radius:14px;padding:10px;min-height:300px}.col.over{outline:3px solid #e4ee2d}.col h3{margin:2px 0 8px;font-size:14px}
-.card{background:#fafafa;border:1px solid #ddd;border-radius:12px;padding:10px;margin:8px 0;cursor:grab}.card:active{cursor:grabbing}.card small{color:#666}.chip{display:inline-block;background:#eef3c8;border-radius:999px;padding:2px 7px;font-size:11px;margin:2px}
-.bench{display:grid;grid-template-columns:260px 1fr 300px;gap:14px}@media(max-width:900px){.bench{grid-template-columns:1fr}}
-.list button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px;border-radius:10px;border:1px solid #ddd;background:#fff;cursor:pointer}.list button.on{border-color:#076653;background:#eef7f2}
-canvas{width:min(100%,420px);aspect-ratio:4/5;background:#07130f;border-radius:16px;display:block}
-label{display:block;font-size:12px;color:#555;margin:10px 0 4px}input,textarea,select{width:100%;padding:9px;border:1px solid #ccc;border-radius:9px}
-.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.thumbs button{width:52px;height:65px;border-radius:8px;border:2px solid #ccc;background:#07130f;color:#e4ee2d;cursor:pointer}.thumbs button.on{border-color:#076653}
-.note{background:#fff8d6;border:1px solid #e6d67a;padding:10px;border-radius:12px}
+:root{--ink:#101410;--paper:#f4f4ef;--card:#fff;--line:#dedfd6;--muted:#687068;--signal:#b7e332;--signal-ink:#162006;--owen:#123524;--radius:16px}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--paper);color:var(--ink)}
+header{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;padding:10px 14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;box-shadow:0 6px 24px rgba(16,20,16,.18)}
+.brand{display:flex;align-items:center;gap:9px;margin-right:2px}.mark{width:30px;height:30px;border-radius:9px;background:var(--signal);color:var(--signal-ink);display:grid;place-items:center;font-weight:900}
+header b{font-size:17px;letter-spacing:-.02em}.sub{color:#c9cec4;font-size:13px}
+.tabs{display:flex;gap:6px;background:#20261f;padding:4px;border-radius:999px}.tabs button,.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;font:inherit;font-size:14px}
+.tabs button{border-color:transparent;background:transparent;color:#e8ebe3}.tabs button.on{background:var(--signal);color:var(--signal-ink);font-weight:800}
+.btn:hover,.tabs button:hover{filter:brightness(.97)}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--signal);outline-offset:2px}
+.btn.primary{background:var(--signal);border-color:var(--signal);color:var(--signal-ink);font-weight:800}
+main{padding:16px;max-width:1400px;margin:auto}section{display:none}section.on{display:block}
+h2{margin:6px 0 2px;font-size:24px;letter-spacing:-.03em}.hint{color:var(--muted);margin:0 0 14px;font-size:14px}
+.flow{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}.flow span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:12.5px}.flow b{color:var(--owen)}
+.week,.board{display:grid;grid-template-columns:repeat(7,minmax(150px,1fr));gap:10px;overflow-x:auto;padding-bottom:6px}.board{grid-template-columns:repeat(6,minmax(190px,1fr))}
+.col{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:10px;min-height:300px}.col.over{outline:3px solid var(--signal)}.col h3{margin:2px 0 8px;font-size:14px}.col h3 small{color:var(--muted);font-weight:500}
+.card{background:#fbfbf7;border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0;cursor:grab;transition:transform .12s,box-shadow .12s}.card:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(16,20,16,.08)}.card:active{cursor:grabbing}.card small{color:var(--muted)}
+.chip{display:inline-block;background:#eef3d8;border-radius:999px;padding:2px 7px;font-size:11px;margin:2px}
+.bench{display:grid;grid-template-columns:260px 1fr 300px;gap:14px;align-items:start}@media(max-width:900px){.bench{grid-template-columns:1fr}}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.list button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;font:inherit}.list button.on{border-color:var(--owen);background:#eef5e9}
+canvas{width:min(100%,420px);aspect-ratio:4/5;background:#07130f;border-radius:16px;display:block;margin:auto}
+label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}input,textarea,select{width:100%;padding:9px;border:1px solid #c9cbc0;border-radius:9px;font:inherit;background:#fff}
+header input{width:190px;background:#fff}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.thumbs button{width:52px;height:65px;border-radius:8px;border:2px solid #ccc;background:#07130f;color:var(--signal);cursor:pointer}.thumbs button.on{border-color:var(--owen)}
+.note{background:#fff;border:1px solid var(--line);border-left:5px solid var(--signal);padding:11px 13px;border-radius:12px;font-size:14px}
+.empty{color:var(--muted);border:1px dashed var(--line);border-radius:12px;padding:14px;background:#fff}
+@media(max-width:430px){main{padding:10px}header{gap:7px}.sub{display:none}.tabs{order:3;width:100%}.tabs button{flex:1;padding:8px 4px}header input{flex:1;width:auto;min-width:130px}h2{font-size:21px}}
 </style></head><body>
-<header><b>Owen Studio</b><span>Agenda · Fluxo · Criação</span>
-<nav class="tabs"><button data-t="semana" class="on">Agenda</button><button data-t="quadro">Fluxo</button><button data-t="bancada">Criação</button></nav>
+<header><div class="brand"><span class="mark">O</span><b>Owen Studio</b></div><span class="sub">Agenda · Fluxo · Criação</span>
+<nav class="tabs" aria-label="Owen Studio"><button data-t="semana" class="on">Agenda</button><button data-t="quadro">Fluxo</button><button data-t="bancada">Criação</button></nav>
 <input id="keyInput" type="password" placeholder="Chave privada Owen" style="width:190px"><button class="btn" id="login">Entrar</button>
-<button class="btn" id="newPost">+ Novo post</button></header>
+<button class="btn primary" id="newPost">+ Novo post</button></header>
 <main>
-<p class="note"><span id="apiStatus">Ligando na API Owen Studio…</span> Agenda/Fluxo/Criação gravam no motor (banco + papéis + versão + histórico). Fluxo: IA cria → André feedback → IA edita → cliente aprova → IA/API publica.</p>
-<section id="semana" class="on"><h2>Agenda · segunda a domingo</h2><div class="week" id="week"></div><h3>Sem data</h3><div id="nodate"></div></section>
-<section id="quadro"><h2>Fluxo</h2><div class="board" id="board"></div></section>
-<section id="bancada"><h2>Criação</h2><div class="bench">
-<div class="list" id="list"></div>
-<div><canvas id="cv" width="1080" height="1350"></canvas><div class="thumbs" id="thumbs"></div>
+<p class="note"><span id="apiStatus">Ligando na API Owen Studio…</span> Agenda, Fluxo e Criação gravam no motor Owen: banco, papéis, versão e histórico. Cliente só aprova pelo link privado.</p>
+<div class="flow" aria-label="Workflow Owen"><span><b>1</b> IA cria</span><span><b>2</b> André feedback</span><span><b>3</b> IA edita</span><span><b>4</b> Cliente aprova</span><span><b>5</b> IA/API publica</span></div>
+<section id="semana" class="on"><h2>Agenda</h2><p class="hint">Segunda a domingo. Arraste um post para mudar o dia; clique para abrir em Criação.</p><div class="week" id="week"></div><h3>Sem data</h3><div id="nodate"></div></section>
+<section id="quadro"><h2>Fluxo</h2><p class="hint">Arraste entre colunas para mover o status. Nada publica sem Sim do cliente, Sim do André e Meta conectado.</p><div class="board" id="board"></div></section>
+<section id="bancada"><h2>Criação</h2><p class="hint">Edite arte, legenda, data e tema. Salvar cria versão nova e pede aprovação de novo.</p><div class="bench">
+<div class="panel list" id="list"></div>
+<div class="panel"><canvas id="cv" width="1080" height="1350"></canvas><div class="thumbs" id="thumbs"></div>
 <button class="btn" id="addSlide">+ Slide</button> <button class="btn" id="dupSlide">Duplicar</button> <button class="btn" id="delSlide">Apagar slide</button> <button class="btn" id="png">Baixar PNG</button></div>
-<div><label>Título</label><input id="fTitle"><label>Legenda</label><textarea id="fCaption" rows="5"></textarea>
+<div class="panel"><label>Título</label><input id="fTitle"><label>Legenda</label><textarea id="fCaption" rows="5"></textarea>
 <label>Data</label><input id="fDate" type="date"><label>Hora</label><input id="fTime" type="time">
 <label>Status</label><select id="fStatus"></select><label>Texto do slide</label><textarea id="fSlide" rows="4"></textarea>
 <label>Tema</label><select id="fTheme"><option value="#07130f">Noite Owen</option><option value="#e4ee2d">Sinal</option><option value="#076653">Verde Owen</option><option value="#eef3c8">Névoa</option></select>
-<p><button class="btn" id="save">Salvar</button> <button class="btn" id="approve">Sim, aprovar</button> <button class="btn" id="adjust">Pedir ajuste</button></p>
+<p><button class="btn primary" id="save">Salvar</button> <button class="btn" id="approve">Sim, aprovar</button> <button class="btn" id="adjust">Pedir ajuste</button></p>
 <p id="msg"></p><h3>Histórico</h3><ul id="hist"></ul></div></div></section>
 </main>
 <script>
@@ -61,7 +76,7 @@ function card(p){return `<article class="card" draggable="true" data-id="${p.id}
 function monday(){const d=new Date((post()?.date)||"2026-12-23");d.setDate(d.getDate()-((d.getDay()+6)%7));return d}
 const iso=d=>d.toISOString().slice(0,10);
 function render(){
- if(!posts.length){$("week").innerHTML="<p>Sem posts (API).</p>";$("board").innerHTML="";$("list").innerHTML="";return}
+ if(!posts.length){$("week").innerHTML='<p class="empty">Entre pelo link privado Owen para ver os posts do banco.</p>';$("board").innerHTML='<p class="empty">Sem posts visíveis para este papel.</p>';$("list").innerHTML='<p class="empty">Nenhum post.</p>';return}
  const m=monday();$("week").innerHTML=DAYS.map((n,i)=>{const d=new Date(m);d.setDate(m.getDate()+i);const s=iso(d),list=posts.filter(p=>p.date===s);
   return `<div class="col drop" data-date="${s}"><h3>${n}<br><small>${s} · ${list.filter(p=>["pronta","agendada","no_ar"].includes(p.status)).length} prontos</small></h3>${list.map(card).join("")}</div>`}).join("");
  $("nodate").innerHTML=posts.filter(p=>!p.date&&p.status!=="no_ar").map(card).join("")||"<p>Nenhum.</p>";
