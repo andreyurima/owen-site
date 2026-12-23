@@ -18,10 +18,10 @@ const metric=p=>p.value==null?p.icon:p.icon+" "+p.value;
 
 // ---- cards ----
 const tile=p=>`<div class="tile">${p.cover?`<img src="${esc(p.cover)}" alt="${esc(p.title)}" loading="lazy">`:`<iframe loading="lazy" title="${esc(p.title)}" src="${url(p)}embed/"></iframe>`}<a href="${url(p)}" target="_blank" rel="noopener" aria-label="${esc(p.title)}"></a><em>${metric(p)}</em></div>`;
-const cover=(x,tag="")=>`<div class="plan" style="background:${esc(x.bg)}">${x.cover?`<img src="${esc(x.cover)}" alt="" loading="lazy">`:""}<span class="em">${x.e||x.emoji}</span>${tag||`<small>${dm(x.date)}</small>`}<h3>${esc(x.title)}</h3></div>`;
+const cover=(x,approve=false)=>`<div class="plan" style="background:${esc(x.bg)}">${x.cover?`<img src="${esc(x.cover)}" alt="${esc(x.title)}" loading="lazy">`:""}<small>${dm(x.date)}</small>${approve?`<button class="simTile" data-simtile="${esc(x.id)}">Sim</button>`:""}</div>`;
 const links=x=>{const a=[];if(x.slides.length)a.push(`<button data-slides="${esc(x.id)}">Ver ${x.slides.length} telas</button>`);
   if(x.canva)a.push(`<a href="${esc(x.canva)}" target="_blank" rel="noopener">Abrir no Canva</a>`);return a.length?`<div class="links">${a.join("")}</div>`:""};
-const card=x=>`<div class="card">${cover(x)}<p class="cap">${esc(x.caption)}</p>${links(x)}<div class="ap" data-post="${esc(x.id)}"></div></div>`;
+const card=x=>`<div class="card"><div class="thumb">${cover(x)}</div><div class="mid"><div class="dt">${dm(x.date)} · ${esc(x.title)}</div><p class="cap">${esc(x.caption)}</p>${links(x)}</div><div class="ap" data-post="${esc(x.id)}"></div></div>`;
 
 // ---- page ----
 function phone(preview){return `<div class="ph"><div class="handle">‹ ${esc(CLIENT.handle)}</div>
@@ -32,12 +32,7 @@ function phone(preview){return `<div class="ph"><div class="handle">‹ ${esc(CL
 function render(){
 $("phone1").innerHTML=phone(false);$("phone2").innerHTML=phone(true);
 
-const last=published[0];
-$("meta").innerHTML=`<span>Último post<b>${last?esc(last.title)+" · "+dm(last.date):"—"}</b></span><span>Próximo post<b>${next?esc(next.title)+" · "+dm(next.date):"sem data"}</b></span><span>Seguidores em ${dm(CLIENT.asOf)}<b>${CLIENT.followers??"—"}</b></span>`;
 
-$("cols").innerHTML=COLS.map(c=>`<div class="col"><h3>${c}</h3>${c==="No ar"
-  ?published.slice(0,3).map(tile).join("")
-  :byDate.filter(x=>x.col===c).map(card).join("")}</div>`).join("");
 
 // calendar: month of the next planned post (or of the last one)
 const ref=((next||byDate[byDate.length-1]||{}).date||today), Y=+ref.slice(0,4), M=+ref.slice(5,7);
@@ -50,8 +45,8 @@ for(let d=1,n=new Date(Date.UTC(Y,M,0)).getUTCDate();d<=n;d++){
 $("cal").innerHTML=cal;
 
 const views=published.filter(p=>p.icon==="▶"&&p.value!=null).sort((a,b)=>b.value-a.value);
-$("kpis").innerHTML=[[CLIENT.followers??"—","seguidores em "+dm(CLIENT.asOf)],[CLIENT.posts??"—","posts"],[views[0]?views[0].value:"—","top views"],[CLIENT.medianLikes==null?"—":"♥ "+CLIENT.medianLikes,"mediana likes"]].map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
-$("bars").innerHTML=views.length?views.slice(0,5).map(p=>`<div class="bar"><span>${esc(p.title)}</span><i style="width:${p.value/views[0].value*100}%"></i><b>▶ ${p.value}</b></div>`).join(""):'<p class="note">Sem métricas ainda.</p>';
+$("kpis").innerHTML=[[CLIENT.followers??"—","seguidores em "+dm(CLIENT.asOf)],[CLIENT.posts??"—","posts"],[views[0]?views[0].value:"—","top views"],[CLIENT.medianLikes==null?"—":"♥ "+CLIENT.medianLikes,"mediana likes"]].map(k=>`<div><span>${k[1]}</span><b>${k[0]}</b></div>`).join("");
+$("bars").innerHTML=views.length?views.slice(0,5).map(p=>`<div class="bar"><span>${esc(p.title)}</span><b>▶ ${p.value}</b></div>`).join(""):'<p class="note">Sem métricas ainda.</p>';
 $("prova").innerHTML=views.slice(0,4).map(tile).join("");
 $("appr").innerHTML=byDate.length?byDate.map(card).join(""):'<p class="note">Nenhum rascunho ainda.</p>';
 
@@ -64,7 +59,7 @@ let key=found?decodeURIComponent(found.slice(2)):"";
 let tab=parts.find(p=>!p.includes("="))||(found?"plan":"board");if(tab==="aprovar")tab="plan"; // Para aprovar lives inside Planejamento
 setProfile(perfil);KEY="owen-approval-key:"+CLIENT.id;
 try{if(key)localStorage.setItem(KEY,key);else key=localStorage.getItem(KEY)||""}catch(e){}
-document.getElementById("perfil").value=perfil;const brandName=PROFILES[perfil].brand||PROFILES[perfil].label;$("brand").textContent="Owen · "+brandName;document.title="Owen · "+brandName;
+document.getElementById("perfil").value=perfil;const brandName=PROFILES[perfil].brand||PROFILES[perfil].label;document.title="Owen · "+brandName;
 render();
 function show(t){const b=document.querySelector(`.tab[data-t="${CSS.escape(t)}"]`);if(!b)return;
   document.querySelectorAll(".tab,section").forEach(e=>e.classList.remove("on"));b.classList.add("on");$(t).classList.add("on");history.replaceState(null,"","#"+t+(perfil!=="totem"?"&perfil="+perfil:""));scrollTo(0,0)}
@@ -89,9 +84,11 @@ function paint(){
     const x=post(el.dataset.post), a=saved[x.id], stale=a&&a.version!==version(x), off=state!=="ok"||!me;
     const text=!a?"Sem resposta":stale?`Mudou depois da resposta de ${a.by}. Aprovar de novo.`
       :`${a.status==="sim"?"✓ Aprovado":"✎ Ajuste pedido"} por ${a.by} · ${when(a.at)}`;
-    el.innerHTML=`<div class="who"><span>👤 ${esc(CLIENT.approver||"a nomear")}</span><span><button class="sim${a&&!stale&&a.status==="sim"?" done":""}" data-answer="sim"${off?" disabled":""}>Sim</button> <button class="aj${a&&!stale&&a.status==="ajuste"?" done":""}" data-answer="ajuste"${off?" disabled":""}>Ajuste</button></span></div>
+    el.innerHTML=`<div class="who"><button class="sim${a&&!stale&&a.status==="sim"?" done":""}" data-answer="sim"${off?" disabled":""}>${a&&!stale&&a.status==="sim"?"✓ Sim":"Sim"}</button><button class="aj${a&&!stale&&a.status==="ajuste"?" done":""}" data-answer="ajuste"${off?" disabled":""}>Ajuste</button></div>
 <p class="st">${esc(text)}</p>${a&&a.note&&!stale?`<p>“${esc(a.note)}”</p>`:""}`;
   });
+  document.querySelectorAll("[data-simtile]").forEach(b=>{const x=post(b.dataset.simtile),a=saved[x.id],stale=a&&a.version!==version(x);
+    const done=a&&!stale&&a.status==="sim";b.textContent=done?"✓ Sim":"Sim";b.classList.toggle("done",!!done);b.disabled=state!=="ok"||!me;});
 }
 async function call(method,body){
   const r=await fetch(`${API}/v1/${CLIENT.id}`,{method,cache:"no-store",headers:{...(key?{Authorization:"Bearer "+key}:{}),...(body?{"Content-Type":"application/json"}:{})},body:body&&JSON.stringify(body)});
@@ -109,6 +106,7 @@ document.addEventListener("click",e=>{
   if(b.dataset.slides){const x=post(b.dataset.slides),d=$("slides");
     d.innerHTML=x.slides.map((s,i)=>`<img src="${esc(s)}" alt="Tela ${i+1}">`).join("")+'<button data-close>Fechar</button>';d.showModal();return}
   if("close" in b.dataset){$("slides").close();return}
+  if(b.dataset.simtile){answer(b.dataset.simtile,"sim","");return}
   const box=b.closest(".ap");if(!box)return;
   const id=box.dataset.post;
   if(b.dataset.answer==="sim")answer(id,"sim","");
@@ -116,7 +114,7 @@ document.addEventListener("click",e=>{
     box.insertAdjacentHTML("beforeend",'<textarea rows="3" maxlength="500" placeholder="O que ajustar?"></textarea><button class="aj" data-send>Enviar ajuste</button>');box.querySelector("textarea").focus()}
   if("send" in b.dataset){const t=box.querySelector("textarea").value.trim();document.activeElement.blur();answer(id,"ajuste",t)}
 });
-$("editBtn").onclick=()=>{const on=document.body.classList.toggle("editing");document.querySelectorAll(".cap").forEach(p=>p.contentEditable=on);$("editBtn").textContent=on?"✓ Editando":"✎ André"};
+$("editBtn").onclick=()=>{const on=document.body.classList.toggle("editing");document.querySelectorAll(".cap").forEach(p=>p.contentEditable=on);$("editBtn").textContent=on?"✓":"✎"};
 document.getElementById("perfil").onchange=e=>{const p=e.target.value;const t=document.querySelector(".tab.on").dataset.t;
  location.hash="#"+t+(p!=="totem"?"&perfil="+p:"")+(key?"&k="+encodeURIComponent(key):"");location.reload()};
 load();
