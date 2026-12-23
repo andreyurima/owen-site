@@ -187,7 +187,7 @@ ${x.slides&&x.slides.length?`<button type="button" class="btn ghost" data-slides
 <div class="row"><label>Legenda</label><div class="v"><textarea id="sh-caption" placeholder="Legenda pendente">${esc(x.caption||"")}</textarea></div></div>
 <div class="row"><label>Canva</label><div class="v"><input id="sh-canva" value="${esc(x.canva||"")}" placeholder="Link do design no Canva"></div></div>
 <div class="row"><label>Assets</label><div class="v"><span class="chip">${x.cover?"Capa pronta":"Sem capa"}</span><span class="chip">${(x.slides||[]).length} tela${(x.slides||[]).length===1?"":"s"}</span>${x.canva?'<span class="chip">Canva ligado</span>':""}</div></div>
-<div class="row"><label>Conta</label><div class="v"><span class="chip">@${esc(CLIENT.handle)}</span><span class="chip">${esc((PLATFORMS.find(p=>p[0]===(x.platform||"instagram"))||[])[1]||"Instagram")}</span><span class="chip">Multi</span></div></div>
+<div class="row"><label>Conta</label><div class="v"><span class="chip">@${esc(CLIENT.handle)}</span><span class="chip">${esc((PLATFORMS.find(p=>p[0]===(x.platform||"instagram"))||[])[1]||"Instagram")}</span></div></div>
 </div></div>
 <div class="sh-actions"><button type="button" class="btn save" data-sheet-save>Salvar ajustes</button>
 <button type="button" class="btn ghost" data-sheet-reset>Desfazer ajustes</button></div>
