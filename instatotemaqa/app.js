@@ -56,12 +56,14 @@ let tab=parts.find(p=>!p.includes("="))||(found?"plan":"board");if(tab==="aprova
 setProfile(perfil);KEY="owen-approval-key:"+CLIENT.id;
 try{if(key)localStorage.setItem(KEY,key);else key=localStorage.getItem(KEY)||""}catch(e){}
 document.getElementById("perfil").value=perfil;const brandName=PROFILES[perfil].brand||PROFILES[perfil].label;document.title="Owen · "+brandName;
-render();
+// Bind tabs and honor the hash BEFORE render: a render error must never leave
+// Planejamento/Relatório clicks dead on Board (real-browser bug 23/12).
 function show(t){t=String(t||"").split("&")[0];if(t==="aprovar")t="plan";if(!["board","plan","rel"].includes(t))t="board";const b=document.querySelector(`.tab[data-t="${t}"]`);if(!b)return;
-  document.querySelectorAll(".tab,section").forEach(e=>e.classList.remove("on"));b.classList.add("on");$(t).classList.add("on");history.replaceState(null,"","#"+t+(perfil!=="totem"?"&perfil="+perfil:""));scrollTo(0,0)}
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>show(b.dataset.t));
-history.replaceState(null,"",location.pathname+location.search); // take the key out of the address bar
-show(tab);
+  document.querySelectorAll(".tab,section").forEach(e=>e.classList.remove("on"));b.classList.add("on");$(t).classList.add("on");history.replaceState(null,"",location.pathname+location.search+"#"+t+(perfil!=="totem"?"&perfil="+perfil:""));scrollTo(0,0)}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>show(b.dataset.t)));
+addEventListener("hashchange",()=>{if(/(^#|&)(k|perfil)=/.test(location.hash))location.reload();else show(location.hash.slice(1))});
+show(tab); // also takes the private key out of the address bar
+try{render()}catch(e){console.error("render",e)}
 
 // ---- approvals ----
 const API=(window.APPROVAL_URL||"").replace(/\/$/,"");
@@ -115,4 +117,3 @@ document.getElementById("perfil").onchange=e=>{const p=e.target.value;const t=do
  location.hash="#"+t+(p!=="totem"?"&perfil="+p:"")+(key?"&k="+encodeURIComponent(key):"");location.reload()};
 load();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&API)load()});
-addEventListener("hashchange",()=>{if(/(^#|&)(k|perfil)=/.test(location.hash))location.reload();else show(location.hash.slice(1)==="aprovar"?"plan":location.hash.slice(1))});
