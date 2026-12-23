@@ -1,0 +1,26 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Redes Sociais · Insta Totem</title><link href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@400;600;800&display=swap" rel="stylesheet"><style>*{box-sizing:border-box}html,body{margin:0;background:#ECEDEA;color:#06231D;font:15px/1.4 "Kumbh Sans",system-ui,sans-serif}
+@media(prefers-color-scheme:dark){html,body{background:#06231D;color:#ECEDEA}}
+a{color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:16px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}.kp div{border:1px solid #c9cdc4;border-radius:12px;padding:10px;background:#fff;color:#06231D}.kp b{display:block;font-size:24px}.kp span{font-size:12px;opacity:.65}
+.cover{aspect-ratio:4/5;border-radius:16px;display:flex;flex-direction:column;justify-content:space-between;padding:16px;color:#fff;position:relative;overflow:hidden}
+.cover .em{font-size:52px}.cover h3{margin:0;font-size:30px;line-height:1;text-transform:uppercase;letter-spacing:.5px}
+.cover .day{position:absolute;top:12px;right:12px;background:#E4EE2D;color:#04211C;font-weight:800;border-radius:99px;padding:3px 10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.btn{border:0;border-radius:99px;padding:9px 18px;font:700 14px inherit;cursor:pointer}.sim{background:#04211C;color:#E4EE2D}.aj{background:transparent;border:1px solid #999;color:inherit}
+.embed{position:relative;aspect-ratio:3/4;overflow:hidden;background:#ddd}
+.embed iframe{position:absolute;inset:0;width:100%;height:135%;border:0;pointer-events:none;transform:translateY(-12%)}
+.embed a{position:absolute;inset:0;z-index:2}.embed .vw{position:absolute;left:6px;bottom:5px;z-index:3;color:#fff;font:700 11px sans-serif;text-shadow:0 0 3px #000}
+</style></head><body>
+<style>.feedwrap{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:20px;align-items:start}@media(max-width:860px){.feedwrap{grid-template-columns:1fr}}
+.frame{max-width:390px;width:100%;margin:0 auto;border:9px solid #111;border-radius:34px;overflow:hidden;background:#fff;height:780px}
+.frame iframe{width:100%;height:100%;border:0;display:block}.side{display:flex;flex-direction:column;gap:14px}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.mini .cover{aspect-ratio:3/4;padding:10px;border-radius:10px}.mini .cover h3{font-size:15px}.mini .cover .em{font-size:26px}</style>
+<div class="wrap"><div class="feedwrap">
+<div class="frame"><iframe src="phone.html" title="Instagram hoje"></iframe></div>
+<div class="side"><div class="kp">
+<div><b>747</b><span>seguidores</span></div><div><b>98</b><span>posts</span></div>
+<div><b>▶ 743</b><span>melhor reel</span></div><div><b>8</b><span>janeiro</span></div></div>
+<h2 style="margin:0">Janeiro</h2><div class="mini" id="mini"></div></div></div></div>
+<script src="data-plan.js"></script><script>const tile=p=>`<div class="embed"><iframe loading="lazy" src="https://www.instagram.com/${p.type}/${p.code}/embed/" title="${p.title}"></iframe><a href="${p.url}" target="_blank" rel="noopener" aria-label="${p.title}"></a><span class="vw">${p.metric}</span></div>`;
+const cover=p=>`<div class="cover" style="background:${p.bg}"><span class="day">${p.day}/01</span><span class="em">${p.emoji}</span><h3>${p.title}</h3></div>`;
+mini.innerHTML=PLAN.slice(0,6).map(cover).join('');</script></body></html>
