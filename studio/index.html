@@ -37,7 +37,7 @@ header input{width:190px;background:#fff}
 <div class="flow" aria-label="Workflow Owen"><span><b>1</b> IA cria</span><span><b>2</b> Cliente aprova</span><span><b>3</b> Agenda automática</span><span><b>4</b> IA/API publica</span><span><b>!</b> André só exceção</span></div>
 <section id="semana" class="on"><h2>Agenda</h2><p class="hint">Segunda a domingo. Arraste um post para mudar o dia; clique para abrir em Criação.</p><div class="week" id="week"></div><h3>Sem data</h3><div id="nodate"></div></section>
 <section id="quadro"><h2>Fluxo</h2><p class="hint">Arraste entre colunas para mover o status. Clique num post para aprovar ou marcar ajuste em Criação. Sim do cliente agenda automático; publicar exige Meta conectado.</p><div class="board" id="board"></div></section>
-<section id="bancada"><h2>Criação</h2><p class="hint">Edite arte, legenda, data e tema. Salvar cria versão nova e pede aprovação de novo.</p><div class="bench">
+<section id="bancada"><h2>Criação</h2><p class="hint">Edite arte, legenda, data e tema. Salvar renderiza o PNG de cada slide e guarda no banco automaticamente; versão nova pede aprovação de novo.</p><div class="bench">
 <div class="panel list" id="list"></div>
 <div class="panel"><canvas id="cv" width="1080" height="1350"></canvas><div class="thumbs" id="thumbs"></div>
 <button class="btn" id="addSlide">+ Slide</button> <button class="btn" id="dupSlide">Duplicar</button> <button class="btn" id="delSlide">Apagar slide</button> <button class="btn" id="png">Baixar PNG</button></div>
@@ -60,7 +60,7 @@ async function api(path,method="GET",body){
  const j=await r.json().catch(()=>({})); if(!r.ok)throw new Error(j.erro||("HTTP "+r.status)); return j;
 }
 const norm=p=>({...p,client:CLIENT[p.client_id]||p.client_id,date:(p.scheduled_for||"").slice(0,10),time:(p.scheduled_for||"").slice(11,16)||"18:00",
- slides:(p.slides||[]).map(s=>({t:s.dados?.titulo||s.dados?.t||"",bg:s.dados?.bg||"#07130f"})),hist:p._hist||[]});
+ slides:(p.slides||[]).map(s=>({t:s.dados?.titulo||s.dados?.t||"",bg:s.dados?.bg||"#07130f",png:s.png||null,png_hash:s.png_hash||null})),hist:p._hist||[]});
 async function load(msg){
  try{
   if(!KEY)throw new Error("cole sua chave privada e clique Entrar");
@@ -98,14 +98,18 @@ async function loadHist(){try{const h=await api("/api/posts/"+cur+"/historico");
 function fill(){const p=post();if(!p)return;$("fTitle").value=p.title;$("fCaption").value=p.caption;$("fDate").value=p.date;$("fTime").value=p.time;
  $("fStatus").innerHTML=COLS.map(([v,c])=>`<option value="${v}" ${v===p.status?"selected":""}>${c}</option>`).join("");
  $("fSlide").value=p.slides[slide]?.t||"";$("fTheme").value=p.slides[slide]?.bg||"#07130f";
- $("thumbs").innerHTML=p.slides.map((s,i)=>`<button data-slide="${i}" class="${i===slide?"on":""}">${i+1}</button>`).join("");
+ $("thumbs").innerHTML=p.slides.map((s,i)=>`<button data-slide="${i}" class="${i===slide?"on":""}" title="${s.png?"PNG salvo no banco":"PNG ainda não salvo"}">${i+1}${s.png?" ✓":""}</button>`).join("");
  document.querySelectorAll("[data-slide]").forEach(b=>b.onclick=()=>{slide=+b.dataset.slide;render()})}
-function draw(){const p=post();if(!p)return;const s=p.slides[slide]||{t:"",bg:"#07130f"},x=$("cv").getContext("2d");
+function drawSlide(x,p,s,i,total){
  x.fillStyle=s.bg;x.fillRect(0,0,1080,1350);const light=["#e4ee2d","#eef3c8","#f4f4ef"].includes(s.bg);
  x.fillStyle=light?"#07130f":"#e4ee2d";x.font="700 54px system-ui";x.fillText("OWEN STUDIO",70,110);
- x.fillStyle=light?"#07130f":"#fff";x.font="800 92px system-ui";const words=s.t.split(" ");let line="",y=430;
+ x.fillStyle=light?"#07130f":"#fff";x.font="800 92px system-ui";const words=(s.t||"").split(" ");let line="",y=430;
  for(const w of words){if((line+" "+w).length>16){x.fillText(line,70,y);y+=110;line=w}else line=line?line+" "+w:w}x.fillText(line,70,y);
- x.font="500 42px system-ui";x.fillText(p.client+" · "+(slide+1)+"/"+p.slides.length,70,1240)}
+ x.font="500 42px system-ui";x.fillText(p.client+" · "+(i+1)+"/"+total,70,1240)}
+function draw(){const p=post();if(!p)return;drawSlide($("cv").getContext("2d"),p,p.slides[slide]||{t:"",bg:"#07130f"},slide,p.slides.length)}
+// PNG automatico: renderiza cada slide fora da tela e devolve pronto pro banco
+function renderPngs(p,slides){const cv=document.createElement("canvas");cv.width=1080;cv.height=1350;const x=cv.getContext("2d");
+ return slides.map((s,i)=>{drawSlide(x,p,{t:s.titulo,bg:s.bg},i,slides.length);return{...s,png:cv.toDataURL("image/png")}})}
 function show(t){document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===t));document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t))}
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>show(b.dataset.t));
 document.addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b){cur=b.dataset.open;slide=0;render();loadHist()}});
@@ -113,12 +117,14 @@ $("login").onclick=()=>{KEY=$("keyInput").value.trim();localStorage.setItem("owe
 $("save").onclick=async()=>{const p=post();try{
  let r=await api("/api/posts/"+p.id,"POST",{version:p.version,title:$("fTitle").value,caption:$("fCaption").value,
   scheduled_for:$("fDate").value?$("fDate").value+"T"+($("fTime").value||"18:00"):null,channels:p.channels?.length?p.channels:["instagram_feed"]});
- const slides=p.slides.map((s,i)=>i===slide?{titulo:$("fSlide").value,bg:$("fTheme").value}:{titulo:s.t,bg:s.bg});
+ const slides=renderPngs(p,p.slides.map((s,i)=>i===slide?{titulo:$("fSlide").value,bg:$("fTheme").value}:{titulo:s.t,bg:s.bg}));
  r=await api("/api/posts/"+p.id+"/slides","POST",{version:r.version,slides});
  if($("fStatus").value!==r.status)await api("/api/posts/"+p.id+"/mover","POST",{status:$("fStatus").value,scheduled_for:r.scheduled_for,channels:r.channels});
- await load("Salvo na API. Versão nova no banco.");loadHist();
+ await load("Salvo. PNG de "+slides.length+" slide(s) guardado no banco automaticamente.");loadHist();
 }catch(e){alert("Motor recusou: "+e.message);await load()}};
-$("approve").onclick=async()=>{try{const r=await api("/api/posts/"+cur+"/revisar","POST",{decisao:"sim"});
+$("approve").onclick=async()=>{try{
+ if(post().slides.some(s=>!s.png)){$("msg").textContent="Renderizando e salvando PNG no banco antes de aprovar…";await $("save").onclick()}
+ const r=await api("/api/posts/"+cur+"/revisar","POST",{decisao:"sim"});
  await load("Sim do cliente gravado → "+(ST[r.status]||r.status)+(r.job?" · agendado automático":""));loadHist()}catch(e){alert("Motor recusou: "+e.message)}};
 $("adjust").onclick=async()=>{const c=(prompt("Não aprovou? Escreve ou marca o ajuste pra IA corrigir:","")||"").trim();if(c.length<3){alert("Escreve ou marca o ajuste pra IA corrigir.");return}try{
  await api("/api/posts/"+cur+"/revisar","POST",{decisao:"ajuste",comentario:c});await load("Ajuste gravado → Produzindo (IA edita).");loadHist()}catch(e){alert("Motor recusou: "+e.message)}};
