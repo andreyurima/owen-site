@@ -8,4 +8,4 @@ ORIGIN = "https://andreyurima.github.io"
 [[d1_databases]]
 binding = "DB"
 database_name = "owen-aprovacoes"
-database_id = "FILL_AFTER_CREATE"
+database_id = "8683b54f-8963-4f3b-b7df-4a126faf6b85"
