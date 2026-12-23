@@ -1,0 +1,64 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Owen · Sou Barão</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ECEDEA;color:#04211C;font:14px/1.4 "Work Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+header{position:sticky;top:0;z-index:9;background:rgba(236,237,234,.92);backdrop-filter:blur(10px);display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 14px;border-bottom:1px solid #d4d8cc}
+header b{font-size:15px;font-weight:800;letter-spacing:-.2px;margin-right:4px;white-space:nowrap}.tab{border:1px solid #b9beb0;background:#fff;border-radius:99px;padding:5px 13px;font:600 13px inherit;cursor:pointer;transition:all .18s ease}.tab:hover{border-color:#04211C}
+.tab.on{background:#04211C;color:#E4EE2D;border-color:#04211C}.meta{margin-left:auto;display:flex;gap:16px;font-size:11px;color:#43514b}.meta b{display:block;font-size:13px;color:#04211C}
+.edit{border:0;background:#E4EE2D;border-radius:99px;padding:5px 12px;font:800 12px inherit;cursor:pointer;transition:all .18s ease}.edit:hover{filter:brightness(.96)}
+main{max-width:1120px;margin:0 auto;padding:16px 14px 56px}section{display:none}section.on{display:block;animation:fade .22s ease}@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.phone{width:min(390px,100%);margin:0 auto;background:#fff;border:3px solid #111;border-radius:38px;overflow:hidden;box-shadow:0 18px 50px #0003}
+.ph{padding:14px 16px}.handle{font-weight:800;font-size:17px}.prow{display:flex;align-items:center;gap:22px;margin:12px 0}
+.av{width:76px;height:76px;border-radius:50%;background:conic-gradient(#E4EE2D,#076653,#04211C,#E4EE2D);display:grid;place-items:center;color:#fff;font:32px Anton}
+.nums{display:flex;gap:26px;text-align:center}.nums b{display:block;font-size:17px}.nums span{font-size:12px}
+.bio{font-size:14px;white-space:pre-line}.hl{display:flex;gap:16px;margin:14px 0 4px}.hl div{text-align:center;font-size:11px}.hl i{display:grid;place-items:center;width:56px;height:56px;border:1px solid #ccc;border-radius:50%;font-style:normal;font-size:24px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}.tile{position:relative;aspect-ratio:3/4;overflow:hidden;background:#ddd}
+.tile iframe{position:absolute;inset:0;width:100%;height:140%;border:0;pointer-events:none;transform:translateY(-13%)}
+.tile a{position:absolute;inset:0;z-index:2}.tile em{position:absolute;left:6px;bottom:5px;z-index:3;color:#fff;font:700 11px sans-serif;text-shadow:0 0 4px #000}
+.plan{aspect-ratio:3/4;border-radius:4px;color:#fff;padding:10px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.plan .em{font-size:38px}.plan h3{margin:0;font:24px/1 Anton;text-transform:uppercase}.plan small{background:#E4EE2D;color:#04211C;font-weight:800;border-radius:99px;padding:2px 8px;align-self:flex-start}
+h2{font:21px Anton;text-transform:uppercase;letter-spacing:.5px;margin:34px 0 14px}
+.board{display:grid;grid-template-columns:repeat(6,minmax(175px,1fr));gap:12px;overflow-x:auto;padding-bottom:8px}
+.col{background:#f7f8f2;border:1px solid #d4d8cc;border-radius:16px;padding:10px;min-height:180px}.col>h3{margin:2px 4px 10px;font-size:13px;text-transform:uppercase}
+.card{background:#fff;border-radius:14px;overflow:hidden;margin-bottom:10px;box-shadow:0 2px 10px #0001}.card .plan{border-radius:0}
+.card p{margin:8px 10px;font-size:13px}.card .row{display:flex;justify-content:space-between;align-items:center;padding:0 10px 10px;font-size:12px}
+.sim,.aj{border-radius:99px;padding:6px 14px;font:800 13px inherit;cursor:pointer}.sim{border:0;background:#04211C;color:#E4EE2D}.aj{background:#fff;border:1px solid #999}
+.sim.done{background:#076653;color:#fff}.aj.done{background:#ffe1e1}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.cal div{aspect-ratio:1;border-radius:10px;background:#f7f8f2;border:1px solid #dde1d2;padding:6px;font-size:12px;position:relative;overflow:hidden}
+.cal .has{color:#fff;border:0}.cal .has b{position:absolute;bottom:6px;left:8px;font:16px Anton;text-transform:uppercase}
+.bars{display:grid;gap:12px;max-width:760px}.bar{display:grid;grid-template-columns:130px 1fr 60px;align-items:center;gap:10px}
+.bar i{display:block;height:26px;border-radius:99px;background:linear-gradient(90deg,#076653,#E4EE2D)}
+.top{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}.top .tile{border-radius:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:28px}
+.kpis div{background:#fff;border-radius:16px;padding:16px}.kpis b{display:block;font-size:34px}.kpis span{opacity:.65;font-size:13px}
+body.editing [contenteditable]{outline:2px dashed #076653;border-radius:6px}
+.tile img,.plan img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.plan img~*{position:relative;z-index:1}
+.cal .today{outline:3px solid #076653;outline-offset:-3px}
+.appr{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.ap{padding:0 10px 10px;font-size:12px}.ap .who{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.ap .st{margin:6px 0 0;font-weight:600}.ap textarea{width:100%;margin-top:6px;border:1px solid #999;border-radius:8px;padding:6px;font:13px inherit}
+.links{display:flex;gap:8px;padding:0 10px 10px;flex-wrap:wrap}.links a,.links button{border:1px solid #999;background:#fff;color:#04211C;border-radius:99px;padding:5px 12px;font:600 12px inherit;text-decoration:none;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+dialog{border:0;border-radius:16px;padding:12px;max-width:min(440px,94vw)}dialog img{width:100%;display:block;margin-bottom:8px;border-radius:8px}
+.note{font-size:13px;margin:0 0 14px}
+@media(max-width:700px){header{gap:5px;padding:8px 10px}header b{font-size:14px}.tab{padding:4px 10px;font-size:12px}.meta{width:100%;margin:2px 0 0;justify-content:space-between;gap:10px}.board{grid-template-columns:repeat(6,170px)}}
+</style></head><body>
+<header><b id="brand">Owen · Sou Barão</b><select id="perfil" aria-label="Conta" style="border:1px solid #b9beb0;background:#fff;border-radius:99px;padding:5px 10px;font:600 13px inherit;cursor:pointer"><option value="soubarao">Sou Barão</option></select>
+<button class="tab on" data-t="board">Board</button><button class="tab" data-t="plan">Planejamento</button><button class="tab" data-t="rel">Relatório</button><div class="meta" id="meta"></div>
+<a class="edit" href="https://wa.me/5516992736374" target="_blank" rel="noopener" style="text-decoration:none;color:#04211C">WhatsApp</a>
+<button class="edit" id="editBtn">✎ André</button></header>
+<main>
+<section id="board" class="on"><div class="phone" id="phone1"></div></section>
+<section id="plan"><div class="phone" id="phone2"></div>
+<h2>Produção</h2><div class="board" id="cols"></div>
+<h2 id="month"></h2><div class="cal" id="cal"></div>
+<h2>Para aprovar</h2><p class="note" id="note"></p><div class="appr" id="appr"></div></section>
+<section id="rel">
+<div class="kpis" id="kpis"></div>
+<h2>Top posts · views</h2><div class="bars" id="bars"></div>
+<h2>Prova</h2><div class="top" id="prova"></div></section>
+</main>
+<dialog id="slides"></dialog>
+<script src="data.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script></body></html>
