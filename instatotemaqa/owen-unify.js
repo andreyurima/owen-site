@@ -1,7 +1,7 @@
 // Owen unify bridge — Totem client app <-> Owen Studio engine (own motor).
 // One app, one bank: profile/Planejamento here, Agenda/Fluxo/Criação in ../studio/,
 // approvals saved in the Owen Studio D1 via private link. No Ratoeira code/names.
-// Workflow: IA cria -> André feedback -> IA edita -> cliente aprova -> IA/API publica.
+// Workflow: IA cria -> cliente aprova e agenda automatico -> IA/API publica; André só exceção.
 (function () {
   "use strict";
   var ENGINE = "https://owen-studio.andreyurim2.workers.dev";
@@ -96,16 +96,15 @@
     var body = {};
     try { body = JSON.parse((init && init.body) || "{}"); } catch (e) {}
     var x = plan.find(function (v) { return v.id === body.post; });
+    if (body.status === "ajuste" && String(body.note || "").trim().length < 3) {
+      toast("Não aprovou? Escreve ou marca o ajuste pra IA corrigir.");
+      return Promise.resolve(jsonResponse({ item: null }));
+    }
     return loadDados().then(function (dados) {
       cache = dados;
       var p = x && dados && matchPost(x, dados.posts);
       if (!p) { toast("Post ainda não está no banco do Owen Studio."); return jsonResponse({ item: null }); }
       var stage = stageOf(dados.usuario);
-      var andre = (p.approvals || []).find(function (v) { return v.stage === "andre_final" && v.status === "sim" && v.version === p.version; });
-      if (stage === "client" && !andre) {
-        toast("Aguardando o feedback do André primeiro. Depois o seu sim libera.");
-        return jsonResponse({ item: null });
-      }
       var send = function () {
         return engine("/api/posts/" + encodeURIComponent(p.id) + "/revisar", "POST", { decisao: body.status, comentario: body.note || "" });
       };
@@ -115,13 +114,12 @@
       return first.then(function (r) {
         return r.json().catch(function () { return {}; }).then(function (d) {
           if (!r.ok) {
-            toast(d.erro === "aguardando_feedback_andre" ? "Aguardando o feedback do André primeiro."
-              : d.erro === "post_nao_esta_em_revisao" ? "Post ainda em produção com a IA."
+            toast(d.erro === "post_nao_esta_em_revisao" ? "Post ainda em produção com a IA."
               : "Não salvou no Owen Studio (" + (d.erro || r.status) + ").");
             return jsonResponse({ item: null });
           }
-          toast(d.status === "agendada" ? "Sim salvo. Post agendado no Owen Studio."
-            : stage === "andre_final" ? "Seu feedback foi salvo. Agora o cliente aprova."
+          toast(d.status === "agendada" ? "Sim salvo. Post agendado automaticamente."
+            : stage === "andre_final" ? "Exceção do André salva."
             : "Sim salvo no Owen Studio.");
           return jsonResponse({ item: { status: body.status, note: body.note || "", version: versionOf(x), by: dados.usuario.name || "", at: new Date().toISOString() } });
         });
@@ -131,13 +129,11 @@
 
   function banner(dados) {
     if (document.getElementById("owenUnifyBar")) return;
-    var stage = stageOf(dados.usuario), waitingAndre = 0, waitingClient = 0, scheduled = 0;
+    var stage = stageOf(dados.usuario), waitingClient = 0, scheduled = 0, exceptions = 0;
     plan.forEach(function (x) {
       var p = matchPost(x, dados.posts); if (!p) return;
-      var andre = (p.approvals || []).some(function (v) { return v.stage === "andre_final" && v.status === "sim" && v.version === p.version; });
       var client = (p.approvals || []).some(function (v) { return v.stage === "client" && v.status === "sim" && v.version === p.version; });
-      if (p.status === "agendada") scheduled++;
-      else if (!andre) waitingAndre++;
+      if (p.status === "agendada") { scheduled++; if (!(p.authorization && p.authorization.people)) exceptions++; }
       else if (!client) waitingClient++;
     });
     var bar = document.createElement("div");
@@ -145,7 +141,7 @@
     bar.style.cssText = "max-width:470px;margin:0 auto;padding:8px 16px;background:#0b0f0c;color:#fff;font:600 12px -apple-system,sans-serif;display:flex;gap:10px;align-items:center;flex-wrap:wrap";
     var who = dados.usuario.name || "";
     bar.innerHTML = "<span>Owen Studio ligado · " + who + "</span><span style='color:#c9c9c9'>" +
-      waitingAndre + " aguardando André · " + waitingClient + " aguardando cliente · " + scheduled + " agendado(s)</span>" +
+      waitingClient + " aguardando cliente · " + scheduled + " agendado(s)" + (exceptions ? " · " + exceptions + " exceção André" : "") + "</span>" +
       "<a style='color:#E4EE2D;margin-left:auto' href='../studio/" + (key ? "#k=" + encodeURIComponent(key) : "") + "'>Agenda · Fluxo · Criação</a>";
     var main = document.querySelector("main");
     if (main) main.parentNode.insertBefore(bar, main);

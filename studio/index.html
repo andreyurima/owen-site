@@ -33,10 +33,10 @@ header input{width:190px;background:#fff}
 <input id="keyInput" type="password" placeholder="Chave privada Owen" style="width:190px"><button class="btn" id="login">Entrar</button>
 <button class="btn primary" id="newPost">+ Novo post</button></header>
 <main>
-<p class="note"><span id="apiStatus">Ligando na API Owen Studio…</span> Agenda, Fluxo e Criação gravam no motor Owen: banco, papéis, versão e histórico. Cliente só aprova pelo link privado.</p>
-<div class="flow" aria-label="Workflow Owen"><span><b>1</b> IA cria</span><span><b>2</b> André feedback</span><span><b>3</b> IA edita</span><span><b>4</b> Cliente aprova</span><span><b>5</b> IA/API publica</span></div>
+<p class="note"><span id="apiStatus">Ligando na API Owen Studio…</span> Agenda, Fluxo e Criação gravam no motor Owen: banco, papéis, versão e histórico. Cliente clica no post, aprova e agenda; se não aprovar, escreve/marca o ajuste. André só exceção.</p>
+<div class="flow" aria-label="Workflow Owen"><span><b>1</b> IA cria</span><span><b>2</b> Cliente aprova</span><span><b>3</b> Agenda automática</span><span><b>4</b> IA/API publica</span><span><b>!</b> André só exceção</span></div>
 <section id="semana" class="on"><h2>Agenda</h2><p class="hint">Segunda a domingo. Arraste um post para mudar o dia; clique para abrir em Criação.</p><div class="week" id="week"></div><h3>Sem data</h3><div id="nodate"></div></section>
-<section id="quadro"><h2>Fluxo</h2><p class="hint">Arraste entre colunas para mover o status. Nada publica sem Sim do cliente, Sim do André e Meta conectado.</p><div class="board" id="board"></div></section>
+<section id="quadro"><h2>Fluxo</h2><p class="hint">Arraste entre colunas para mover o status. Clique num post para aprovar ou marcar ajuste em Criação. Sim do cliente agenda automático; publicar exige Meta conectado.</p><div class="board" id="board"></div></section>
 <section id="bancada"><h2>Criação</h2><p class="hint">Edite arte, legenda, data e tema. Salvar cria versão nova e pede aprovação de novo.</p><div class="bench">
 <div class="panel list" id="list"></div>
 <div class="panel"><canvas id="cv" width="1080" height="1350"></canvas><div class="thumbs" id="thumbs"></div>
@@ -119,8 +119,8 @@ $("save").onclick=async()=>{const p=post();try{
  await load("Salvo na API. Versão nova no banco.");loadHist();
 }catch(e){alert("Motor recusou: "+e.message);await load()}};
 $("approve").onclick=async()=>{try{const r=await api("/api/posts/"+cur+"/revisar","POST",{decisao:"sim"});
- await load("Sim gravado → "+(ST[r.status]||r.status)+(r.job?" · job agendado":""));loadHist()}catch(e){alert("Motor recusou: "+e.message)}};
-$("adjust").onclick=async()=>{const c=prompt("Ajuste (volta pra IA editar):","")||"";try{
+ await load("Sim do cliente gravado → "+(ST[r.status]||r.status)+(r.job?" · agendado automático":""));loadHist()}catch(e){alert("Motor recusou: "+e.message)}};
+$("adjust").onclick=async()=>{const c=(prompt("Não aprovou? Escreve ou marca o ajuste pra IA corrigir:","")||"").trim();if(c.length<3){alert("Escreve ou marca o ajuste pra IA corrigir.");return}try{
  await api("/api/posts/"+cur+"/revisar","POST",{decisao:"ajuste",comentario:c});await load("Ajuste gravado → Produzindo (IA edita).");loadHist()}catch(e){alert("Motor recusou: "+e.message)}};
 $("addSlide").onclick=()=>{post().slides.push({t:"Novo slide",bg:"#07130f"});slide=post().slides.length-1;render()};
 $("dupSlide").onclick=()=>{post().slides.splice(slide+1,0,{...post().slides[slide]});slide++;render()};
