@@ -30,7 +30,7 @@ const tile=p=>`<div class="tile"><iframe loading="lazy" title="@${esc(CLIENT.han
 const cover=(x,approve=false)=>`<div class="plan" data-open="${esc(x.id)}" role="button" tabindex="0" aria-label="Abrir ${esc(x.title)}" style="background:${esc(x.bg||"#111")}">${x.cover?`<img src="${esc(x.cover)}" alt="${esc(x.title)}" loading="lazy">`:`<span class="planT">${esc(x.emoji||"")} ${esc(x.title)}</span>`}<small>${dm(x.date)}</small>${approve?`<button class="simTile" data-simtile="${esc(x.id)}">Sim</button>`:""}</div>`;
 const links=x=>{const a=[];if(x.slides&&x.slides.length)a.push(`<button data-slides="${esc(x.id)}">Ver ${x.slides.length} telas</button>`);
   if(x.canva)a.push(`<a href="${esc(x.canva)}" target="_blank" rel="noopener">Abrir no Canva</a>`);return a.length?`<div class="links">${a.join("")}</div>`:""};
-const card=x=>`<div class="card"><div class="thumb">${cover(x)}</div><div class="mid"><div class="dt" data-open="${esc(x.id)}">${dm(x.date)} · ${esc(x.title)}</div><p class="cap">${esc(x.caption||"Legenda pendente")}</p>${links(x)}</div><div class="ap" data-post="${esc(x.id)}"></div></div>`;
+const card=x=>`<div class="card"><div class="thumb">${cover(x)}</div><div class="mid"><div class="dt" data-open="${esc(x.id)}">${dm(x.date)} · ${esc(x.title)}</div><p class="cap">${esc(x.caption||"")}</p>${links(x)}</div><div class="ap" data-post="${esc(x.id)}"></div></div>`;
 
 function bioHtml(){let h=esc(CLIENT.bio);
   h=h.replace(/@([a-z0-9_.]+)/g,'<a href="https://www.instagram.com/$1/" target="_blank" rel="noopener">@$1</a>');
@@ -177,7 +177,7 @@ ${x.slides&&x.slides.length?`<button type="button" class="btn ghost" data-slides
 <div class="row"><label>Horário</label><div class="v"><input id="sh-time" type="time" value="${esc(x.time||"")}" placeholder="18:00"></div></div>
 <div class="row"><label>Formato</label><div class="v"><select id="sh-format">${["Carrossel","Reel","Foto","Story"].map(f=>`<option${f===fmt?" selected":""}>${f}</option>`).join("")}</select></div></div>
 <div class="row"><label>Status</label><div class="v"><select id="sh-col">${COLS.map(c=>`<option${c===(x.col||"Ideia")?" selected":""}>${c}</option>`).join("")}</select></div></div>
-<div class="row"><label>Legenda</label><div class="v"><textarea id="sh-caption" placeholder="Legenda pendente">${esc(x.caption||"")}</textarea></div></div>
+<div class="row"><label>Legenda</label><div class="v"><textarea id="sh-caption" placeholder="">${esc(x.caption||"")}</textarea></div></div>
 <div class="row"><label>Canva</label><div class="v"><input id="sh-canva" value="${esc(x.canva||"")}" placeholder="Link do design no Canva"></div></div>
 <div class="row"><label>Assets</label><div class="v"><span class="chip">${x.cover?"Capa pronta":"Sem capa"}</span><span class="chip">${(x.slides||[]).length} tela${(x.slides||[]).length===1?"":"s"}</span>${x.canva?'<span class="chip">Canva ligado</span>':""}</div></div>
 <div class="row"><label>Conta</label><div class="v"><span class="chip">@${esc(CLIENT.handle)}</span><span class="chip">${esc(PLAT_NAME)}</span></div></div>
@@ -188,7 +188,7 @@ ${x.slides&&x.slides.length?`<button type="button" class="btn ghost" data-slides
 <div class="sh-sec"><h3>Aprovação</h3><div id="sheetAppr">${sheetApprovalHtml(x)}</div></div>
 <div class="sh-sec"><h3>Publicação</h3><div class="gate" id="sheetGate">${gateRows(x).html}</div></div>
 <div class="sh-actions"><button type="button" class="btn pub" disabled>Publicar / agendar</button></div>
-<p class="sh-note">Meta ainda não conectado nesta conta: zero agendado, nada publica sozinho. Publica só com sim do ${esc(CLIENT.approver||"responsável")}, sim final do André e Meta conectado.</p>`;
+<p class="sh-note">Publica só com o sim do cliente.</p>`;
   if(!d.open)d.showModal();
 }
 function paintSheet(){const d=$("sheet");if(!d.open||!sheetId)return;const x=post(sheetId);if(!x)return;
@@ -263,7 +263,7 @@ const platSel=document.getElementById("plataforma");
 if(platSel){platSel.value=PLAT;platSel.onchange=()=>{const t=document.querySelector(".tab.on").dataset.t;
  location.hash="#"+t+"&plataforma="+platSel.value+(key?"&k="+encodeURIComponent(key):"");location.reload()};}
 if(PLAT!=="instagram"){
- const note=`<div class="platNote"><b>${PLAT_NAME} ainda não conectado.</b><br>Zero posts e zero métricas inventadas aqui. O Planejamento e a aprovação abaixo seguem valendo; conectar ${PLAT_NAME} é gate de onboarding com Renato/Pedro.</div>`;
+ const note=`<div class="platNote"><b>${PLAT_NAME} ainda não conectado.</b><br>O Planejamento e a aprovação abaixo seguem valendo.</div>`;
  ["phone1","phone2"].forEach(id=>{const el=$(id);if(el){el.insertAdjacentHTML("afterbegin",note);
    el.querySelectorAll(".grid").forEach(g=>g.style.display="none");}});
  const k=$("kpis");if(k)k.insertAdjacentHTML("beforebegin",note);

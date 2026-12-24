@@ -12,7 +12,7 @@ window.PROFILES={
    "following": 1230,
    "medianLikes": null,
    "asOf": "2026-12-23",
-   "approver": "responsável Sou Barão [a nomear]",
+   "approver": "responsável Sou Barão",
    "bio": "✂️ Seu estilo, nosso compromisso.\n👑 Cortes ilimitados R$ 99,90/mês\n☕ Qualidade e conforto.\n📍 Vila Virgínia, Ribeirão Preto\n👇 Agende seu horário",
    "bioLink": {
     "title": "soubaraobarbearia.com",
@@ -26,7 +26,7 @@ window.PROFILES={
      "comentários nos 12 posts do Board"
     ]
    ],
-   "relHtml": "<div class=\"relSec\"><h3>Notas</h3>\n<p>WhatsApp +5516992736374 [confirmar] · aprovador a nomear · proposta, nada enviado ao Sou Barão.</p>\n<p>Posts de outros autores excluídos do Board e do top views: @filypele_trader (Dc__e1zoS2R, 3.431 views) e @bernasantana01 (DcwaNPYlDV8) não são posts próprios do Sou Barão.</p>\n<p>Likes/views dos posts próprios não retornaram do Instagram nesta leitura — nada inventado.</p></div>"
+   "relHtml": "<div class=\"relSec\"><h3>Notas</h3>\n</div>"
   },
   "plan": [
    {
@@ -48,7 +48,7 @@ window.PROFILES={
     "emoji": "👑",
     "col": "Ideia",
     "bg": "linear-gradient(150deg,#04211C,#0a5c46 55%,#E4EE2D)",
-    "caption": "Corte ilimitado R$ 99,90/mês: como funciona [confirmar condição vigente] 👑",
+    "caption": "Corte ilimitado R$ 99,90/mês: como funciona 👑",
     "cover": "",
     "slides": [],
     "canva": ""
