@@ -49,39 +49,39 @@ header input{width:190px;background:#fff}
 <p id="msg"></p><h3>Histórico</h3><ul id="hist"></ul></div></div></section>
 </main>
 <script>
-const COLS=[["ideia","Ideia"],["produzindo","Produzindo"],["revisao","Em revisão"],["pronta","Pronta"],["agendada","Agendada"],["no_ar","No ar"]];
-const ST=Object.fromEntries(COLS),DAYS=["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"];
+const COLS=,,,,,];
+const ST=Object.fromEntries(COLS),DAYS=;
 const CLIENT={"blackfinance":"Black Finance","instatotem":"InstaTotem","owen":"Owen"};
-const API="https://owen-studio.andreyurim2.workers.dev";let posts=[],cur=null,slide=0,contas=[];const frag=new URLSearchParams(location.hash.slice(1)),qs=new URLSearchParams(location.search);let KEY=frag.get("k")||qs.get("k")||localStorage.getItem("owen-studio-key")||"";if(KEY){localStorage.setItem("owen-studio-key",KEY);history.replaceState(null,"",location.pathname)}
-const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const API="https://owen-studio.andreyurim2.workers.dev";let posts=,cur=null,slide=0,contas=;const frag=new URLSearchParams(location.hash.slice(1)),qs=new URLSearchParams(location.search);let KEY=frag.get("k")||qs.get("k")||localStorage.getItem("owen-studio-key")||"";if(KEY){localStorage.setItem("owen-studio-key",KEY);history.replaceState(null,"",location.pathname)}
+const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(//g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}));
 const key=()=>KEY;
 async function api(path,method="GET",body){
  const r=await fetch(API+path,{method,headers:{"content-type":"application/json","authorization":"Bearer "+key(),"x-owen":"1"},body:body?JSON.stringify(body):undefined});
  const j=await r.json().catch(()=>({})); if(!r.ok)throw new Error(j.erro||("HTTP "+r.status)); return j;
 }
-const norm=p=>({...p,client:CLIENT[p.client_id]||p.client_id,date:(p.scheduled_for||"").slice(0,10),time:(p.scheduled_for||"").slice(11,16)||"18:00",
- slides:(p.slides||[]).map(s=>({t:s.dados?.titulo||s.dados?.t||"",bg:s.dados?.bg||"#07130f",png:s.png||null,png_hash:s.png_hash||null})),hist:p._hist||[]});
+const norm=p=>({...p,client:CLIENT||p.client_id,date:(p.scheduled_for||"").slice(0,10),time:(p.scheduled_for||"").slice(11,16)||"18:00",
+ slides:(p.slides||).map(s=>({t:s.dados?.titulo||s.dados?.t||"",bg:s.dados?.bg||"#07130f",png:s.png||null,png_hash:s.png_hash||null})),hist:p._hist||});
 async function load(msg){
  try{
   if(!KEY)throw new Error("cole sua chave privada e clique Entrar");
-  const d=await api("/api/dados"); contas=d.contas||[]; posts=(d.posts||[]).map(norm);
-  if(!posts.find(p=>p.id===cur))cur=posts[0]?.id; slide=0;
+  const d=await api("/api/dados"); contas=d.contas||; posts=(d.posts||).map(norm);
+  if(!posts.find(p=>p.id===cur))cur=posts?.id; slide=0;
   $("apiStatus").textContent="API ligada · "+(d.usuario?.name||"")+" ("+(d.usuario?.role||"")+") · "+posts.length+" posts do banco.";
   if(msg)$("msg").textContent=msg;
  }catch(e){$("apiStatus").textContent="API live: "+e.message+" — abra pelo link privado Owen ou cole a chave."}
  render();
 }
 const post=()=>posts.find(p=>p.id===cur);
-function card(p){return `<article class="card" draggable="true" data-id="${p.id}"><b>${esc(p.title)}</b><br><small>${esc(p.client)} · ${p.date||"sem data"} ${p.time} · ${p.format} · ${p.slides.length} slides</small><br><span class="chip">${ST[p.status]||p.status}</span><span class="chip">v${p.version}</span></article>`}
+function card(p){return `<article class="card" draggable="true" data-id="${p.id}"><b>${esc(p.title)}</b><br><small>${esc(p.client)} · ${p.date||"sem data"} ${p.time} · ${p.format} · ${p.slides.length} slides</small><br><span class="chip">${ST||p.status}</span><span class="chip">v${p.version}</span></article>`}
 function monday(){const d=new Date((post()?.date)||"2026-12-23");d.setDate(d.getDate()-((d.getDay()+6)%7));return d}
 const iso=d=>d.toISOString().slice(0,10);
 function render(){
  if(!posts.length){$("week").innerHTML='<p class="empty">Entre pelo link privado Owen para ver os posts do banco.</p>';$("board").innerHTML='<p class="empty">Sem posts visíveis para este papel.</p>';$("list").innerHTML='<p class="empty">Nenhum post.</p>';return}
  const m=monday();$("week").innerHTML=DAYS.map((n,i)=>{const d=new Date(m);d.setDate(m.getDate()+i);const s=iso(d),list=posts.filter(p=>p.date===s);
-  return `<div class="col drop" data-date="${s}"><h3>${n}<br><small>${s} · ${list.filter(p=>["pronta","agendada","no_ar"].includes(p.status)).length} prontos</small></h3>${list.map(card).join("")}</div>`}).join("");
+  return `<div class="col drop" data-date="${s}"><h3>${n}<br><small>${s} · ${list.filter(p=>.includes(p.status)).length} prontos</small></h3>${list.map(card).join("")}</div>`}).join("");
  $("nodate").innerHTML=posts.filter(p=>!p.date&&p.status!=="no_ar").map(card).join("")||"<p>Nenhum.</p>";
- $("board").innerHTML=COLS.map(([v,c])=>`<div class="col drop" data-status="${v}"><h3>${c}</h3>${posts.filter(p=>p.status===v).map(card).join("")}</div>`).join("");
- $("list").innerHTML=posts.map(p=>`<button data-open="${p.id}" class="${p.id===cur?"on":""}"><b>${esc(p.title)}</b><br><small>${esc(p.client)} · ${ST[p.status]}</small></button>`).join("");
+ $("board").innerHTML=COLS.map(()=>`<div class="col drop" data-status="${v}"><h3>${c}</h3>${posts.filter(p=>p.status===v).map(card).join("")}</div>`).join("");
+ $("list").innerHTML=posts.map(p=>`<button data-open="${p.id}" class="${p.id===cur?"on":""}"><b>${esc(p.title)}</b><br><small>${esc(p.client)} · ${ST}</small></button>`).join("");
  bindDrag();fill();draw();
 }
 function bindDrag(){
@@ -90,33 +90,33 @@ function bindDrag(){
   z.ondrop=async e=>{e.preventDefault();z.classList.remove("over");const p=posts.find(x=>x.id===e.dataTransfer.getData("text/plain"));if(!p)return;cur=p.id;
    try{
     if(z.dataset.date)await api("/api/posts/"+p.id,"POST",{version:p.version,scheduled_for:z.dataset.date+"T"+p.time});
-    if(z.dataset.status)await api("/api/posts/"+p.id+"/mover","POST",{status:z.dataset.status,scheduled_for:p.date?p.date+"T"+p.time:undefined,channels:p.channels?.length?p.channels:["instagram_feed"]});
+    if(z.dataset.status)await api("/api/posts/"+p.id+"/mover","POST",{status:z.dataset.status,scheduled_for:p.date?p.date+"T"+p.time:undefined,channels:p.channels?.length?p.channels:});
     await load("Gravado na API.");
    }catch(err){alert("Motor recusou: "+err.message);await load()}}});
 }
-async function loadHist(){try{const h=await api("/api/posts/"+cur+"/historico");$("hist").innerHTML=(h.historico||[]).slice().reverse().map(x=>`<li>${esc(x.at)} · ${esc(x.actor)} · ${esc(x.action)}</li>`).join("")||"<li>Sem ações.</li>"}catch(e){}}
+async function loadHist(){try{const h=await api("/api/posts/"+cur+"/historico");$("hist").innerHTML=(h.historico||).slice().reverse().map(x=>`<li>${esc(x.at)} · ${esc(x.actor)} · ${esc(x.action)}</li>`).join("")||"<li>Sem ações.</li>"}catch(e){}}
 function fill(){const p=post();if(!p)return;$("fTitle").value=p.title;$("fCaption").value=p.caption;$("fDate").value=p.date;$("fTime").value=p.time;
- $("fStatus").innerHTML=COLS.map(([v,c])=>`<option value="${v}" ${v===p.status?"selected":""}>${c}</option>`).join("");
- $("fSlide").value=p.slides[slide]?.t||"";$("fTheme").value=p.slides[slide]?.bg||"#07130f";
+ $("fStatus").innerHTML=COLS.map(()=>`<option value="${v}" ${v===p.status?"selected":""}>${c}</option>`).join("");
+ $("fSlide").value=p.slides?.t||"";$("fTheme").value=p.slides?.bg||"#07130f";
  $("thumbs").innerHTML=p.slides.map((s,i)=>`<button data-slide="${i}" class="${i===slide?"on":""}" title="${s.png?"PNG salvo no banco":"PNG ainda não salvo"}">${i+1}${s.png?" ✓":""}</button>`).join("");
- document.querySelectorAll("[data-slide]").forEach(b=>b.onclick=()=>{slide=+b.dataset.slide;render()})}
+ document.querySelectorAll("").forEach(b=>b.onclick=()=>{slide=+b.dataset.slide;render()})}
 function drawSlide(x,p,s,i,total){
- x.fillStyle=s.bg;x.fillRect(0,0,1080,1350);const light=["#e4ee2d","#eef3c8","#f4f4ef"].includes(s.bg);
+ x.fillStyle=s.bg;x.fillRect(0,0,1080,1350);const light=.includes(s.bg);
  x.fillStyle=light?"#07130f":"#e4ee2d";x.font="700 54px system-ui";x.fillText("OWEN STUDIO",70,110);
  x.fillStyle=light?"#07130f":"#fff";x.font="800 92px system-ui";const words=(s.t||"").split(" ");let line="",y=430;
  for(const w of words){if((line+" "+w).length>16){x.fillText(line,70,y);y+=110;line=w}else line=line?line+" "+w:w}x.fillText(line,70,y);
  x.font="500 42px system-ui";x.fillText(p.client+" · "+(i+1)+"/"+total,70,1240)}
-function draw(){const p=post();if(!p)return;drawSlide($("cv").getContext("2d"),p,p.slides[slide]||{t:"",bg:"#07130f"},slide,p.slides.length)}
+function draw(){const p=post();if(!p)return;drawSlide($("cv").getContext("2d"),p,p.slides||{t:"",bg:"#07130f"},slide,p.slides.length)}
 // PNG automatico: renderiza cada slide fora da tela e devolve pronto pro banco
 function renderPngs(p,slides){const cv=document.createElement("canvas");cv.width=1080;cv.height=1350;const x=cv.getContext("2d");
  return slides.map((s,i)=>{drawSlide(x,p,{t:s.titulo,bg:s.bg},i,slides.length);return{...s,png:cv.toDataURL("image/png"),jpg:cv.toDataURL("image/jpeg",0.92)}})}
 function show(t){document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===t));document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t))}
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>show(b.dataset.t));
-document.addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b){cur=b.dataset.open;slide=0;render();loadHist()}});
+document.addEventListener("click",e=>{const b=e.target.closest("");if(b){cur=b.dataset.open;slide=0;render();loadHist()}});
 $("login").onclick=()=>{KEY=$("keyInput").value.trim();localStorage.setItem("owen-studio-key",KEY);load().then(loadHist)};
 $("save").onclick=async()=>{const p=post();try{
  let r=await api("/api/posts/"+p.id,"POST",{version:p.version,title:$("fTitle").value,caption:$("fCaption").value,
-  scheduled_for:$("fDate").value?$("fDate").value+"T"+($("fTime").value||"18:00"):null,channels:p.channels?.length?p.channels:["instagram_feed"]});
+  scheduled_for:$("fDate").value?$("fDate").value+"T"+($("fTime").value||"18:00"):null,channels:p.channels?.length?p.channels:});
  const slides=renderPngs(p,p.slides.map((s,i)=>i===slide?{titulo:$("fSlide").value,bg:$("fTheme").value}:{titulo:s.t,bg:s.bg}));
  r=await api("/api/posts/"+p.id+"/slides","POST",{version:r.version,slides});
  if($("fStatus").value!==r.status)await api("/api/posts/"+p.id+"/mover","POST",{status:$("fStatus").value,scheduled_for:r.scheduled_for,channels:r.channels});
@@ -125,15 +125,15 @@ $("save").onclick=async()=>{const p=post();try{
 $("approve").onclick=async()=>{try{
  if(post().slides.some(s=>!s.png||!s.jpg)){$("msg").textContent="Renderizando e salvando PNG+JPEG no banco antes de aprovar…";await $("save").onclick()}
  const r=await api("/api/posts/"+cur+"/revisar","POST",{decisao:"sim"});
- await load("Sim do cliente gravado → "+(ST[r.status]||r.status)+(r.job?" · agendado automático":""));loadHist()}catch(e){alert("Motor recusou: "+e.message)}};
+ await load("Sim do cliente gravado → "+(ST||r.status)+(r.job?" · agendado automático":""));loadHist()}catch(e){alert("Motor recusou: "+e.message)}};
 $("adjust").onclick=async()=>{const c=(prompt("Não aprovou? Escreve ou marca o ajuste pra IA corrigir:","")||"").trim();if(c.length<3){alert("Escreve ou marca o ajuste pra IA corrigir.");return}try{
  await api("/api/posts/"+cur+"/revisar","POST",{decisao:"ajuste",comentario:c});await load("Ajuste gravado → Produzindo (IA edita).");loadHist()}catch(e){alert("Motor recusou: "+e.message)}};
 $("addSlide").onclick=()=>{post().slides.push({t:"Novo slide",bg:"#07130f"});slide=post().slides.length-1;render()};
-$("dupSlide").onclick=()=>{post().slides.splice(slide+1,0,{...post().slides[slide]});slide++;render()};
+$("dupSlide").onclick=()=>{post().slides.splice(slide+1,0,{...post().slides});slide++;render()};
 $("delSlide").onclick=()=>{if(post().slides.length>1)post().slides.splice(slide,1);slide=0;render()};
 $("png").onclick=()=>{const a=document.createElement("a");a.download=post().id+"-"+(slide+1)+".png";a.href=$("cv").toDataURL("image/png");a.click()};
-$("newPost").onclick=async()=>{try{const acc=contas[0];const r=await api("/api/posts","POST",{account_id:acc.id,title:"Novo post",caption:"",channels:["instagram_feed"],via:"chat",slides:[{titulo:"Novo post",bg:"#07130f"}]});
+$("newPost").onclick=async()=>{try{const acc=contas;const r=await api("/api/posts","POST",{account_id:acc.id,title:"Novo post",caption:"",channels:,via:"chat",slides:});
  cur=r.id;show("bancada");await load("Post criado na API.");loadHist()}catch(e){alert("Motor recusou: "+e.message+" (troque para Editor Owen)")}};
-$("fSlide").oninput=$("fTheme").onchange=()=>{post().slides[slide]={t:$("fSlide").value,bg:$("fTheme").value};draw()};
+$("fSlide").oninput=$("fTheme").onchange=()=>{post().slides={t:$("fSlide").value,bg:$("fTheme").value};draw()};
 load().then(loadHist);
 </script></body></html>

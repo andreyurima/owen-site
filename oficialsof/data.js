@@ -57,7 +57,7 @@ window.PROFILES={
     "col": "Ideia",
     "emoji": "💚",
     "bg": "linear-gradient(150deg,#123524,#1d7a55)",
-    "caption": "Quanto custa organizar sua barbearia? [conferir preços no site no dia]\n\nSolo, Equipe e Rede: escolha pelo tamanho da sua operação.\n\nTeste 7 dias grátis, sem cartão. Link na bio.\n\n#barbearia #agendamentoonline",
+    "caption": "Quanto custa organizar sua barbearia?\n\nSolo, Equipe e Rede: escolha pelo tamanho da sua operação.\n\nTeste 7 dias grátis, sem cartão. Link na bio.\n\n#barbearia #agendamentoonline",
     "cover": "",
     "slides": [],
     "canva": ""
@@ -109,7 +109,7 @@ window.PROFILES={
     "col": "Ideia",
     "emoji": "💚",
     "bg": "linear-gradient(150deg,#123524,#1d7a55)",
-    "caption": "[BLOQUEADA: só após teste real + autorização]\n\nUm dia na barbearia com a Sof: agenda, atendimento e faturamento num lugar só.",
+    "caption": "Um dia na barbearia com a Sof: agenda, atendimento e faturamento num lugar só.",
     "cover": "",
     "slides": [],
     "canva": ""
@@ -122,7 +122,7 @@ window.PROFILES={
     "col": "Ideia",
     "emoji": "💚",
     "bg": "linear-gradient(150deg,#04211C,#14532d)",
-    "caption": "[BLOQUEADA: só depoimento/números reais autorizados]\n\nO que mudou na agenda do barbeiro depois da Sof.",
+    "caption": "O que mudou na agenda do barbeiro depois da Sof.",
     "cover": "",
     "slides": [],
     "canva": ""

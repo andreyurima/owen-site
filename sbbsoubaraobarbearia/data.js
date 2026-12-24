@@ -60,7 +60,7 @@ window.PROFILES={
     "emoji": "🔥",
     "col": "Ideia",
     "bg": "linear-gradient(150deg,#1a1a2e,#7b2d5b 55%,#ffb3c8)",
-    "caption": "Transformação da semana [cliente autorizado] 🔥",
+    "caption": "Transformação da semana 🔥",
     "cover": "",
     "slides": [],
     "canva": ""
@@ -120,7 +120,7 @@ window.PROFILES={
     "emoji": "💚",
     "col": "Ideia",
     "bg": "linear-gradient(150deg,#04211C,#0a5c46 55%,#E4EE2D)",
-    "caption": "Depoimento real de cliente [autorização] 💚",
+    "caption": "Depoimento real de cliente 💚",
     "cover": "",
     "slides": [],
     "canva": ""
