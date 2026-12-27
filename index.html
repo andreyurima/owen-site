@@ -18,7 +18,7 @@
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:88px}section[id]{scroll-margin-top:88px}button{color:inherit}
 body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;overflow-x:hidden}
 a{color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:0;z-index:20;background:rgba(4,33,28,.94);color:var(--cream);backdrop-filter:blur(8px)}
+header{position:sticky;top:0;z-index:20;background:var(--petrol);color:var(--cream)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px}
 .logo{font-weight:900;letter-spacing:.14em;font-size:20px}.logo b{color:var(--lime)}
 .nav nav{display:flex;gap:18px;font-size:14px;font-weight:600}.nav nav a{text-decoration:none;opacity:.9}.nav nav a:hover{opacity:1;color:var(--lime)}
@@ -91,13 +91,25 @@ footer b{color:var(--cream)}
 @media(max-width:900px){.hero .wrap,.split{grid-template-columns:1fr}.grid,.steps{grid-template-columns:1fr}.plans{grid-template-columns:1fr 1fr}.nav nav{display:none}.stage{min-height:320px}}
 @media(max-width:560px){.plans,.addons{grid-template-columns:1fr}section{padding:56px 0}.hero .wrap{padding:52px 20px 64px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.btn.quiet{background:transparent;color:var(--cream);border-color:transparent;padding:10px 6px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgba(228,238,45,.55)}
+.btn.quiet:hover{color:var(--lime);transform:none}
+header .btn{padding:10px 16px;font-size:14px}
+.card .ico{width:76px;height:88px;overflow:hidden;border-radius:18px;background:var(--petrol)}
+.card .ico img{width:100%;height:100%;object-fit:cover;display:block}
+.card .ico.v1 img{object-position:50% 0%;transform:scale(1.02)}
+.card .ico.v2{border-radius:50% 50% 18px 18px}.card .ico.v2 img{object-position:38% 4%;transform:scale(1.18) rotate(-2deg)}
+.card .ico.v3{width:88px;height:76px}.card .ico.v3 img{object-position:62% 0%;transform:scale(1.1)}
+.card .ico.v4 img{object-position:50% 12%;transform:scale(1.28)}
+.card .ico.v5{border-radius:18px 42px 18px 42px}.card .ico.v5 img{object-position:30% 2%;transform:scale(1.12) rotate(2deg)}
+.card .ico.v6{width:68px;height:96px}.card .ico.v6 img{object-position:68% 6%;transform:scale(1.22)}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
 <div class="logo">OWEN<b>.</b></div>
 <nav><a href="#faz">O que fazemos</a><a href="#como">Como funciona</a><a href="#planos">Planos</a><a href="#faq">Dúvidas</a></nav>
-<a class="btn" href="https://wa.me/5511927515032?text=Oi%2C%20Owen!%20Quero%20ver%20uma%20pr%C3%A9via%20pro%20meu%20neg%C3%B3cio.">Ver minha prévia</a>
+<a class="btn quiet" href="https://wa.me/5511927515032?text=Oi%2C%20Owen!%20Quero%20ver%20uma%20pr%C3%A9via%20pro%20meu%20neg%C3%B3cio.">Ver minha prévia</a>
 </div></header>
 
 <div class="hero"><div class="wrap">
@@ -107,7 +119,7 @@ footer b{color:var(--cream)}
 <p class="sub">Eu cuido do Instagram, dos anúncios e da página do seu negócio — escola, escritório, loja, restaurante, barbearia, serviço local. Mostro tudo pronto e nada posta sem seu ok.</p>
 <div class="ctas">
 <a class="btn" href="https://wa.me/5511927515032?text=Oi%2C%20Owen!%20Quero%20ver%20uma%20pr%C3%A9via%20pro%20meu%20neg%C3%B3cio.">Quero ver como ficaria o meu</a>
-<a class="btn ghost" href="#planos">Ver os planos</a>
+<a class="btn quiet" href="#planos">Ver os planos</a>
 </div>
 <p class="hero-note">Comece pela <b>Presença: R$ 900 por 30 dias</b>, pra quem está começando comigo. Você vê primeiro, sem compromisso.</p>
 </div>
@@ -123,12 +135,12 @@ footer b{color:var(--cream)}
 <h2>Instagram, anúncio e página sem você se preocupar</h2>
 <p class="lead">Não cuido só do post. Cuido do caminho inteiro até o cliente te chamar — e você só aprova.</p>
 <div class="grid">
-<div class="card"><div class="ico"><img src="" data-owl="approve" alt="Coruja Owen 3D"></div><h3>Posts prontos toda semana</h3><p>Post e legenda prontos, do seu jeito. Você só aprova.</p></div>
-<div class="card"><div class="ico"><img src="" data-owl="approve" alt="Coruja Owen 3D"></div><h3>Anúncio pra pessoa certa</h3><p>Anúncio pra quem pode virar cliente te encontrar. Você paga direto pro Instagram, sem passar por mim.</p></div>
-<div class="card"><div class="ico"><img src="" data-owl="approve" alt="Coruja Owen 3D"></div><h3>Sua página pra chamar, agendar ou pagar</h3><p>Página simples, com caminho direto pro cliente falar com você. Sem você virar especialista em tecnologia.</p></div>
-<div class="card"><div class="ico"><img src="" data-owl="approve" alt="Coruja Owen 3D"></div><h3>Eu monto tudo com IA</h3><p>Você não perde tempo montando post. Eu preparo, você só aprova.</p></div>
-<div class="card"><div class="ico"><img src="" data-owl="approve" alt="Coruja Owen 3D"></div><h3>Um link no seu celular pra aprovar</h3><p>Você vê o que vem, dá ok ou pede ajuste, e vê o que já postou. Sem criar conta em nada.</p></div>
-<div class="card"><div class="ico"><img src="" data-owl="approve" alt="Coruja Owen 3D"></div><h3>Você vê o que postou</h3><p>E o que vem depois. Sem relatório enrolado.</p></div>
+<div class="card"><div class="ico v1"><img src="" data-owl="approve" alt="Coruja Owen 3D"></div><h3>Posts prontos toda semana</h3><p>Post e legenda prontos, do seu jeito. Você só aprova.</p></div>
+<div class="card"><div class="ico v2"><img src="" data-owl="approve" alt="Coruja Owen 3D"></div><h3>Anúncio pra pessoa certa</h3><p>Anúncio pra quem pode virar cliente te encontrar. Você paga direto pro Instagram, sem passar por mim.</p></div>
+<div class="card"><div class="ico v3"><img src="" data-owl="approve" alt="Coruja Owen 3D"></div><h3>Sua página pra chamar, agendar ou pagar</h3><p>Página simples, com caminho direto pro cliente falar com você. Sem você virar especialista em tecnologia.</p></div>
+<div class="card"><div class="ico v4"><img src="" data-owl="approve" alt="Coruja Owen 3D"></div><h3>Eu monto tudo com IA</h3><p>Você não perde tempo montando post. Eu preparo, você só aprova.</p></div>
+<div class="card"><div class="ico v5"><img src="" data-owl="approve" alt="Coruja Owen 3D"></div><h3>Um link no seu celular pra aprovar</h3><p>Você vê o que vem, dá ok ou pede ajuste, e vê o que já postou. Sem criar conta em nada.</p></div>
+<div class="card"><div class="ico v6"><img src="" data-owl="approve" alt="Coruja Owen 3D"></div><h3>Você vê o que postou</h3><p>E o que vem depois. Sem relatório enrolado.</p></div>
 </div>
 </div></section>
 
