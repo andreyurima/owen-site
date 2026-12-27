@@ -15,11 +15,11 @@
 <link rel="canonical" href="https://owenconsulting.com.br/">
 <style>
 :root{--cream:#F3F5E7;--petrol:#04211C;--petrol2:#07332A;--lime:#E4EE2D;--ink:#10201B;--mut:#4A5D55;--card:#FFFFFF;--line:#DCE3CF}
-*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:88px}section[id]{scroll-margin-top:88px}button{color:inherit}
 body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;overflow-x:hidden}
 a{color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 header{position:sticky;top:0;z-index:20;background:rgba(4,33,28,.94);color:var(--cream);backdrop-filter:blur(8px)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px}
 .logo{font-weight:900;letter-spacing:.14em;font-size:20px}.logo b{color:var(--lime)}
 .nav nav{display:flex;gap:18px;font-size:14px;font-weight:600}.nav nav a{text-decoration:none;opacity:.9}.nav nav a:hover{opacity:1;color:var(--lime)}
 .btn{display:inline-block;background:var(--lime);color:var(--petrol);font-weight:800;padding:14px 22px;border-radius:999px;text-decoration:none;border:2px solid var(--lime);transition:transform .15s}
@@ -62,22 +62,22 @@ h2{font-size:clamp(30px,4.4vw,48px);font-weight:900;letter-spacing:-.02em;line-h
 .piece{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
 .piece b{display:block;margin-bottom:4px}.piece span{color:var(--mut);font-size:14px}
 .piece .row{display:flex;gap:8px;margin-top:12px}
-.chip{border-radius:999px;padding:7px 16px;font-weight:800;font-size:14px;border:2px solid var(--petrol);background:#fff;cursor:pointer;font-family:inherit}
+.chip{border-radius:999px;padding:7px 16px;font-weight:800;font-size:14px;border:2px solid var(--petrol);background:#fff;color:var(--petrol);cursor:pointer;font-family:inherit;-webkit-appearance:none;appearance:none}
 .chip.sim{background:var(--lime);border-color:var(--lime)}
 .chip.on{outline:3px solid var(--petrol)}
 #phoneMsg{font-size:14px;font-weight:700;color:var(--petrol);min-height:22px}
 .plans{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:stretch}
-.plan{background:#fff;border:2px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;cursor:pointer;transition:transform .15s,border-color .15s;text-align:left;font-family:inherit}
+.plan{background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;cursor:pointer;transition:transform .15s,border-color .15s;text-align:left;font-family:inherit;-webkit-appearance:none;appearance:none}
 .plan:hover{transform:translateY(-4px)}
 .plan.sel{border-color:var(--petrol);box-shadow:0 18px 38px rgba(4,33,28,.16)}
-.plan .tag{align-self:flex-start;background:var(--lime);font-weight:900;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-bottom:14px}
-.plan h3{font-size:22px}.price{font-size:36px;font-weight:900;margin:10px 0 2px}.per{color:var(--mut);font-weight:600;margin-bottom:14px}
+.plan .tag{align-self:flex-start;background:var(--lime);color:var(--petrol);font-weight:900;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-bottom:14px}
+.plan h3{font-size:22px;color:var(--petrol)}.price{font-size:36px;font-weight:900;margin:10px 0 2px;color:var(--petrol)}.per{color:var(--mut);font-weight:600;margin-bottom:14px}
 .plan p{color:var(--mut);flex:1}
 .addons{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
 .addon{background:#fff;border:1px dashed #B9C6A8;border-radius:18px;padding:20px;display:flex;justify-content:space-between;gap:14px;align-items:center}
 .addon b{font-size:18px}.addon .v{font-weight:900;white-space:nowrap}
 .toggle{display:inline-flex;background:#fff;border:2px solid var(--petrol);border-radius:999px;padding:4px;margin-bottom:26px}
-.toggle button{border:0;background:transparent;font-family:inherit;font-weight:800;padding:10px 20px;border-radius:999px;cursor:pointer;font-size:15px}
+.toggle button{border:0;background:transparent;color:var(--petrol);font-family:inherit;font-weight:800;padding:10px 20px;border-radius:999px;cursor:pointer;font-size:15px;-webkit-appearance:none;appearance:none}
 .toggle button.on{background:var(--petrol);color:var(--cream)}
 .summary{margin-top:24px;background:var(--petrol);color:var(--cream);border-radius:22px;padding:28px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
 .summary .big{font-size:26px;font-weight:900}.summary .big b{color:var(--lime)}
