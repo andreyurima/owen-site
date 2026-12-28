@@ -180,7 +180,7 @@ header .btn{padding:10px 16px;font-size:14px}
 <section id="planos"><div class="wrap">
 <h2>Planos</h2>
 <p class="lead">Preço claro, sem letra miúda. Toque em um plano para ver o resumo, sem compromisso. Nada renova sozinho e nada é cobrado sem você decidir. Pagamento só via Pix por enquanto — sem cartão e sem parcelamento. Não prometo venda: entrego seu negócio arrumado pra ser encontrado e chamado, postando sempre, você aprovando tudo.</p>
-<div class="toggle" role="tablist" aria-label="Tipo de plano">
+<div class="toggle" role="group" aria-label="Tipo de plano">
 <button id="tgEntry" class="on" onclick="setMode('entry')">Começar · 30 dias</button>
 <button id="tgMonthly" onclick="setMode('monthly')">Continuar · mensal</button>
 </div>
@@ -246,7 +246,7 @@ function render(){
  PLANS[mode].forEach(function(p,i){
   var b=document.createElement("button");b.className="plan"+(i===sel?" sel":"");b.type="button";
   b.innerHTML='<span class="tag">'+p.tag+'</span><h3>'+p.name+'</h3><div class="price">'+p.price+'</div><div class="per">'+p.per+'</div><p>'+p.desc+'</p>';
-  b.setAttribute("aria-pressed",i===sel?"true":"false");b.onclick=function(){sel=i;render();};
+  b.setAttribute("aria-pressed",i===sel?"true":"false");b.onclick=function(){sel=i;render();box.children[i].focus();};
   box.appendChild(b);
  });
  var p=PLANS[mode][sel];
