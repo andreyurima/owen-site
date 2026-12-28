@@ -87,7 +87,7 @@ if(!key)key=storedKey();
 persistKey(key);
 document.getElementById("perfil").value=perfil;document.title="Owen · @"+CLIENT.handle;
 function show(t){t=String(t||"").split("&")[0];if(t==="aprovar")t="plan";if(!["board","plan","rel"].includes(t))t="board";const b=document.querySelector(`.tab[data-t="${t}"]`);if(!b)return;
-  document.querySelectorAll(".tab,section").forEach(e=>e.classList.remove("on"));b.classList.add("on");$(t).classList.add("on");history.replaceState(null,"",location.pathname+location.search+"#"+t+(perfil!==DEFAULT_PERFIL?"&perfil="+perfil:"")+((key&&!keyPersisted)?"&k="+encodeURIComponent(key):""));scrollTo(0,0)}
+  document.querySelectorAll(".tab,section").forEach(e=>e.classList.remove("on"));b.classList.add("on");$(t).classList.add("on");history.replaceState(null,"",location.pathname+location.search+"#"+t+(perfil!==DEFAULT_PERFIL?"&perfil="+perfil:"")+(function(q){return q&&q!=="instagram"?"&plataforma="+q:""})(new URLSearchParams(location.hash.slice(1)).get("plataforma"))+((key&&!keyPersisted)?"&k="+encodeURIComponent(key):""));scrollTo(0,0)}
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>show(b.dataset.t)));
 addEventListener("hashchange",()=>{if(/(^#|&)(k|perfil)=/.test(location.hash))location.reload();else show(location.hash.slice(1))});
 show(tab);
@@ -261,4 +261,4 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&API&&!LOC
 (function(){var s=document.getElementById('plataforma');if(!s)return;var q=new URLSearchParams(location.hash.slice(1));var p=q.get('plataforma');if(p&&[...s.options].some(o=>o.value===p))s.value=p;
 function paintPlat(){var v=s.value,n=document.getElementById('platNote');if(v==='instagram'){n.innerHTML='';return}
 n.innerHTML='<div class="platNote"><b>'+s.options[s.selectedIndex].text+' · ainda não conectado</b>Plano Multi inclui até 4 contas/plataformas. Conectar esta plataforma no onboarding libera Planejamento, Owen Studio e Relatório dela aqui. Nenhum post ou métrica inventado.</div>'}
-s.addEventListener('change',function(){paintPlat();var h=new URLSearchParams(location.hash.slice(1));h.set('plataforma',s.value);history.replaceState(null,'','#'+h.toString())});paintPlat()})();
+s.addEventListener('change',function(){paintPlat();history.replaceState(null,'','#'+document.querySelector('.tab.on').dataset.t+'&plataforma='+s.value)});paintPlat()})();
