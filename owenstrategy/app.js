@@ -144,7 +144,6 @@ function gateRows(x){
     [!!(x.caption||"").trim(),"Legenda escrita"],
     [x.date>=today,"Data futura · "+dm(x.date)],
     [sim,`Sim do ${CLIENT.approver||"responsável"} nesta versão`],
-    [false,"Sim final do André (Owen)"],
     [(x.platform||"instagram")==="instagram","Plataforma do post: "+((PLATFORMS.find(p=>p[0]===(x.platform||"instagram"))||[])[1]||"Instagram")],
     [false,"Meta/plataforma conectado para publicar/agendar"]];
   return {sim,html:rows.map(r=>`<div><span class="${r[0]?"ok":"no"}">${r[0]?"✓":"✕"}</span><span>${esc(r[1])}</span></div>`).join("")};
@@ -195,7 +194,7 @@ ${x.slides&&x.slides.length?`<button type="button" class="btn ghost" data-slides
 <div class="sh-sec"><h3>Aprovação</h3><div id="sheetAppr">${sheetApprovalHtml(x)}</div></div>
 <div class="sh-sec"><h3>Publicação</h3><div class="gate" id="sheetGate">${gateRows(x).html}</div></div>
 <div class="sh-actions"><button type="button" class="btn pub" disabled>Publicar / agendar</button></div>
-<p class="sh-note">Meta ainda não conectado nesta conta: zero agendado, nada publica sozinho. Publica só com sim do ${esc(CLIENT.approver||"responsável")}, sim final do André e Meta conectado.</p>`;
+<p class="sh-note">Meta ainda não conectado nesta conta: zero agendado, nada publica sozinho. Publica só com sim do ${esc(CLIENT.approver||"responsável")} e Meta conectado.</p>`;
   if(!d.open)d.showModal();
 }
 function paintSheet(){const d=$("sheet");if(!d.open||!sheetId)return;const x=post(sheetId);if(!x)return;

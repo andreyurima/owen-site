@@ -131,6 +131,7 @@ async function answer(id,status,note){
 }
 // ---- Owen Studio sheet ----
 let sheetId="";
+const dueSoon=x=>Date.parse(`${x.date}T${x.time||"00:00"}:00-03:00`)-Date.now()<48*36e5;
 function gateRows(x){
   const a=saved[x.id],stale=a&&a.version!==version(x);
   const sim=!!(a&&!stale&&a.status==="sim");
@@ -139,7 +140,7 @@ function gateRows(x){
     [!!(x.caption||"").trim(),"Legenda escrita"],
     [x.date>=today,"Data futura · "+dm(x.date)],
     [sim,`Sim do ${CLIENT.approver||"responsável"} nesta versão`],
-    [false,"Sim final do André (Owen)"],
+    ...(dueSoon(x)?[[false,"Menos de 48h para o post: falta também o sim do André (Owen)"]]:[]),
     [false,"Meta conectado para publicar/agendar"]];
   return {sim,html:rows.map(r=>`<div><span class="${r[0]?"ok":"no"}">${r[0]?"✓":"✕"}</span><span>${esc(r[1])}</span></div>`).join("")};
 }
@@ -188,7 +189,7 @@ ${x.slides&&x.slides.length?`<button type="button" class="btn ghost" data-slides
 <div class="sh-sec"><h3>Aprovação</h3><div id="sheetAppr">${sheetApprovalHtml(x)}</div></div>
 <div class="sh-sec"><h3>Publicação</h3><div class="gate" id="sheetGate">${gateRows(x).html}</div></div>
 <div class="sh-actions"><button type="button" class="btn pub" disabled>Publicar / agendar</button></div>
-<p class="sh-note">Meta ainda não conectado nesta conta: zero agendado, nada publica sozinho. Publica só com sim do ${esc(CLIENT.approver||"responsável")}, sim final do André e Meta conectado.</p>`;
+<p class="sh-note">Meta ainda não conectado nesta conta: zero agendado, nada publica sozinho. Publica só com sim do ${esc(CLIENT.approver||"responsável")} e Meta conectado. Com menos de 48h para o post, também precisa do sim do André.</p>`;
   if(!d.open)d.showModal();
 }
 function paintSheet(){const d=$("sheet");if(!d.open||!sheetId)return;const x=post(sheetId);if(!x)return;
