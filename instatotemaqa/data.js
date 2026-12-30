@@ -31,9 +31,9 @@ window.PROFILES={
     "col": "Em revisão",
     "bg": "linear-gradient(150deg,#04211C,#0a5c46 55%,#E4EE2D)",
     "caption": "Seu XV com totem, plataforma 360° e arcos LED ✨ Chama no WhatsApp 📲",
-    "cover": "covers/2027-01-06-xv.svg",
+    "cover": "covers/2027-01-06-xv.svg?v=2",
     "slides": [
-     "covers/2027-01-06-xv.svg"
+     "covers/2027-01-06-xv.svg?v=2"
     ],
     "canva": "https://www.canva.com/d/Fg1AcnR3-PGVgqA"
    },
@@ -45,9 +45,9 @@ window.PROFILES={
     "col": "Produzindo",
     "bg": "linear-gradient(150deg,#1a1a2e,#7b2d5b 55%,#ffb3c8)",
     "caption": "Casamento inesquecível, memória que vai pra casa 💍",
-    "cover": "covers/2027-01-08-casamento.svg",
+    "cover": "covers/2027-01-08-casamento.svg?v=2",
     "slides": [
-     "covers/2027-01-08-casamento.svg"
+     "covers/2027-01-08-casamento.svg?v=2"
     ],
     "canva": "https://www.canva.com/d/KA26clf2k3Vp4ti"
    },
@@ -59,9 +59,9 @@ window.PROFILES={
     "col": "Produzindo",
     "bg": "linear-gradient(150deg,#04211C,#104238 55%,#E4EE2D)",
     "caption": "Confraternização da empresa com experiência completa 🥂",
-    "cover": "covers/2027-01-13-corporativo.svg",
+    "cover": "covers/2027-01-13-corporativo.svg?v=2",
     "slides": [
-     "covers/2027-01-13-corporativo.svg"
+     "covers/2027-01-13-corporativo.svg?v=2"
     ],
     "canva": "https://www.canva.com/d/ojBz5tgoLtYTmJt"
    },
@@ -73,9 +73,9 @@ window.PROFILES={
     "col": "Ideia",
     "bg": "linear-gradient(150deg,#0d1b4c,#2456a6 55%,#9fd8ff)",
     "caption": "Formatura merece registro à altura 🎓",
-    "cover": "covers/2027-01-15-formatura.svg",
+    "cover": "covers/2027-01-15-formatura.svg?v=2",
     "slides": [
-     "covers/2027-01-15-formatura.svg"
+     "covers/2027-01-15-formatura.svg?v=2"
     ],
     "canva": "https://www.canva.com/d/bFN_mHOmqGuKiZ2"
    },
@@ -87,9 +87,9 @@ window.PROFILES={
     "col": "Ideia",
     "bg": "linear-gradient(150deg,#2d4a00,#6a9a00 55%,#E4EE2D)",
     "caption": "Quem viveu, recomenda 💚",
-    "cover": "covers/2027-01-20-feedback.svg",
+    "cover": "covers/2027-01-20-feedback.svg?v=2",
     "slides": [
-     "covers/2027-01-20-feedback.svg"
+     "covers/2027-01-20-feedback.svg?v=2"
     ],
     "canva": "https://www.canva.com/d/Z3gwwY56Pj53vpc"
    },
@@ -101,9 +101,9 @@ window.PROFILES={
     "col": "Ideia",
     "bg": "linear-gradient(150deg,#4a1a00,#c25e00 55%,#ffd23f)",
     "caption": "Scrapbook, fotoímã e moldura 3D pra levar pra casa 🎁",
-    "cover": "covers/2027-01-22-adicionais.svg",
+    "cover": "covers/2027-01-22-adicionais.svg?v=2",
     "slides": [
-     "covers/2027-01-22-adicionais.svg"
+     "covers/2027-01-22-adicionais.svg?v=2"
     ],
     "canva": "https://www.canva.com/d/4QGeThBddBvZ8xi"
    },
@@ -115,9 +115,9 @@ window.PROFILES={
     "col": "Ideia",
     "bg": "linear-gradient(150deg,#111,#3a3a3a 55%,#E4EE2D)",
     "caption": "Bastidores de um evento Insta Totem 📸",
-    "cover": "covers/2027-01-27-bastidores.svg",
+    "cover": "covers/2027-01-27-bastidores.svg?v=2",
     "slides": [
-     "covers/2027-01-27-bastidores.svg"
+     "covers/2027-01-27-bastidores.svg?v=2"
     ],
     "canva": "https://www.canva.com/d/W65z-RZi3MDydFZ"
    },
@@ -129,9 +129,9 @@ window.PROFILES={
     "col": "Ideia",
     "bg": "linear-gradient(150deg,#04211C,#076653 55%,#E4EE2D)",
     "caption": "Data aberta? Pede orçamento no WhatsApp 📲",
-    "cover": "covers/2027-01-29-orcamento.svg",
+    "cover": "covers/2027-01-29-orcamento.svg?v=2",
     "slides": [
-     "covers/2027-01-29-orcamento.svg"
+     "covers/2027-01-29-orcamento.svg?v=2"
     ],
     "canva": "https://www.canva.com/d/rXVFYVrCrSH1oK2"
    }
